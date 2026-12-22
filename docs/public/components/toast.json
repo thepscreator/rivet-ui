@@ -1,0 +1,41 @@
+{
+  "name": "Toast",
+  "group": "Feedback",
+  "description": "Show a temporary message with an optional dismiss callback.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "message": {
+        "type": "string",
+        "required": true
+      },
+      "duration": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onDismiss": {
+        "type": "(() => void) | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Toast } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Toast message=\"Project saved\" duration={8000} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "message": {
+        "type": "string",
+        "required": true
+      },
+      "duration": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onDismiss": {
+        "type": "(() => void) | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { Toast } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Toast message=\"Project saved\" duration={8000} />;\n}\n"
+  }
+}

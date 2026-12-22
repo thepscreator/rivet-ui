@@ -1,0 +1,33 @@
+{
+  "name": "Tooltip",
+  "group": "Feedback",
+  "description": "Reveal a short explanation on focus, hover or tap.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "message": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Tooltip } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Tooltip label=\"What is a seat?\" message=\"One seat per team member.\" />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "message": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { Tooltip } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Tooltip label=\"What is a seat?\" message=\"One seat per team member.\" />\n  );\n}\n"
+  }
+}

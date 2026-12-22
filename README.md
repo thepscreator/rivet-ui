@@ -1,0 +1,95 @@
+# Rivet UI
+
+55 components for Next.js, Vite and React Native, with an [offline catalog](ui/catalog.json), [AI instructions](ui/llms.txt) and [usage guide](ui/README.md).
+
+A dependency-free Rust component catalog, static HTML renderer, and build-time compiler for React. The web output uses standard DOM elements and native browser behavior. The separate React Native adapter uses the generated palette, size tokens and variant types.
+
+## Install from the public site
+
+```sh
+curl -fLO https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.2.0.tgz
+npm install ./rivet-ui-0.2.0.tgz
+```
+
+Use the [web and native examples](https://thepscreator-rivet-ui.vercel.app/#installation) or run `npx --no-install rivet-ui Rating native tsx` to print a complete example.
+
+## Run the workspace
+
+Use stable Rust with Cargo and Node 22.13+ or 24 with npm. Development was tested on macOS with Node 24.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the Vite URL for the component explorer. Use Ctrl+K or Command+K to search. Run `npm run next` in a separate terminal for the Next.js form. Browse all 55 examples at /catalog in Next.js. Both project creation examples keep state only for the current page.
+
+## Use in another app
+
+```sh
+npm run generate
+npm pack ./ui
+```
+
+Install the resulting tarball in your app. See the [integration guide](ui/README.md) for all components, Next.js, Vite and React Native setup. For the hosted release, see [the installation guide](https://thepscreator-rivet-ui.vercel.app/#installation). [App.tsx](native-demo/App.tsx) is a sample screen to use inside an existing React Native app.
+
+## Agent lookup
+
+Run these commands from the workspace after generation.
+
+```sh
+node ui/rivet.cjs list
+node ui/rivet.cjs Rating vite
+node ui/rivet.cjs PasswordInput native tsx
+```
+
+The packaged executable is named rivet-ui. The Vite explorer serves /catalog.json and /llms.txt, and includes a searchable sidebar and web/native sample switcher.
+
+## Rust
+
+Add the workspace root as a path dependency in your own Cargo.toml.
+
+```toml
+[dependencies]
+rivet-ui = { path = "../UIlibrary" }
+```
+
+```rust
+use rivet_ui::{BUTTON, Props, stylesheet};
+
+fn main() {
+    let css = stylesheet(); // Serve once as a static asset
+    let html = BUTTON.render(Props {
+        text: "Save changes",
+        variant: "primary",
+        ..Default::default()
+    });
+    println!("{html}");
+    assert!(css.contains(".rv-button"));
+}
+```
+
+The renderer escapes plain text, labels and option strings. Set checked for toggle inputs, label for a summary or accessible name, and value for a percentage or selected index. Static tabs link to #tab-0, #tab-1 and so on. Supply the destination IDs and dialog behavior in the host page. The Rust renderer does not hydrate React trees.
+
+The Rust static renderer covers the original 14 elements. For these, edit src/lib.rs and src/main.rs for web and ui/native.tsx for mobile. The other 41 React components share a Rust schema in src/catalog.rs and a TSX template in src/components.tsx. Rust emits the state bindings and platform imports. Edit ui/web.tsx and ui/mobile.tsx for rendering primitives. Web styles live in src/styles.css.
+
+Run `npm run generate` after edits. scripts/catalog.mjs checks both public entry points against the same names and emits typed example applications, JSON metadata and agent instructions. Use `npm run check:package` to test the CLI and consumer TSX snippets from a packed install.
+
+## Verification
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+Alternatively set CHROMIUM_PATH to an installed Chromium executable. The suite runs Rust and native renderer tests, checks the npm archive, builds Vite and Next.js, checks size budgets, bundles the sample with Metro for iOS and Android, and runs Chromium against local production servers on ports 5188 and 3188. Metro tests verify JavaScript bundles only. Device layout and assistive technology require separate testing.
+
+Run `npm run size` after generating to measure minified gzip sizes with React and React Native externalized. The stylesheet is shared across web components. No WebAssembly initialization or DOM parsing is required for React consumers.
+
+## Public releases
+
+The [production site](https://thepscreator-rivet-ui.vercel.app/) serves the versioned archive, /llms.txt, /catalog.json and one JSON file per component under /components/. Use lowercase component names, for example /components/rating.json.
+
+Run `npm run build` to create the production site in docs/dist and the scoped npm archive in the workspace root. The staging script copies the same bytes to docs/dist. Deploy only docs/dist to the `thepscreator-rivet-ui` project. Set VITE_REGISTRY_RELEASE=true during the site build once that version is available on npm to show registry installation alongside the download.
+
+The [release workflow](.github/workflows/release.yml) tests pushes to main, pull requests, and version tags. Publishing runs only on a tag matching the package version. After the first npm release, configure npm trusted publishing for the GitHub repository `thepscreator/rivet-ui`, workflow `release.yml`, environment `npm`. No npm token is stored in GitHub.

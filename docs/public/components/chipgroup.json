@@ -1,0 +1,57 @@
+{
+  "name": "ChipGroup",
+  "group": "Forms",
+  "description": "Select multiple filters independently.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "value": {
+        "type": "number[] | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number[] | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: number[]) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ChipGroup } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ChipGroup items={[\"Design\", \"Code\", \"Research\"]} defaultValue={[0]} />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "value": {
+        "type": "number[] | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number[] | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: number[]) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { ChipGroup } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ChipGroup items={[\"Design\", \"Code\", \"Research\"]} defaultValue={[0]} />\n  );\n}\n"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "EmptyState",
+  "group": "Feedback",
+  "description": "Explain an empty view and offer a next step.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "title": {
+        "type": "string",
+        "required": true
+      },
+      "message": {
+        "type": "string",
+        "required": true
+      },
+      "action": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { EmptyState } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <EmptyState\n      title=\"No projects yet\"\n      message=\"Create a project to get started.\"\n      action=\"Create project\"\n      onPress={() => console.log(\"Create\")}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "title": {
+        "type": "string",
+        "required": true
+      },
+      "message": {
+        "type": "string",
+        "required": true
+      },
+      "action": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { EmptyState } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <EmptyState\n      title=\"No projects yet\"\n      message=\"Create a project to get started.\"\n      action=\"Create project\"\n      onPress={() => console.log(\"Create\")}\n    />\n  );\n}\n"
+  }
+}

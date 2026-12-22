@@ -1,0 +1,38 @@
+{
+  "name": "rivet-workspace",
+  "private": true,
+  "workspaces": [
+    "ui",
+    "docs",
+    "next-demo"
+  ],
+  "scripts": {
+    "generate": "cargo run --quiet && tsc -p ui && node scripts/catalog.mjs",
+    "dev": "npm run generate && vite docs",
+    "next": "npm run generate && next dev next-demo --webpack",
+    "build": "npm run generate && npm run build:docs && next build next-demo --webpack",
+    "test": "cargo test && npm run build && npm run size && npm run check:package && npm run check:native && playwright test",
+    "check:native": "tsc -p native-demo && jest --runInBand --silent && node native-demo/check.cjs",
+    "size": "node tests/size.mjs",
+    "check:package": "node tests/package.mjs",
+    "build:docs": "tsc -p docs && vite build docs && node scripts/stage-docs.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "@react-native/babel-preset": "^0.83.10",
+    "@react-native/metro-config": "^0.83.10",
+    "@testing-library/react-native": "^13.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
+    "jest": "^29.7.0",
+    "metro": "^0.83.8",
+    "prettier": "^3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-native": "^0.83.0",
+    "react-test-renderer": "^19.3.1",
+    "typescript": "~5.9.3"
+  }
+}

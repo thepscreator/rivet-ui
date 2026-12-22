@@ -1,0 +1,25 @@
+{
+  "name": "Divider",
+  "group": "Layout",
+  "description": "Separate content with a labeled rule.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Divider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Divider label=\"or continue with\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { Divider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Divider label=\"or continue with\" />;\n}\n"
+  }
+}

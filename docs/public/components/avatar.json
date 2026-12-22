@@ -1,0 +1,57 @@
+{
+  "name": "Avatar",
+  "group": "Components",
+  "description": "Identify a person.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "defaultChecked": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | number | readonly string[] | undefined",
+        "required": false
+      },
+      "aria-label": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "onChange": {
+        "type": "ChangeEventHandler<HTMLSpanElement, Element> | undefined",
+        "required": false
+      },
+      "onClick": {
+        "type": "MouseEventHandler<HTMLSpanElement> | undefined",
+        "required": false
+      },
+      "className": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "size": {
+        "type": "\"small\" | \"medium\" | \"large\" | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Avatar } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Avatar>JD</Avatar>;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "children": {
+        "type": "React.ReactNode",
+        "required": true
+      },
+      "size": {
+        "type": "\"small\" | \"medium\" | \"large\" | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { Avatar } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Avatar>JD</Avatar>;\n}\n"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "BarChart",
+  "group": "Data",
+  "description": "Compare labeled values with proportional bars.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "data": {
+        "type": "readonly { label: string; amount: number; }[]",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { BarChart } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <BarChart\n      data={[\n        { label: \"Mon\", amount: 28 },\n        { label: \"Tue\", amount: 46 },\n        { label: \"Wed\", amount: 34 },\n      ]}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "data": {
+        "type": "readonly { label: string; amount: number; }[]",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { BarChart } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <BarChart\n      data={[\n        { label: \"Mon\", amount: 28 },\n        { label: \"Tue\", amount: 46 },\n        { label: \"Wed\", amount: 34 },\n      ]}\n    />\n  );\n}\n"
+  }
+}

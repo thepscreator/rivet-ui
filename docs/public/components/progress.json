@@ -1,0 +1,65 @@
+{
+  "name": "Progress",
+  "group": "Components",
+  "description": "Show task completion.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "defaultChecked": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | number | readonly string[] | undefined",
+        "required": false
+      },
+      "aria-label": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "onChange": {
+        "type": "ChangeEventHandler<HTMLProgressElement, Element> | undefined",
+        "required": false
+      },
+      "onClick": {
+        "type": "MouseEventHandler<HTMLProgressElement> | undefined",
+        "required": false
+      },
+      "value": {
+        "type": "string | number | readonly string[] | undefined",
+        "required": false
+      },
+      "max": {
+        "type": "string | number | undefined",
+        "required": false
+      },
+      "className": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Progress } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Progress aria-label=\"Progress\" value={65} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "value": {
+        "type": "number",
+        "required": true
+      },
+      "max": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "label": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { Progress } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Progress label=\"Progress\" value={65} />;\n}\n"
+  }
+}

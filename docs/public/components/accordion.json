@@ -1,0 +1,65 @@
+{
+  "name": "Accordion",
+  "group": "Components",
+  "description": "Expand a section.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "open": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultChecked": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | number | readonly string[] | undefined",
+        "required": false
+      },
+      "aria-label": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "onChange": {
+        "type": "ChangeEventHandler<HTMLDetailsElement, Element> | undefined",
+        "required": false
+      },
+      "onClick": {
+        "type": "MouseEventHandler<HTMLDetailsElement> | undefined",
+        "required": false
+      },
+      "className": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "summary": {
+        "type": "React.ReactNode",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Accordion } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Accordion summary=\"Getting started\">Install Rivet UI.</Accordion>;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "children": {
+        "type": "React.ReactNode",
+        "required": true
+      },
+      "summary": {
+        "type": "string",
+        "required": true
+      },
+      "defaultOpen": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { Accordion } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Accordion summary=\"Getting started\">Install Rivet UI.</Accordion>;\n}\n"
+  }
+}

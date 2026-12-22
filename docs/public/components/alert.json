@@ -1,0 +1,57 @@
+{
+  "name": "Alert",
+  "group": "Components",
+  "description": "Announce a change.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "defaultChecked": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | number | readonly string[] | undefined",
+        "required": false
+      },
+      "aria-label": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "onChange": {
+        "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+        "required": false
+      },
+      "onClick": {
+        "type": "MouseEventHandler<HTMLDivElement> | undefined",
+        "required": false
+      },
+      "className": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "variant": {
+        "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Alert } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Alert variant=\"success\">Project saved</Alert>;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "children": {
+        "type": "React.ReactNode",
+        "required": true
+      },
+      "variant": {
+        "type": "\"neutral\" | \"success\" | \"warning\" | \"danger\" | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { Alert } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Alert variant=\"success\">Project saved</Alert>;\n}\n"
+  }
+}

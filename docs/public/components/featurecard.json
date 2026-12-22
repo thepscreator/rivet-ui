@@ -1,0 +1,41 @@
+{
+  "name": "FeatureCard",
+  "group": "Layout",
+  "description": "Highlight a feature with an icon and a description.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "icon": {
+        "type": "string",
+        "required": true
+      },
+      "title": {
+        "type": "string",
+        "required": true
+      },
+      "detail": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { FeatureCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <FeatureCard\n      icon=\"✦\"\n      title=\"Shared drafts\"\n      detail=\"Review changes together before launch.\"\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "icon": {
+        "type": "string",
+        "required": true
+      },
+      "title": {
+        "type": "string",
+        "required": true
+      },
+      "detail": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { FeatureCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <FeatureCard\n      icon=\"✦\"\n      title=\"Shared drafts\"\n      detail=\"Review changes together before launch.\"\n    />\n  );\n}\n"
+  }
+}

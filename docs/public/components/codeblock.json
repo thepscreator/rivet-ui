@@ -1,0 +1,33 @@
+{
+  "name": "CodeBlock",
+  "group": "Data",
+  "description": "Display selectable monospaced code.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "code": {
+        "type": "string",
+        "required": true
+      },
+      "language": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { CodeBlock } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <CodeBlock language=\"Rust\" code=\"let count = 42;\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "code": {
+        "type": "string",
+        "required": true
+      },
+      "language": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { CodeBlock } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <CodeBlock language=\"Rust\" code=\"let count = 42;\" />;\n}\n"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "StatusDot",
+  "group": "Feedback",
+  "description": "Pair a presence indicator with a readable status.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "online": {
+        "type": "boolean",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { StatusDot } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <StatusDot label=\"Available\" online />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "online": {
+        "type": "boolean",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { StatusDot } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <StatusDot label=\"Available\" online />;\n}\n"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "ColorPicker",
+  "group": "Forms",
+  "description": "Choose a color from a palette of swatches.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "colors": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: string) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ColorPicker } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ColorPicker\n      colors={[\"#cc400d\", \"#d88510\", \"#168370\", \"#4850b8\", \"#9b4887\"]}\n      defaultValue=\"#168370\"\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "colors": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: string) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { ColorPicker } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ColorPicker\n      colors={[\"#cc400d\", \"#d88510\", \"#168370\", \"#4850b8\", \"#9b4887\"]}\n      defaultValue=\"#168370\"\n    />\n  );\n}\n"
+  }
+}

@@ -1,0 +1,69 @@
+# Rivet UI 0.2.0
+
+- [GitHub](https://github.com/thepscreator/rivet-ui)
+- [Documentation](https://thepscreator-rivet-ui.vercel.app/)
+- [Full component catalog](https://thepscreator-rivet-ui.vercel.app/catalog.json)
+- [Single component lookup](https://thepscreator-rivet-ui.vercel.app/components/button.json) — replace button with the lowercased component name.
+- Download https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.2.0.tgz and run npm install ./rivet-ui-0.2.0.tgz from the project directory.
+- Use the local rivet-ui CLI to look up one item, for example rivet-ui Rating native tsx or rivet-ui Button next. Run rivet-ui list to enumerate components.
+- Read catalog.json for import paths, component props and runnable TSX examples. Filter components by name or group.
+- For Next.js or Vite import @thepscreator/rivet-ui/styles.css once in the app entry. Keep event handlers in client components. Import individual named components from @thepscreator/rivet-ui.
+- For iOS and Android use @thepscreator/rivet-ui/native and skip CSS. Use the native example for callback names.
+- Consult dist/index.d.ts and dist/native.d.ts for inherited DOM or React Native props. Do not invent component names or import internal modules.
+- Prefer value with onValueChange for controlled fields when declared. Keep labels accessible. Replace example console callbacks with application handlers.
+
+- Accordion (Components): Expand a section.
+- Alert (Components): Announce a change.
+- Avatar (Components): Identify a person.
+- Badge (Components): Mark a status.
+- Button (Components): Trigger an action.
+- Card (Components): Group related content.
+- Checkbox (Components): Choose an option.
+- Dialog (Components): Present a modal task.
+- Input (Components): Collect text.
+- Progress (Components): Show task completion.
+- Select (Components): Choose from a list.
+- Slider (Components): Choose a number in a range.
+- Switch (Components): Enable a setting.
+- Tabs (Components): Choose a view.
+- TextArea (Forms): Write longer messages with a live character count.
+- PasswordInput (Forms): Reveal or hide a password without changing its value.
+- SearchInput (Forms): Search as you type and clear the query in one action.
+- PinInput (Forms): Enter a numeric code with a fixed length.
+- NumberInput (Forms): Adjust a quantity within a range.
+- RadioGroup (Forms): Select one option from a visible list.
+- ChipGroup (Forms): Select multiple filters independently.
+- Rating (Forms): Rate an experience from one to five stars.
+- ColorPicker (Forms): Choose a color from a palette of swatches.
+- Toggle (Forms): Toggle a command and show its pressed state.
+- Pagination (Navigation): Move between numbered pages.
+- Breadcrumbs (Navigation): Navigate back through a hierarchy.
+- Stepper (Navigation): Track progress through a series of steps.
+- Carousel (Navigation): Browse content one item at a time.
+- Menu (Navigation): Open a list of contextual actions.
+- ActionBar (Navigation): Group related actions in one compact toolbar.
+- Tooltip (Feedback): Reveal a short explanation on focus, hover or tap.
+- Toast (Feedback): Show a temporary message with an optional dismiss callback.
+- Banner (Feedback): Show a dismissible announcement.
+- EmptyState (Feedback): Explain an empty view and offer a next step.
+- Spinner (Feedback): Indicate an operation with unknown duration.
+- Skeleton (Feedback): Reserve space while content loads.
+- StatusDot (Feedback): Pair a presence indicator with a readable status.
+- Divider (Layout): Separate content with a labeled rule.
+- AvatarGroup (Data): Display initials with an overflow count.
+- Stat (Data): Highlight a metric and its change.
+- ListItem (Data): Combine a title, supporting text and a trailing action.
+- Timeline (Data): Show events in chronological order.
+- DataTable (Data): Compare records in a compact table.
+- CodeBlock (Data): Display selectable monospaced code.
+- Shortcut (Data): Show the keys in a keyboard shortcut.
+- Quote (Data): Highlight a quotation and its attribution.
+- BarChart (Data): Compare labeled values with proportional bars.
+- PricingCard (Layout): Present a plan with its price, benefits and action.
+- FeatureCard (Layout): Highlight a feature with an icon and a description.
+- LikeButton (Motion): Animate a heart when a favorite changes.
+- BookmarkButton (Motion): Mark an item to revisit with a spring animation.
+- NotificationBell (Motion): Ring a notification bell and clear the unread count.
+- FlipCard (Motion): Turn a card over to reveal its reverse side.
+- RevealText (Motion): Reveal text with a short entrance animation.
+- PulseButton (Motion): Draw attention to a call to action on hover or press.

@@ -1,0 +1,117 @@
+{
+  "name": "Input",
+  "group": "Components",
+  "description": "Collect text.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "defaultChecked": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | number | readonly string[] | undefined",
+        "required": false
+      },
+      "aria-label": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "ChangeEventHandler<HTMLInputElement, HTMLInputElement> | undefined",
+        "required": false
+      },
+      "onClick": {
+        "type": "MouseEventHandler<HTMLInputElement> | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "value": {
+        "type": "string | number | readonly string[] | undefined",
+        "required": false
+      },
+      "checked": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "max": {
+        "type": "string | number | undefined",
+        "required": false
+      },
+      "min": {
+        "type": "string | number | undefined",
+        "required": false
+      },
+      "placeholder": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "step": {
+        "type": "string | number | undefined",
+        "required": false
+      },
+      "className": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "size": {
+        "type": "\"small\" | \"medium\" | \"large\" | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Input } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Input aria-label=\"Name\" placeholder=\"Name\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "editable": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onChange": {
+        "type": "((e: TextInputChangeEvent) => void) | undefined",
+        "required": false
+      },
+      "onChangeText": {
+        "type": "((text: string) => void) | undefined",
+        "required": false
+      },
+      "onPress": {
+        "type": "((e: NativeSyntheticEvent<NativeTouchEvent>) => void) | undefined",
+        "required": false
+      },
+      "placeholder": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "children": {
+        "type": "React.ReactNode",
+        "required": false
+      },
+      "accessibilityLabel": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "aria-label": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "size": {
+        "type": "\"small\" | \"medium\" | \"large\" | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { Input } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Input accessibilityLabel=\"Name\" placeholder=\"Name\" />;\n}\n"
+  }
+}

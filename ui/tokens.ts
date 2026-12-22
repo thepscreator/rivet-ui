@@ -1,0 +1,1 @@
+export const accent='#d4420c';export const heights={small:32,medium:40,large:48} as const;export type ButtonVariant='primary' | 'secondary' | 'outline' | 'ghost' | 'danger';

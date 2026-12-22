@@ -1,0 +1,41 @@
+{
+  "name": "Stat",
+  "group": "Data",
+  "description": "Highlight a metric and its change.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "amount": {
+        "type": "string",
+        "required": true
+      },
+      "change": {
+        "type": "number | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Stat } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Stat label=\"Monthly visits\" amount=\"24,890\" change={12.8} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "amount": {
+        "type": "string",
+        "required": true
+      },
+      "change": {
+        "type": "number | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { Stat } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Stat label=\"Monthly visits\" amount=\"24,890\" change={12.8} />;\n}\n"
+  }
+}

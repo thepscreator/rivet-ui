@@ -1,0 +1,65 @@
+{
+  "name": "TextArea",
+  "group": "Forms",
+  "description": "Write longer messages with a live character count.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "limit": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: string) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { TextArea } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TextArea label=\"Notes\" limit={240} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "limit": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "value": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: string) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { TextArea } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TextArea label=\"Notes\" limit={240} />;\n}\n"
+  }
+}

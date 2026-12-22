@@ -1,0 +1,9 @@
+{
+  "extends": "../ui/tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2021",
+    "noEmit": true, "resolveJsonModule":true,
+    "types": ["vite/client"]
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Shortcut",
+  "group": "Data",
+  "description": "Show the keys in a keyboard shortcut.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "keys": {
+        "type": "readonly string[]",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Shortcut } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Shortcut keys={[\"⌘\", \"Shift\", \"K\"]} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "keys": {
+        "type": "readonly string[]",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { Shortcut } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Shortcut keys={[\"⌘\", \"Shift\", \"K\"]} />;\n}\n"
+  }
+}

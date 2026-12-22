@@ -1,0 +1,33 @@
+{
+  "name": "Breadcrumbs",
+  "group": "Navigation",
+  "description": "Navigate back through a hierarchy.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "onSelect": {
+        "type": "(index: number) => void",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Breadcrumbs } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Breadcrumbs\n      items={[\"Home\", \"Projects\", \"Rivet\"]}\n      onSelect={(i) => console.log(i)}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "onSelect": {
+        "type": "(index: number) => void",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { Breadcrumbs } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Breadcrumbs\n      items={[\"Home\", \"Projects\", \"Rivet\"]}\n      onSelect={(i) => console.log(i)}\n    />\n  );\n}\n"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Quote",
+  "group": "Data",
+  "description": "Highlight a quotation and its attribution.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "author": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Quote } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Quote text=\"Start with the smallest useful thing.\" author=\"Design notes\" />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "author": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { Quote } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Quote text=\"Start with the smallest useful thing.\" author=\"Design notes\" />\n  );\n}\n"
+  }
+}

@@ -1,0 +1,922 @@
+import React, { useState, useEffect, useRef } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  Search,
+  Moon,
+  Sun,
+  ChevronRight,
+  ChevronLeft,
+  Menu,
+  X,
+  BookOpen,
+  Download,
+  Palette,
+  PanelTopOpen,
+  CircleAlert,
+  CircleUserRound,
+  Tag,
+  MousePointerClick,
+  PanelsTopLeft,
+  SquareCheckBig,
+  AppWindow,
+  TextCursorInput,
+  ChartNoAxesColumn,
+  ChevronsUpDown,
+  SlidersHorizontal,
+  ToggleLeft,
+  PanelTop,
+  Copy,
+  Check,
+  RotateCcw,
+  Eye,
+  CodeXml,
+  Plus,
+  ChevronDown,
+  Smartphone,
+  ArrowUpRight,
+} from "lucide-react";
+import {
+  Button,
+  Accordion,
+  Alert,
+  Avatar,
+  Badge,
+  Card,
+  Checkbox,
+  Dialog,
+  Input,
+  Progress,
+  Select,
+  Slider,
+  Switch,
+  Tabs,
+  type ButtonProps,
+  type Size,
+} from "@thepscreator/rivet-ui";
+import "@fontsource-variable/inter";
+import "@thepscreator/rivet-ui/styles.css";
+import "./style.css";
+
+import {
+  Bot,
+  Sparkles,
+  LayoutGrid,
+  Compass,
+  ChartColumn,
+  FormInput,
+  Info,
+} from "lucide-react";
+import registry from "../../ui/catalog.json";
+import { examples } from "./examples";
+const groups: Record<string, typeof Bot> = {
+  Motion: Sparkles,
+  Forms: FormInput,
+  Navigation: Compass,
+  Feedback: Info,
+  Layout: LayoutGrid,
+  Data: ChartColumn,
+};
+const byName = new Map(registry.components.map((c) => [c.name, c]));
+const guides = {
+  "AI Agents": Bot,
+  Introduction: BookOpen,
+  Installation: Download,
+  Theming: Palette,
+  "React Native": Smartphone,
+};
+const catalog = {
+  Accordion: [PanelTopOpen, "Show or hide content in a collapsible section."],
+  Alert: [CircleAlert, "Draw attention to a message or a change in status."],
+  Avatar: [
+    CircleUserRound,
+    "Represent a person with initials or a profile image.",
+  ],
+  Badge: [Tag, "Highlight a status or category with a compact label."],
+  Button: [
+    MousePointerClick,
+    "Trigger an action or event with a single click or tap.",
+  ],
+  Card: [
+    PanelsTopLeft,
+    "Group related content and actions in a bordered surface.",
+  ],
+  Checkbox: [SquareCheckBig, "Select one or more options from a list."],
+  Dialog: [AppWindow, "Open a focused task above the current page."],
+  Input: [TextCursorInput, "Collect a single line of text from the user."],
+  Progress: [ChartNoAxesColumn, "Show how much of a task is complete."],
+  Select: [ChevronsUpDown, "Choose a single option from a dropdown list."],
+  Slider: [SlidersHorizontal, "Adjust a numeric value within a range."],
+  Switch: [ToggleLeft, "Turn a setting on or off immediately."],
+  Tabs: [PanelTop, "Switch between related views with a group of buttons."],
+} as const;
+type Name = keyof typeof catalog;
+const pages = [
+  ...Object.keys(guides),
+  ...registry.components.map((c) => c.name),
+];
+const route = () =>
+  pages.find(
+    (p) => p.toLowerCase().replace(" ", "-") === location.hash.slice(1),
+  ) || "Button";
+const link = (p: string) => "#" + p.toLowerCase().replace(" ", "-");
+const title = (s: string) => s[0].toUpperCase() + s.slice(1);
+function Copier({ text }: { text: string }) {
+  const [done, set] = useState(false);
+  return (
+    <button
+      className="icon"
+      aria-label={done ? "Copied" : "Copy code"}
+      title={done ? "Copied" : "Copy code"}
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          set(true);
+          setTimeout(() => set(false), 1500);
+        } catch {
+          window.prompt("Copy code", text);
+        }
+      }}
+    >
+      {done ? <Check /> : <Copy />}
+    </button>
+  );
+}
+function Block({ text }: { text: string }) {
+  return (
+    <div className="block">
+      <Copier text={text} />
+      <pre>{text}</pre>
+    </div>
+  );
+}
+function Guide({ page }: { page: string }) {
+  return (
+    <section className="guide">
+      <h1>{page}</h1>
+      {page === "AI Agents" ? (
+        <>
+          <p>
+            First <a href="#installation">install Rivet UI</a>. Give your coding assistant the component catalog to choose the right
+            imports, props and examples for your project.
+          </p>
+          <div className="resources">
+            <a href="/catalog.json" download>
+              Download catalog.json <Download />
+            </a>
+            <a href="/llms.txt">
+              Read llms.txt <ArrowUpRight />
+            </a>
+          </div>
+          <h2>Agent instructions</h2>
+          <Block
+            text={
+              "Use @thepscreator/rivet-ui. Read node_modules/@thepscreator/rivet-ui/llms.txt and catalog.json.\nChoose the target platform and inspect the component props and example.\nUse the installed types to check inherited props. Run the project tests."
+            }
+          />
+          <h2>Offline lookup</h2>
+          <Block
+            text={
+              "npx --no-install rivet-ui list Motion\nnpx --no-install rivet-ui Button next\nnpx --no-install rivet-ui Rating native tsx"
+            }
+          />
+          <h2>Look up a component</h2>
+          <Block
+            text={`const catalog = require("@thepscreator/rivet-ui/catalog.json");
+const item = catalog.components.find(c => c.name === "Rating");
+console.log(item.native.example);`}
+          />
+        </>
+      ) : page === "Introduction" ? (
+        <>
+          <p>
+            Rivet UI provides 55 components for Next.js, Vite and React Native.
+            The Rust crate also renders 14 of these as static HTML.
+          </p>
+          <a href="#installation">
+            Install Rivet UI <ArrowUpRight />
+          </a>
+          <p><a href="https://github.com/thepscreator/rivet-ui">View the source on GitHub <ArrowUpRight /></a></p>
+          <h2>Rust</h2>
+          <p>
+            Add the root crate as a path dependency and include ui/styles.css on
+            your page.
+          </p>
+          <Block
+            text={
+              'use rivet_ui::{BUTTON, Props};\n\nlet html = BUTTON.render(Props {\n    text: "Save",\n    ..Default::default()\n});'
+            }
+          />
+        </>
+      ) : page === "Installation" ? (
+        <>
+          <p>Install Rivet UI in your React or React Native project.</p>
+          {import.meta.env.VITE_REGISTRY_RELEASE === "true" && <Block text="npm install @thepscreator/rivet-ui" />}
+          <p><a href={`/rivet-ui-${registry.version}.tgz`} download>Download the release archive</a> or use these commands in your project directory.</p>
+          <Block text={`curl -fLO ${registry.homepage}/rivet-ui-${registry.version}.tgz\nnpm install ./rivet-ui-${registry.version}.tgz`} />
+          <h2>Next.js and Vite</h2>
+          <p>
+            Import the stylesheet once in app/layout.tsx or src/main.tsx. In
+            Next.js, use a client component for event handlers.
+          </p>
+          <Block text={'import "@thepscreator/rivet-ui/styles.css";'} />
+          <Block
+            text={
+              'import { Button } from "@thepscreator/rivet-ui";\n\nexport default function Example() {\n  return <Button>Save changes</Button>;\n}'
+            }
+          />
+        </>
+      ) : page === "Theming" ? (
+        <>
+          <p>
+            Override CSS custom properties globally or on a container to
+            customize all nested components.
+          </p>
+          <Block
+            text={
+              ".my-theme {\n  --rv-accent: #5140bc;\n  --rv-radius: 16px;\n  --rv-text: #232039;\n  --rv-surface: #fff;\n  --rv-soft: #eeebff;\n  --rv-line: #d8d5ed;\n  --rv-track: #aaa6be;\n}"
+            }
+          />
+          <div
+            className="example"
+            style={
+              {
+                "--rv-accent": "#5140bc",
+                "--rv-radius": "16px",
+              } as React.CSSProperties
+            }
+          >
+            <Button>Example</Button>
+            <Switch aria-label="Theme example" defaultChecked />
+          </div>
+        </>
+      ) : (
+        <>
+          <p>
+            Follow the <a href="#installation">installation steps</a> to install
+            the archive in your React Native project. Skip the CSS import. All
+            55 components are available from the native entry. See the React
+            Native usage tab on each component page.
+          </p>
+          <Block
+            text={
+              'import { Button, Card, Input, Switch } from "@thepscreator/rivet-ui/native";\nimport { useState } from "react";\n\nexport default function Profile() {\n  const [active, setActive] = useState(false);\n  return (\n    <Card>\n      <Input placeholder="Name" />\n      <Switch value={active} onValueChange={setActive} />\n      <Button onPress={() => setActive(true)}>Enable</Button>\n    </Card>\n  );\n}'
+            }
+          />
+        </>
+      )}
+    </section>
+  );
+}
+const variants = [
+  "primary",
+  "secondary",
+  "outline",
+  "ghost",
+  "danger",
+] as const;
+const tones = ["neutral", "success", "warning", "danger"] as const;
+const sizes = ["small", "medium", "large"] as const;
+function Dropdown({
+  label,
+  value,
+  values,
+  set,
+}: {
+  label: string;
+  value: string;
+  values: readonly string[];
+  set: (s: any) => void;
+}) {
+  return (
+    <label className="drop">
+      {label}
+      <span>
+        <select value={value} onChange={(e) => set(e.target.value)}>
+          {values.map((v) => (
+            <option value={v} key={v}>
+              {title(v)}
+            </option>
+          ))}
+        </select>
+        <ChevronDown />
+      </span>
+    </label>
+  );
+}
+function Example({ name }: { name: Name }) {
+  const [variant, V] = useState<NonNullable<ButtonProps["variant"]>>("primary");
+  const [tone, T] = useState<(typeof tones)[number]>("neutral");
+  const [size, S] = useState<Size>("medium");
+  const [disabled, D] = useState(false),
+    [loading, L] = useState(false),
+    [checked, C] = useState(true);
+  const [value, N] = useState(65),
+    [tab, A] = useState(0),
+    [code, K] = useState(false),
+    [count, P] = useState(0),
+    [reset, R] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const items = ["Overview", "Activity", "Settings"];
+  const action = () => P((c) => c + 1);
+  const flags = (disabled ? " disabled" : "") + (loading ? " loading" : "");
+  const sz = ' size="' + size + '"';
+  const props = { size, disabled };
+  let demo: React.ReactNode,
+    snippet = "",
+    extra = "",
+    imports: string = name;
+  switch (name) {
+    case "Button":
+      demo = (
+        <Button {...props} variant={variant} loading={loading} onClick={action}>
+          {!loading && <Plus size={18} />}Create project
+        </Button>
+      );
+      snippet =
+        '<Button variant="' +
+        variant +
+        '"' +
+        sz +
+        flags +
+        ">\n  " +
+        (loading ? "" : '<span aria-hidden="true">＋</span> ') +
+        "Create project\n</Button>";
+      break;
+    case "Badge":
+      demo = <Badge variant={tone}>In review</Badge>;
+      snippet = '<Badge variant="' + tone + '">In review</Badge>';
+      break;
+    case "Alert":
+      demo = <Alert variant={tone}>Your changes have been saved.</Alert>;
+      snippet =
+        '<Alert variant="' + tone + '">Your changes have been saved.</Alert>';
+      break;
+    case "Avatar":
+      demo = <Avatar size={size}>JD</Avatar>;
+      snippet = "<Avatar" + sz + ">JD</Avatar>";
+      break;
+    case "Card":
+      demo = (
+        <Card>
+          <strong>Team workspace</strong>
+          <p>Manage projects and files.</p>
+        </Card>
+      );
+      snippet =
+        "<Card>\n  <strong>Team workspace</strong>\n  <p>Manage projects and files.</p>\n</Card>";
+      break;
+    case "Accordion":
+      demo = (
+        <Accordion summary="Does Rivet support Vite?">
+          Yes. Use the React package and import its CSS.
+        </Accordion>
+      );
+      snippet =
+        '<Accordion summary="Does Rivet support Vite?">\n  Yes. Use the React package and import its CSS.\n</Accordion>';
+      break;
+    case "Dialog":
+      demo = (
+        <>
+          <Button onClick={() => dialog.current?.showModal()}>
+            Open dialog
+          </Button>
+          <Dialog ref={dialog} aria-label="Project details">
+            <h2>Project details</h2>
+            <p>These settings apply to your workspace.</p>
+            <Button onClick={() => dialog.current?.close()}>Close</Button>
+          </Dialog>
+        </>
+      );
+      imports = "Button, Dialog";
+      extra = 'import { useRef } from "react";\n';
+      snippet =
+        '<>\n  <Button onClick={() => ref.current?.showModal()}>Open dialog</Button>\n  <Dialog ref={ref} aria-label="Project details">\n    <h2>Project details</h2>\n    <p>These settings apply to your workspace.</p>\n    <Button onClick={() => ref.current?.close()}>Close</Button>\n  </Dialog>\n</>';
+      break;
+    case "Checkbox":
+    case "Switch": {
+      const Control = name === "Switch" ? Switch : Checkbox;
+      demo = (
+        <label className="inline">
+          <Control
+            disabled={disabled}
+            checked={checked}
+            onChange={(e) => C(e.target.checked)}
+          />
+          Notifications
+        </label>
+      );
+      snippet =
+        "<label><" +
+        name +
+        flags +
+        (checked ? " defaultChecked" : "") +
+        " /> Notifications</label>";
+      break;
+    }
+    case "Input":
+      demo = (
+        <Input
+          {...props}
+          placeholder="Project name"
+          aria-label="Project name"
+        />
+      );
+      snippet =
+        "<Input" +
+        sz +
+        flags +
+        ' placeholder="Project name" aria-label="Project name" />';
+      break;
+    case "Progress":
+      demo = <Progress value={value} aria-label="Completion" />;
+      snippet = "<Progress value={" + value + '} aria-label="Completion" />';
+      break;
+    case "Slider":
+      demo = (
+        <Slider
+          value={value}
+          aria-label="Volume"
+          disabled={disabled}
+          onChange={(e) => N(+e.target.value)}
+        />
+      );
+      snippet =
+        "<Slider defaultValue={" +
+        value +
+        '} aria-label="Volume"' +
+        flags +
+        " />";
+      break;
+    case "Select":
+      demo = (
+        <Select {...props} aria-label="Role">
+          <option>Editor</option>
+          <option>Viewer</option>
+        </Select>
+      );
+      snippet =
+        "<Select" +
+        sz +
+        flags +
+        ' aria-label="Role">\n  <option>Editor</option>\n  <option>Viewer</option>\n</Select>';
+      break;
+    case "Tabs":
+      demo = (
+        <Tabs aria-label="Sections" items={items} value={tab} onChange={A} />
+      );
+      extra = 'import { useState } from "react";\n';
+      snippet =
+        '<Tabs aria-label="Sections" items={["Overview", "Activity", "Settings"]}\n  value={tab} onChange={setTab} />';
+      break;
+  }
+  const setup =
+    name === "Dialog"
+      ? "  const ref = useRef<HTMLDialogElement>(null);\n"
+      : name === "Tabs"
+        ? "  const [tab, setTab] = useState(" + tab + ");\n"
+        : "";
+  const source =
+    '"use client";\n\n' +
+    extra +
+    "import { " +
+    imports +
+    ' } from "@thepscreator/rivet-ui";\n\nexport default function Example() {\n' +
+    setup +
+    "  return (\n    " +
+    snippet.replaceAll("\n", "\n    ") +
+    "\n  );\n}";
+  function toggle(label: string, on: boolean, set: (v: boolean) => void) {
+    return (
+      <label className="inline">
+        <Switch checked={on} onChange={(e) => set(e.target.checked)} />
+        {label}
+      </label>
+    );
+  }
+  return (
+    <>
+      <h1>{name}</h1>
+      <p className="lead">{catalog[name][1]}</p>
+      <div className="play">
+        <div className="toolbar">
+          {["Preview", "Code"].map((label, i) => (
+            <button
+              key={label}
+              aria-pressed={code === !!i}
+              onClick={() => K(!!i)}
+            >
+              {i ? <CodeXml /> : <Eye />}
+              {label}
+            </button>
+          ))}
+          <div className="tools">
+            <button
+              className="icon"
+              aria-label="Reset preview"
+              title="Reset preview"
+              onClick={() => {
+                V("primary");
+                T("neutral");
+                S("medium");
+                D(false);
+                L(false);
+                C(true);
+                N(65);
+                A(0);
+                P(0);
+                R(reset + 1);
+                K(false);
+              }}
+            >
+              <RotateCcw />
+            </button>
+            <i />
+            <Copier text={source} />
+          </div>
+        </div>
+        {code ? (
+          <pre>{source}</pre>
+        ) : (
+          <div className="stage" key={reset}>
+            {demo}
+            {count > 0 && (
+              <small role="status">
+                Clicked {count} {count === 1 ? "time" : "times"}
+              </small>
+            )}
+          </div>
+        )}
+        {!["Card", "Dialog", "Accordion"].includes(name) && (
+          <div className="controls">
+            {name === "Button" && (
+              <Dropdown
+                label="Variant"
+                value={variant}
+                values={variants}
+                set={V}
+              />
+            )}
+            {["Badge", "Alert"].includes(name) && (
+              <Dropdown label="Variant" value={tone} values={tones} set={T} />
+            )}
+            {["Button", "Avatar", "Input", "Select"].includes(name) && (
+              <Dropdown label="Size" value={size} values={sizes} set={S} />
+            )}
+            {[
+              "Button",
+              "Checkbox",
+              "Input",
+              "Switch",
+              "Select",
+              "Slider",
+            ].includes(name) && toggle("Disabled", disabled, D)}
+            {name === "Button" && toggle("Loading", loading, L)}
+            {["Checkbox", "Switch"].includes(name) &&
+              toggle("Checked", checked, C)}
+            {["Progress", "Slider"].includes(name) && (
+              <label className="inline">
+                Value{" "}
+                <Slider value={value} onChange={(e) => N(+e.target.value)} />{" "}
+                {value}
+              </label>
+            )}
+            {name === "Tabs" && <>Selected view · {items[tab]}</>}
+          </div>
+        )}
+      </div>
+      {name === "Button" && (
+        <>
+          <h2>Variants</h2>
+          <div className="example">
+            {variants.map((v) => (
+              <Button
+                variant={v}
+                key={v}
+                onClick={() => {
+                  V(v);
+                  K(false);
+                }}
+              >
+                {title(v)}
+              </Button>
+            ))}
+          </div>
+          <h2>Sizes</h2>
+          <div className="example">
+            {sizes.map((s) => (
+              <Button
+                size={s}
+                key={s}
+                onClick={() => {
+                  S(s);
+                  K(false);
+                }}
+              >
+                {title(s)}
+              </Button>
+            ))}
+          </div>
+        </>
+      )}
+      <Usage name={name} source={source} />
+    </>
+  );
+}
+
+function Usage({ name, source }: { name: string; source?: string }) {
+  const [native, set] = useState(false);
+  const entry = byName.get(name)!;
+  const platform = native ? entry.native : entry.web;
+  const props = Object.entries(platform.props) as [
+    string,
+    { type: string; required: boolean },
+  ][];
+  return (
+    <>
+      <h2>Usage</h2>
+      <div className="usage">
+        <button aria-pressed={!native} onClick={() => set(false)}>
+          Next.js & Vite
+        </button>
+        <button aria-pressed={native} onClick={() => set(true)}>
+          React Native
+        </button>
+      </div>
+      <Block text={!native && source ? source : platform.example} />
+      {props.length > 0 && (
+        <>
+          <h2>Props</h2>
+          <div className="props">
+            {props.map(([key, v]) => (
+              <div key={key}>
+                <strong>
+                  {key}
+                  {v.required ? "" : "?"}
+                </strong>
+                <code>{v.type}</code>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </>
+  );
+}
+function Extra({ name }: { name: keyof typeof examples }) {
+  const [code, set] = useState(false),
+    [tick, reset] = useState(0);
+  const entry = byName.get(name)!;
+  const [notice, notify] = useState("");
+  const Demo = examples[name];
+  return (
+    <>
+      <h1>{name}</h1>
+      <p className="lead">{entry.description}</p>
+      <div className="play">
+        <div className="toolbar">
+          <button aria-pressed={!code} onClick={() => set(false)}>
+            <Eye />
+            Preview
+          </button>
+          <button aria-pressed={code} onClick={() => set(true)}>
+            <CodeXml />
+            Code
+          </button>
+          <div className="tools">
+            <button
+              className="icon"
+              aria-label="Reset preview"
+              title="Replay preview"
+              onClick={() => {
+                reset(tick + 1);
+                set(false);
+                notify("");
+              }}
+            >
+              <RotateCcw />
+            </button>
+            <i />
+            <Copier text={entry.web.example} />
+          </div>
+        </div>
+        {code ? (
+          <pre>{entry.web.example}</pre>
+        ) : (
+          <div key={tick} className="stage">
+            <Demo
+              onAction={(v) =>
+                notify(
+                  typeof v === "number"
+                    ? "Selected option " + (v + 1)
+                    : v + " selected",
+                )
+              }
+            />
+            {notice && <small role="status">{notice}</small>}
+          </div>
+        )}
+      </div>
+      <Usage name={name} />
+    </>
+  );
+}
+function App() {
+  const [page, set] = useState(route),
+    [dark, theme] = useState(localStorage.theme === "dark"),
+    [open, menu] = useState(false),
+    [query, search] = useState("");
+  const modal = useRef<HTMLDialogElement>(null);
+  function find() {
+    search("");
+    modal.current?.showModal();
+    modal.current?.querySelector("input")?.focus();
+  }
+  useEffect(() => {
+    function change() {
+      set(route());
+      window.scrollTo(0, 0);
+      menu(false);
+      modal.current?.close();
+    }
+    function key(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+        e.preventDefault();
+        find();
+      }
+      if (e.key === "Escape") menu(false);
+    }
+    window.addEventListener("hashchange", change);
+    window.addEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("hashchange", change);
+      window.removeEventListener("keydown", key);
+    };
+  }, []);
+  useEffect(() => {
+    document.title = page + " · Rivet UI";
+    document.documentElement.dataset.theme = localStorage.theme = dark
+      ? "dark"
+      : "light";
+  }, [page, dark]);
+  const results = pages.filter((p) =>
+    p.toLowerCase().includes(query.trim().toLowerCase()),
+  );
+  const idx = pages.indexOf(page);
+  const guide = page in guides;
+  function nav(p: string) {
+    const Icon =
+      guides[p as keyof typeof guides] ||
+      catalog[p as Name]?.[0] ||
+      groups[byName.get(p)!.group];
+    return (
+      <a
+        href={link(p)}
+        key={p}
+        aria-current={p === page ? "page" : undefined}
+        onClick={() => {
+          modal.current?.close();
+          menu(false);
+        }}
+      >
+        <Icon />
+        {p}
+      </a>
+    );
+  }
+  return (
+    <>
+      <header>
+        <button
+          aria-label="Menu"
+          className="icon mobile"
+          onClick={() => menu(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <a href="#button" className="brand">
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden
+          >
+            <path
+              fill="#ff6226"
+              d="M2 3h18c12 0 13 16 2 18l8 8H19L8 16h11a3 3 0 0 0 0-6H2Z"
+            />
+            <path fill="#ed4204" d="M2 13l8 9v7H2Z" />
+            <path fill="#ce3500" d="M22 21l-8 2-6-7h11Z" />
+          </svg>
+          Rivet UI
+        </a>
+        <span className="version">v0.2.0</span>
+        <a className="agent" href="#ai-agents">
+          <Bot /> AI Agents
+        </a>
+        <button
+          className="search"
+          onClick={find}
+          aria-label="Search documentation"
+        >
+          <Search />
+          <span>Search docs...</span>
+          <kbd>⌘ K</kbd>
+        </button>
+        <i />
+        <button
+          className="icon"
+          aria-label="Toggle theme"
+          onClick={() => theme(!dark)}
+        >
+          {dark ? <Sun /> : <Moon />}
+        </button>
+      </header>
+      {open && (
+        <button
+          className="veil"
+          aria-label="Close menu"
+          onClick={() => menu(false)}
+        />
+      )}
+      <aside className={open ? "open" : ""}>
+        <nav>
+          <h3>Getting started</h3>
+          {Object.keys(guides).map(nav)}
+          {["Components", ...Object.keys(groups)].map((group) => (
+            <React.Fragment key={group}>
+              <h3>{group}</h3>
+              {registry.components
+                .filter((c) => c.group === group)
+                .map((c) => nav(c.name))}
+            </React.Fragment>
+          ))}
+        </nav>
+      </aside>
+      <main>
+        <article>
+          <div className="crumb">
+            {guide ? "Getting started" : byName.get(page)?.group}
+            <ChevronRight />
+            <strong>{page}</strong>
+            <div className="tools">
+              {[-1, 1].map((d) => {
+                const dest = pages[idx + d];
+                return (
+                  dest && (
+                    <a
+                      className="icon"
+                      href={link(dest)}
+                      title={dest}
+                      aria-label={dest}
+                      key={d}
+                    >
+                      {d === 1 ? <ChevronRight /> : <ChevronLeft />}
+                    </a>
+                  )
+                );
+              })}
+            </div>
+          </div>
+          {guide ? (
+            <Guide page={page} />
+          ) : page in catalog ? (
+            <Example key={page} name={page as Name} />
+          ) : (
+            <Extra key={page} name={page as keyof typeof examples} />
+          )}
+        </article>
+      </main>
+      <dialog className="finder" aria-label="Search documentation" ref={modal}>
+        <div>
+          <Search />
+          <input
+            type="search"
+            placeholder="Search documentation..."
+            value={query}
+            onChange={(e) => search(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && results.length) {
+                location.hash = link(results[0]);
+                modal.current?.close();
+                menu(false);
+              }
+            }}
+          />
+          <button
+            className="icon"
+            aria-label="Close search"
+            onClick={() => modal.current?.close()}
+          >
+            <X />
+          </button>
+        </div>
+        <nav>
+          {results.map(nav)}
+          {!results.length && <p>No matching pages</p>}
+        </nav>
+      </dialog>
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<App />);

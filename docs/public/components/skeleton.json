@@ -1,0 +1,25 @@
+{
+  "name": "Skeleton",
+  "group": "Feedback",
+  "description": "Reserve space while content loads.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "lines": {
+        "type": "number | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Skeleton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Skeleton lines={3} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "lines": {
+        "type": "number | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { Skeleton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Skeleton lines={3} />;\n}\n"
+  }
+}

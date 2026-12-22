@@ -1,0 +1,97 @@
+{
+  "name": "Button",
+  "group": "Components",
+  "description": "Trigger an action.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "defaultChecked": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | number | readonly string[] | undefined",
+        "required": false
+      },
+      "aria-label": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "onChange": {
+        "type": "ChangeEventHandler<HTMLButtonElement, Element> | undefined",
+        "required": false
+      },
+      "onClick": {
+        "type": "MouseEventHandler<HTMLButtonElement> | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "value": {
+        "type": "string | number | readonly string[] | undefined",
+        "required": false
+      },
+      "className": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "size": {
+        "type": "\"small\" | \"medium\" | \"large\" | undefined",
+        "required": false
+      },
+      "variant": {
+        "type": "\"danger\" | \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | undefined",
+        "required": false
+      },
+      "loading": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Button } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Button onClick={() => console.log(\"Create\")}>Create project</Button>;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "onPress": {
+        "type": "((event: GestureResponderEvent) => void) | null | undefined",
+        "required": false
+      },
+      "children": {
+        "type": "React.ReactNode | ((state: PressableStateCallbackType) => React.ReactNode)",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | null | undefined",
+        "required": false
+      },
+      "accessibilityLabel": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "aria-label": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "size": {
+        "type": "\"small\" | \"medium\" | \"large\" | undefined",
+        "required": false
+      },
+      "variant": {
+        "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\" | undefined",
+        "required": false
+      },
+      "loading": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { Button } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Button onPress={() => console.log(\"Create\")}>Create project</Button>;\n}\n"
+  }
+}

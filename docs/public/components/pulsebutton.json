@@ -1,0 +1,33 @@
+{
+  "name": "PulseButton",
+  "group": "Motion",
+  "description": "Draw attention to a call to action on hover or press.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { PulseButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PulseButton label=\"Launch project\" onPress={() => console.log(\"Launch\")} />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { PulseButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PulseButton label=\"Launch project\" onPress={() => console.log(\"Launch\")} />\n  );\n}\n"
+  }
+}

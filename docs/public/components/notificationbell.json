@@ -1,0 +1,33 @@
+{
+  "name": "NotificationBell",
+  "group": "Motion",
+  "description": "Ring a notification bell and clear the unread count.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "count": {
+        "type": "number",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { NotificationBell } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <NotificationBell count={3} onPress={() => console.log(\"Inbox\")} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "count": {
+        "type": "number",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { NotificationBell } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <NotificationBell count={3} onPress={() => console.log(\"Inbox\")} />;\n}\n"
+  }
+}

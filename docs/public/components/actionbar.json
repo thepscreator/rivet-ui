@@ -1,0 +1,33 @@
+{
+  "name": "ActionBar",
+  "group": "Navigation",
+  "description": "Group related actions in one compact toolbar.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "onSelect": {
+        "type": "(index: number) => void",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ActionBar } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ActionBar\n      items={[\"Edit\", \"Share\", \"Save\"]}\n      onSelect={(i) => console.log(i)}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "onSelect": {
+        "type": "(index: number) => void",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { ActionBar } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ActionBar\n      items={[\"Edit\", \"Share\", \"Save\"]}\n      onSelect={(i) => console.log(i)}\n    />\n  );\n}\n"
+  }
+}

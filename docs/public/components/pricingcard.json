@@ -1,0 +1,57 @@
+{
+  "name": "PricingCard",
+  "group": "Layout",
+  "description": "Present a plan with its price, benefits and action.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "title": {
+        "type": "string",
+        "required": true
+      },
+      "price": {
+        "type": "string",
+        "required": true
+      },
+      "features": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "action": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { PricingCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PricingCard\n      title=\"Studio\"\n      price=\"$24 / month\"\n      features={[\"Unlimited projects\", \"Five seats\"]}\n      action=\"Choose Studio\"\n      onPress={() => console.log(\"Studio\")}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "title": {
+        "type": "string",
+        "required": true
+      },
+      "price": {
+        "type": "string",
+        "required": true
+      },
+      "features": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "action": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { PricingCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PricingCard\n      title=\"Studio\"\n      price=\"$24 / month\"\n      features={[\"Unlimited projects\", \"Five seats\"]}\n      action=\"Choose Studio\"\n      onPress={() => console.log(\"Studio\")}\n    />\n  );\n}\n"
+  }
+}

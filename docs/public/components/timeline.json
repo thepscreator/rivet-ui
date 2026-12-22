@@ -1,0 +1,25 @@
+{
+  "name": "Timeline",
+  "group": "Data",
+  "description": "Show events in chronological order.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Timeline } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Timeline items={[\"Project created\", \"Review complete\", \"Released\"]} />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { Timeline } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Timeline items={[\"Project created\", \"Review complete\", \"Released\"]} />\n  );\n}\n"
+  }
+}

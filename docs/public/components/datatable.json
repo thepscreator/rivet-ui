@@ -1,0 +1,33 @@
+{
+  "name": "DataTable",
+  "group": "Data",
+  "description": "Compare records in a compact table.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "headers": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "rows": {
+        "type": "readonly (readonly string[])[]",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { DataTable } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <DataTable\n      headers={[\"Project\", \"Status\"]}\n      rows={[\n        [\"Rivet\", \"Live\"],\n        [\"Studio\", \"Draft\"],\n      ]}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "headers": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "rows": {
+        "type": "readonly (readonly string[])[]",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { DataTable } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <DataTable\n      headers={[\"Project\", \"Status\"]}\n      rows={[\n        [\"Rivet\", \"Live\"],\n        [\"Studio\", \"Draft\"],\n      ]}\n    />\n  );\n}\n"
+  }
+}

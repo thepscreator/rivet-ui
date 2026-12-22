@@ -1,0 +1,11 @@
+{
+  "name": "rivet-docs",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "vite": "^7",
+    "@thepscreator/rivet-ui": "*",
+    "lucide-react": "latest",
+    "@fontsource-variable/inter": "^5"
+  }
+}

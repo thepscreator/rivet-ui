@@ -1,0 +1,12 @@
+node_modules
+target
+dist
+.next
+test-results
+*.tsbuildinfo
+.DS_Store
+
+*.tgz
+.vercel/
+.env*
+.npmrc

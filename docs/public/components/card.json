@@ -1,0 +1,57 @@
+{
+  "name": "Card",
+  "group": "Components",
+  "description": "Group related content.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "defaultChecked": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | number | readonly string[] | undefined",
+        "required": false
+      },
+      "aria-label": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "onChange": {
+        "type": "ChangeEventHandler<HTMLDivElement, Element> | undefined",
+        "required": false
+      },
+      "onClick": {
+        "type": "MouseEventHandler<HTMLDivElement> | undefined",
+        "required": false
+      },
+      "className": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Card } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Card>Workspace</Card>;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "children": {
+        "type": "React.ReactNode",
+        "required": false
+      },
+      "accessibilityLabel": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "aria-label": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { Card } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Card>Workspace</Card>;\n}\n"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "AvatarGroup",
+  "group": "Data",
+  "description": "Display initials with an overflow count.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "names": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "limit": {
+        "type": "number | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { AvatarGroup } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <AvatarGroup\n      names={[\"Ada Lee\", \"Kai Yu\", \"Maya Roy\", \"Sam Fox\"]}\n      limit={3}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "names": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "limit": {
+        "type": "number | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { AvatarGroup } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <AvatarGroup\n      names={[\"Ada Lee\", \"Kai Yu\", \"Maya Roy\", \"Sam Fox\"]}\n      limit={3}\n    />\n  );\n}\n"
+  }
+}

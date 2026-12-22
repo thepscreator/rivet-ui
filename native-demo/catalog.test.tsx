@@ -1,0 +1,115 @@
+import React from "react";
+import { render, fireEvent, screen } from "@testing-library/react-native";
+import { examples } from "./examples";
+import * as library from "@thepscreator/rivet-ui/native";
+test("catalog parity", () => {
+  expect(Object.keys(library).sort()).toEqual(Object.keys(examples).sort());
+  expect(Object.keys(library).length).toBeGreaterThanOrEqual(50);
+});
+test.each(Object.entries(examples))("renders %s", (_, Demo) => {
+  const view = render(<Demo />);
+  expect(view.toJSON()).toBeTruthy();
+});
+test("native interactions", () => {
+  const view = render(<examples.Checkbox />);
+  fireEvent.press(screen.getByRole("checkbox"));
+  expect(screen.getByRole("checkbox")).toBeChecked();
+});
+test("interact with Select", () => {
+  render(<examples.Select />);
+  fireEvent.press(screen.getByText(/Role/));
+  fireEvent.press(screen.getByText("Viewer"));
+  expect(screen.getByText(/Role · Viewer/)).toBeTruthy();
+});
+test("interact with Dialog", () => {
+  render(<examples.Dialog />);
+  fireEvent.press(screen.getByText("Open"));
+  fireEvent.press(screen.getByText("Close"));
+});
+test("interact with Slider", () => {
+  render(<examples.Slider />);
+  fireEvent(screen.getByLabelText("Volume"), "accessibilityAction", {
+    nativeEvent: { actionName: "increment" },
+  });
+  expect(screen.getByLabelText("Volume").props.accessibilityValue.now).toBe(41);
+});
+test("interact with NumberInput", () => {
+  render(<examples.NumberInput />);
+  fireEvent.press(screen.getByLabelText("Increase"));
+  expect(screen.getByText(/Seats · 4/)).toBeTruthy();
+});
+test("interact with FlipCard", () => {
+  render(<examples.FlipCard />);
+  fireEvent.press(screen.getByText("Flip card"));
+  expect(screen.getByText(/Rust-powered/)).toBeTruthy();
+});
+test("interact with PinInput", () => {
+  render(<examples.PinInput />);
+  fireEvent.changeText(
+    screen.getByLabelText("Verification code"),
+    "abc12345678",
+  );
+  expect(screen.getByDisplayValue("123456")).toBeTruthy();
+});
+test.each([
+  ["Toggle", "Toggle", true],
+  ["RadioGroup", "○ Team", 1],
+  ["ChipGroup", "Code", [1]],
+  ["Stepper", "2 Plan", 1],
+  ["Pagination", "Next", 2],
+  ["LikeButton", "♡ LikeButton", true],
+  ["BookmarkButton", "＋ BookmarkButton", true],
+  ["Carousel", "→", 1],
+  ["Rating", "☆", 1],
+  ["ColorPicker", " ", "#cc400d"],
+] as const)("%s emits a controlled value", (name, text, next) => {
+  const Component = library[name];
+  const fn = jest.fn();
+  render(
+    <Component
+      label={name}
+      items={[
+        "Design",
+        name === "ChipGroup" ? "Code" : name === "Stepper" ? "Plan" : "Team",
+      ]}
+      total={5}
+      colors={["#cc400d"]}
+      onValueChange={fn}
+    />,
+  );
+  fireEvent.press(screen.getAllByText(text, { normalizer: (s) => s })[0]);
+  expect(fn).toHaveBeenCalledWith(next);
+});
+test("password and search", () => {
+  render(
+    <>
+      <library.PasswordInput label="Secret" />
+      <library.SearchInput label="Find" />
+    </>,
+  );
+  fireEvent.press(screen.getByText("Show"));
+  expect(screen.getByLabelText("Secret").props.secureTextEntry).toBe(false);
+  fireEvent.changeText(screen.getByLabelText("Find"), "abc");
+  fireEvent.press(screen.getByText("Clear"));
+  expect(screen.getByLabelText("Find").props.value).toBe("");
+});
+test("menu and tabs", () => {
+  const fn = jest.fn();
+  render(
+    <>
+      <library.Menu label="Actions" items={["Publish"]} onSelect={fn} />
+      <library.Tabs items={["One", "Two"]} value={0} onChange={fn} />
+    </>,
+  );
+  fireEvent.press(screen.getByText(/Actions/));
+  fireEvent.press(screen.getByText("Publish"));
+  expect(fn).toHaveBeenCalledWith(0);
+  fireEvent.press(screen.getByText("Two"));
+  expect(fn).toHaveBeenLastCalledWith(1);
+});
+test("disabled controls reject input", () => {
+  const fn = jest.fn();
+  render(<library.Toggle label="Mute" disabled onValueChange={fn} />);
+  fireEvent.press(screen.getByText("Mute"));
+  expect(fn).not.toHaveBeenCalled();
+});

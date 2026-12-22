@@ -1,0 +1,65 @@
+{
+  "name": "Tabs",
+  "group": "Components",
+  "description": "Choose a view.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "defaultChecked": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | number | readonly string[] | undefined",
+        "required": false
+      },
+      "aria-label": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "onClick": {
+        "type": "MouseEventHandler<HTMLDivElement> | undefined",
+        "required": false
+      },
+      "className": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      },
+      "onChange": {
+        "type": "(index: number) => void",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Tabs } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [value, set] = React.useState(0);\n  return <Tabs items={[\"Activity\", \"Settings\"]} value={value} onChange={set} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      },
+      "onChange": {
+        "type": "(index: number) => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { Tabs } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [value, set] = React.useState(0);\n  return <Tabs items={[\"Activity\", \"Settings\"]} value={value} onChange={set} />;\n}\n"
+  }
+}

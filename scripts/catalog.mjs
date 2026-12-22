@@ -1,0 +1,264 @@
+// Sample expressions are type-checked and bundled with the example applications.
+import fs from "node:fs";
+import ts from "typescript";
+import { format } from "prettier";
+const write = fs.writeFileSync;
+const pkg = JSON.parse(fs.readFileSync("ui/package.json"));
+const base = {
+  Accordion: [
+    "Expand a section.",
+    "<Accordion summary='Getting started'>Install Rivet UI.</Accordion>",
+  ],
+  Alert: [
+    "Announce a change.",
+    "<Alert variant='success'>Project saved</Alert>",
+  ],
+  Avatar: ["Identify a person.", "<Avatar>JD</Avatar>"],
+  Badge: ["Mark a status.", "<Badge variant='success'>Live</Badge>"],
+  Button: [
+    "Trigger an action.",
+    "<Button onClick={()=>console.log('Create')}>Create project</Button>",
+    "<Button onPress={()=>console.log('Create')}>Create project</Button>",
+  ],
+  Card: ["Group related content.", "<Card>Workspace</Card>"],
+  Checkbox: [
+    "Choose an option.",
+    "<label><Checkbox/> Notifications</label>",
+    "<Checkbox label='Notifications' value={value} onValueChange={set}/>",
+    "false",
+  ],
+  Dialog: [
+    "Present a modal task.",
+    "<> <button onClick={()=>ref.current?.showModal()}>Open</button><Dialog ref={ref} aria-label='Details'>Details<button onClick={()=>ref.current?.close()}>Close</button></Dialog></>",
+    "<><Button onPress={()=>set(true)}>Open</Button><Dialog title='Details' visible={value} onClose={()=>set(false)}>Project details</Dialog></>",
+    "false",
+  ],
+  Input: [
+    "Collect text.",
+    "<Input aria-label='Name' placeholder='Name'/>",
+    "<Input accessibilityLabel='Name' placeholder='Name'/>",
+  ],
+  Progress: [
+    "Show task completion.",
+    "<Progress aria-label='Progress' value={65}/>",
+    "<Progress label='Progress' value={65}/>",
+  ],
+  Select: [
+    "Choose from a list.",
+    "<Select aria-label='Role'><option>Editor</option><option>Viewer</option></Select>",
+    "<Select label='Role' items={['Editor','Viewer']} value={value} onChange={set}/>",
+    "0",
+  ],
+  Slider: [
+    "Choose a number in a range.",
+    "<Slider aria-label='Volume' defaultValue={40}/>",
+    "<Slider label='Volume' value={value} onValueChange={set}/>",
+    "40",
+  ],
+  Switch: [
+    "Enable a setting.",
+    "<Switch aria-label='Enabled'/>",
+    "<Switch accessibilityLabel='Enabled' value={value} onValueChange={set}/>",
+    "false",
+  ],
+  Tabs: [
+    "Choose a view.",
+    "<Tabs items={['Activity','Settings']} value={value} onChange={set}/>",
+    null,
+    "0",
+  ],
+};
+const specs = Object.entries(base).map(
+  ([name, [description, web, native, state]]) => ({
+    name,
+    description,
+    web,
+    native: native ?? web,
+    state,
+    group: "Components",
+  }),
+);
+for (const line of fs
+  .readFileSync("ui/catalog.tsv", "utf8")
+  .trim()
+  .split("\n")) {
+  const [name, group, description, props] = line.split("\t");
+  const example = "<" + name + " " + props + "/>";
+  specs.push({ name, group, description, web: example, native: example });
+}
+const platforms = ["web", "native"];
+const program = ts.createProgram(
+  ["ui/dist/index.d.ts", "ui/dist/native.d.ts"],
+  {
+    module: ts.ModuleKind.ESNext,
+    moduleResolution: ts.ModuleResolutionKind.Bundler,
+    skipLibCheck: true,
+    strict: true,
+    jsx: ts.JsxEmit.ReactJSX,
+  },
+);
+const checker = program.getTypeChecker();
+const records = specs.map(({ name, group, description }) => ({
+  name,
+  group,
+  description,
+}));
+for (const target of platforms) {
+  const native = target === "native",
+    entry = pkg.name + (native ? "/native" : "");
+  const file = program.getSourceFile(
+    "ui/dist/" + (native ? "native" : "index") + ".d.ts",
+  );
+  const exports = checker
+    .getExportsOfModule(checker.getSymbolAtLocation(file))
+    .filter(
+      (x) =>
+        checker.getTypeOfSymbolAtLocation(x, file).getCallSignatures().length,
+    );
+  if (
+    exports
+      .map((s) => s.name)
+      .sort()
+      .join() !==
+    specs
+      .map((s) => s.name)
+      .sort()
+      .join()
+  )
+    throw Error(
+      "Mismatched " + target + " components: " + exports.map((x) => x.name),
+    );
+  const examples = [];
+  for (const [i, s] of specs.entries()) {
+    const sig = checker
+      .getTypeOfSymbolAtLocation(
+        exports.find((x) => x.name === s.name),
+        file,
+      )
+      .getCallSignatures()[0];
+    const type = checker.getTypeOfSymbolAtLocation(sig.parameters[0], file);
+    const props = {};
+    for (const prop of type.getProperties()) {
+      if (["ref", "key"].includes(prop.name)) continue;
+      const decl = prop.declarations?.[0];
+      if (!decl) continue;
+      const common = [
+        "children",
+        "onPress",
+        "onClick",
+        "onValueChange",
+        "onChangeText",
+        "checked",
+        "defaultChecked",
+        "value",
+        "defaultValue",
+        "placeholder",
+        "disabled",
+        "onChange",
+        "accessibilityLabel",
+        "aria-label",
+        "min",
+        "max",
+        "step",
+        "editable",
+        "open",
+      ];
+      if (
+        decl.getSourceFile().fileName.includes("node_modules") &&
+        !common.includes(prop.name)
+      )
+        continue;
+      const t = checker.getTypeOfSymbolAtLocation(prop, decl);
+      props[prop.name] = {
+        type: checker
+          .typeToString(t, decl, ts.TypeFormatFlags.NoTruncation)
+          .replace(/\bSize\b/g, '"small" | "medium" | "large"')
+          .replace(
+            /\bButtonVariant\b/g,
+            '"primary" | "secondary" | "outline" | "ghost" | "danger"',
+          ),
+        required: !(prop.flags & ts.SymbolFlags.Optional),
+      };
+    }
+    const setup =
+      !native && s.name === "Dialog"
+        ? "const ref=React.useRef<HTMLDialogElement>(null);"
+        : (native || s.name === "Tabs") && s.state
+          ? "const [value,set]=React.useState(" + s.state + ");"
+          : "";
+    const body = "(){" + setup + "return (" + s[target] + ")}";
+    const snippet = await format(
+      (native ? "" : '"use client";\n') +
+        'import React from "react";\nimport {' +
+        s.name +
+        (native && s.name === "Dialog" ? ",Button" : "") +
+        '} from "' +
+        entry +
+        '";\nexport default function Example' +
+        body,
+      { parser: "typescript" },
+    );
+    records[i][target] = { import: entry, props, example: snippet };
+    examples.push(
+      s.name +
+        ":function " +
+        s.name +
+        "Demo" +
+        (native
+          ? body
+          : body
+              .replace(
+                "(){",
+                "({onAction=console.log}:{onAction?:(message:string|number)=>void}={}){",
+              )
+              .replaceAll("console.log(", "onAction(")),
+    );
+  }
+  const content = await format(
+    '"use client";\nimport React from "react";import {' +
+      specs.map((s) => s.name).join(",") +
+      '} from "' +
+      entry +
+      '";export const examples={' +
+      examples.join(",") +
+      "}",
+    { parser: "typescript" },
+  );
+  write((native ? "native-demo" : "docs/src") + "/examples.tsx", content);
+}
+const result = {
+  package: pkg.name,
+  homepage: pkg.homepage,
+  version: pkg.version,
+  stylesheet: pkg.name + "/styles.css",
+  components: records,
+};
+const json = JSON.stringify(result, null, 2) + "\n";
+const instructions =
+  `# Rivet UI ${pkg.version}
+
+- [GitHub](https://github.com/thepscreator/rivet-ui)
+- [Documentation](${pkg.homepage}/)
+- [Full component catalog](${pkg.homepage}/catalog.json)
+- [Single component lookup](${pkg.homepage}/components/button.json) — replace button with the lowercased component name.
+- Download ${pkg.homepage}/rivet-ui-${pkg.version}.tgz and run npm install ./rivet-ui-${pkg.version}.tgz from the project directory.
+- Use the local rivet-ui CLI to look up one item, for example rivet-ui Rating native tsx or rivet-ui Button next. Run rivet-ui list to enumerate components.
+- Read catalog.json for import paths, component props and runnable TSX examples. Filter components by name or group.
+- For Next.js or Vite import ${pkg.name}/styles.css once in the app entry. Keep event handlers in client components. Import individual named components from ${pkg.name}.
+- For iOS and Android use ${pkg.name}/native and skip CSS. Use the native example for callback names.
+- Consult dist/index.d.ts and dist/native.d.ts for inherited DOM or React Native props. Do not invent component names or import internal modules.
+- Prefer value with onValueChange for controlled fields when declared. Keep labels accessible. Replace example console callbacks with application handlers.
+
+` +
+  records
+    .map((r) => "- " + r.name + " (" + r.group + "): " + r.description)
+    .join("\n") +
+  "\n";
+for (const dir of ["ui", "docs/public"]) {
+  write(dir + "/catalog.json", json);
+  write(dir + "/llms.txt", instructions);
+}
+console.log("Generated", records.length, "components for both platforms");
+
+fs.mkdirSync("docs/public/components",{recursive:true})
+for (const record of records) write(`docs/public/components/${record.name.toLowerCase()}.json`,JSON.stringify(record,null,2)+"\n")

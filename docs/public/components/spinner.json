@@ -1,0 +1,25 @@
+{
+  "name": "Spinner",
+  "group": "Feedback",
+  "description": "Indicate an operation with unknown duration.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Spinner } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Spinner label=\"Saving changes\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { Spinner } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Spinner label=\"Saving changes\" />;\n}\n"
+  }
+}

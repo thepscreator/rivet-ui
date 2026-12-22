@@ -1,0 +1,65 @@
+{
+  "name": "Dialog",
+  "group": "Components",
+  "description": "Present a modal task.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "open": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultChecked": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "string | number | readonly string[] | undefined",
+        "required": false
+      },
+      "aria-label": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "children": {
+        "type": "ReactNode",
+        "required": false
+      },
+      "onChange": {
+        "type": "ChangeEventHandler<HTMLDialogElement, Element> | undefined",
+        "required": false
+      },
+      "onClick": {
+        "type": "MouseEventHandler<HTMLDialogElement> | undefined",
+        "required": false
+      },
+      "className": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Dialog } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const ref = React.useRef<HTMLDialogElement>(null);\n  return (\n    <>\n      {\" \"}\n      <button onClick={() => ref.current?.showModal()}>Open</button>\n      <Dialog ref={ref} aria-label=\"Details\">\n        Details<button onClick={() => ref.current?.close()}>Close</button>\n      </Dialog>\n    </>\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "children": {
+        "type": "React.ReactNode",
+        "required": true
+      },
+      "visible": {
+        "type": "boolean",
+        "required": true
+      },
+      "onClose": {
+        "type": "() => void",
+        "required": true
+      },
+      "title": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { Dialog, Button } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [value, set] = React.useState(false);\n  return (\n    <>\n      <Button onPress={() => set(true)}>Open</Button>\n      <Dialog title=\"Details\" visible={value} onClose={() => set(false)}>\n        Project details\n      </Dialog>\n    </>\n  );\n}\n"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Menu",
+  "group": "Navigation",
+  "description": "Open a list of contextual actions.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "onSelect": {
+        "type": "(index: number) => void",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Menu } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Menu\n      label=\"Actions\"\n      items={[\"Duplicate\", \"Archive\"]}\n      onSelect={(i) => console.log(i)}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "onSelect": {
+        "type": "(index: number) => void",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { Menu } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Menu\n      label=\"Actions\"\n      items={[\"Duplicate\", \"Archive\"]}\n      onSelect={(i) => console.log(i)}\n    />\n  );\n}\n"
+  }
+}

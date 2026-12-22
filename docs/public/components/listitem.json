@@ -1,0 +1,41 @@
+{
+  "name": "ListItem",
+  "group": "Data",
+  "description": "Combine a title, supporting text and a trailing action.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "title": {
+        "type": "string",
+        "required": true
+      },
+      "detail": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ListItem } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ListItem\n      title=\"Account settings\"\n      detail=\"Edit your profile\"\n      onPress={() => console.log(\"Edit\")}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "title": {
+        "type": "string",
+        "required": true
+      },
+      "detail": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { ListItem } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ListItem\n      title=\"Account settings\"\n      detail=\"Edit your profile\"\n      onPress={() => console.log(\"Edit\")}\n    />\n  );\n}\n"
+  }
+}

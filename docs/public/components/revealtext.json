@@ -1,0 +1,25 @@
+{
+  "name": "RevealText",
+  "group": "Motion",
+  "description": "Reveal text with a short entrance animation.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "text": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { RevealText } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <RevealText text=\"Build something remarkable.\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "text": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { RevealText } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <RevealText text=\"Build something remarkable.\" />;\n}\n"
+  }
+}
