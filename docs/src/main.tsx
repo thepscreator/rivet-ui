@@ -210,7 +210,8 @@ console.log(item.native.example);`}
       ) : page === "Installation" ? (
         <>
           <p>Install Rivet UI in your React or React Native project.</p>
-          {import.meta.env.VITE_REGISTRY_RELEASE === "true" && <Block text="npm install @thepscreator/rivet-ui" />}
+          <Block text={`npm install ${registry.package}`} />
+          <p><a href={`https://www.npmjs.com/package/${registry.package}`}>View on npm <ArrowUpRight /></a></p>
           <p><a href={`/rivet-ui-${registry.version}.tgz`} download>Download the release archive</a> or use these commands in your project directory.</p>
           <Block text={`curl -fLO ${registry.homepage}/rivet-ui-${registry.version}.tgz\nnpm install ./rivet-ui-${registry.version}.tgz`} />
           <h2>Next.js and Vite</h2>
@@ -810,7 +811,7 @@ function App() {
           </svg>
           Rivet UI
         </a>
-        <span className="version">v0.2.0</span>
+        <span className="version">v{registry.version}</span>
         <a className="agent" href="#ai-agents">
           <Bot /> AI Agents
         </a>

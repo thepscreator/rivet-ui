@@ -4,7 +4,15 @@
 
 A dependency-free Rust component catalog, static HTML renderer, and build-time compiler for React. The web output uses standard DOM elements and native browser behavior. The separate React Native adapter uses the generated palette, size tokens and variant types.
 
-## Install from the public site
+## Install from npm
+
+```sh
+npm install @thepscreator/rivet-ui
+```
+
+[Package on npm](https://www.npmjs.com/package/@thepscreator/rivet-ui) · [Integration guide](ui/README.md) · [Live examples](https://thepscreator-rivet-ui.vercel.app/)
+
+## Download the original 0.2.0 archive
 
 ```sh
 curl -fLO https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.2.0.tgz
@@ -90,6 +98,6 @@ Run `npm run size` after generating to measure minified gzip sizes with React an
 
 The [production site](https://thepscreator-rivet-ui.vercel.app/) serves the versioned archive, /llms.txt, /catalog.json and one JSON file per component under /components/. Use lowercase component names, for example /components/rating.json.
 
-Run `npm run build` to create the production site in docs/dist and the scoped npm archive in the workspace root. The staging script copies the same bytes to docs/dist. Deploy only docs/dist to the `thepscreator-rivet-ui` project. Set VITE_REGISTRY_RELEASE=true during the site build once that version is available on npm to show registry installation alongside the download.
+Run `npm run build` to create the production site in docs/dist and the scoped npm archive in the workspace root. The staging script copies the same bytes to docs/dist. Deploy only docs/dist to the `thepscreator-rivet-ui` project.
 
-The [release workflow](.github/workflows/release.yml) tests pushes to main, pull requests, and version tags. Publishing runs only on a tag matching the package version. After the first npm release, configure npm trusted publishing for the GitHub repository `thepscreator/rivet-ui`, workflow `release.yml`, environment `npm`. No npm token is stored in GitHub.
+The [release workflow](.github/workflows/release.yml) tests pushes to main, pull requests, and version tags. Publishing runs only on a tag matching the package version. npm trusted publishing is configured for the GitHub repository `thepscreator/rivet-ui`, workflow `release.yml`, environment `npm`. No npm token is stored in GitHub.

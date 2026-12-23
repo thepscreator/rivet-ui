@@ -86,6 +86,8 @@ export default function Profile() {
 
 ## AI agents and offline lookup
 
+The [public JSON catalog](https://thepscreator-rivet-ui.vercel.app/catalog.json) includes the npm install command and the GitHub repository. Fetch [one component](https://thepscreator-rivet-ui.vercel.app/components/button.json) by its lowercase name to load only its web and native examples.
+
 Once installed, use the package executable from the consuming project. The commands work without an API key or an external service.
 
 ```sh

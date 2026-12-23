@@ -39,6 +39,8 @@ for (const name of ["react", "react-dom", "@types", "react-native"]) {
 }
 const cli = path.join(dir, "node_modules/.bin/rivet-ui");
 const catalog = require("@thepscreator/rivet-ui/catalog.json");
+assert.equal(catalog.install, "npm install " + catalog.package);
+assert.equal(catalog.repository, "https://github.com/thepscreator/rivet-ui");
 assert.equal(JSON.parse(run(cli, ["list"])).length, catalog.components.length);
 assert.equal(
   JSON.parse(run(cli, ["Rating", "next"])).import,

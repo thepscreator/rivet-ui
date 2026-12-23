@@ -1,10 +1,11 @@
-# Rivet UI 0.2.0
+# Rivet UI 0.2.1
 
 - [GitHub](https://github.com/thepscreator/rivet-ui)
 - [Documentation](https://thepscreator-rivet-ui.vercel.app/)
 - [Full component catalog](https://thepscreator-rivet-ui.vercel.app/catalog.json)
 - [Single component lookup](https://thepscreator-rivet-ui.vercel.app/components/button.json) — replace button with the lowercased component name.
-- Download https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.2.0.tgz and run npm install ./rivet-ui-0.2.0.tgz from the project directory.
+- Install from npm with npm install @thepscreator/rivet-ui.
+- Download https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.2.1.tgz and run npm install ./rivet-ui-0.2.1.tgz from the project directory.
 - Use the local rivet-ui CLI to look up one item, for example rivet-ui Rating native tsx or rivet-ui Button next. Run rivet-ui list to enumerate components.
 - Read catalog.json for import paths, component props and runnable TSX examples. Filter components by name or group.
 - For Next.js or Vite import @thepscreator/rivet-ui/styles.css once in the app entry. Keep event handlers in client components. Import individual named components from @thepscreator/rivet-ui.

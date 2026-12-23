@@ -229,6 +229,8 @@ for (const target of platforms) {
 const result = {
   package: pkg.name,
   homepage: pkg.homepage,
+  repository: "https://github.com/thepscreator/rivet-ui",
+  install: "npm install " + pkg.name,
   version: pkg.version,
   stylesheet: pkg.name + "/styles.css",
   components: records,
@@ -241,6 +243,7 @@ const instructions =
 - [Documentation](${pkg.homepage}/)
 - [Full component catalog](${pkg.homepage}/catalog.json)
 - [Single component lookup](${pkg.homepage}/components/button.json) — replace button with the lowercased component name.
+- Install from npm with npm install ${pkg.name}.
 - Download ${pkg.homepage}/rivet-ui-${pkg.version}.tgz and run npm install ./rivet-ui-${pkg.version}.tgz from the project directory.
 - Use the local rivet-ui CLI to look up one item, for example rivet-ui Rating native tsx or rivet-ui Button next. Run rivet-ui list to enumerate components.
 - Read catalog.json for import paths, component props and runnable TSX examples. Filter components by name or group.
