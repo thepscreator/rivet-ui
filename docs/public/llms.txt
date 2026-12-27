@@ -1,5 +1,6 @@
 # Rivet UI 0.3.0
 
+- [MCP server setup](https://thepscreator-rivet-ui.vercel.app/#mcp-server) — launch npx -y @thepscreator/rivet-ui-mcp@1.0.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.
 - [GitHub](https://github.com/thepscreator/rivet-ui)
 - [Documentation](https://thepscreator-rivet-ui.vercel.app/)
 - [Full component catalog](https://thepscreator-rivet-ui.vercel.app/catalog.json)

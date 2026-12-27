@@ -1,0 +1,12 @@
+<evaluation>
+  <qa_pair><question>In Rivet 0.3.0, find the basic action trigger and compare its Next and native examples. Which callback replaces onClick in native?</question><answer>onPress</answer></qa_pair>
+  <qa_pair><question>Find the numeric verification control in Forms and inspect its native example. What length is configured?</question><answer>6</answer></qa_pair>
+  <qa_pair><question>Find the Forms control for lower and upper percentage bounds. Which upper bound is used in its Vite example?</question><answer>75</answer></qa_pair>
+  <qa_pair><question>Find the basic numeric slider and the native list selector. Which callback does the selector use instead of the slider's onValueChange?</question><answer>onChange</answer></qa_pair>
+  <qa_pair><question>Find the scene with three orbital paths. What is its example's native action label?</question><answer>Mission control</answer></qa_pair>
+  <qa_pair><question>Search for the deck in Data and inspect the native example. Which answer appears on the second card?</question><answer>Paris</answer></qa_pair>
+  <qa_pair><question>Find the star rating control in Forms. How many stars does its Next example initially select?</question><answer>4</answer></qa_pair>
+  <qa_pair><question>Find the basic modal task and inspect its native props. Which boolean prop controls visibility?</question><answer>visible</answer></qa_pair>
+  <qa_pair><question>Find the native tabs component in Components. What is the second label in its example?</question><answer>Settings</answer></qa_pair>
+  <qa_pair><question>Find the forms control that adds and removes tags. Which tag is initially selected in its Vite example?</question><answer>Motion</answer></qa_pair>
+</evaluation>

@@ -60,6 +60,7 @@ import { Gallery, AgentTools, Prompt } from "./gallery";
 
 import {
   Bot,
+  Terminal,
   Sparkles,
   LayoutGrid,
   Compass,
@@ -83,6 +84,7 @@ const groups: Record<string, typeof Bot> = {
 const byName = new Map(registry.components.map((c) => [c.name, c]));
 const guides = {
   "AI Agents": Bot,
+  "MCP Server": Terminal,
   Introduction: BookOpen,
   Installation: Download,
   Theming: Palette,
@@ -180,16 +182,178 @@ function Block({ text }: { text: string }) {
     </div>
   );
 }
+function MCPGuide() {
+  const [client, select] = useState("Codex");
+  const [direct, allow] = useState(false);
+  const args = [
+    "-y",
+    "@thepscreator/rivet-ui-mcp@1.0.0",
+    ...(direct ? ["--project", "/absolute/path/to/app"] : []),
+  ];
+  const command = "npx " + args.join(" ");
+  const config =
+    client === "Codex"
+      ? "codex mcp add rivet-ui -- " + command
+      : client === "Claude Code"
+        ? "claude mcp add --transport stdio rivet-ui -- " + command
+        : JSON.stringify(
+            client === "VS Code"
+              ? {
+                  servers: {
+                    "rivet-ui": { type: "stdio", command: "npx", args },
+                  },
+                }
+              : { mcpServers: { "rivet-ui": { command: "npx", args } } },
+            null,
+            2,
+          );
+  return (
+    <>
+      <p>
+        Connect your coding agent to all {registry.components.length} Rivet
+        components. The local server bundles the catalog, prop types and
+        runnable examples for Next.js, Vite and React Native. It runs over
+        standard input and output without an API key.
+      </p>
+      <div className="resources">
+        <a href="https://www.npmjs.com/package/@thepscreator/rivet-ui-mcp">
+          npm · v1.0.0 <ArrowUpRight />
+        </a>
+        <a href="https://github.com/thepscreator/rivet-ui/tree/main/mcp">
+          Source <ArrowUpRight />
+        </a>
+      </div>
+      <h2>Connect a client</h2>
+      <p>
+        Use Node.js 22.13 or newer with npm. The first launch downloads the
+        server. Lookups then work offline.
+      </p>
+      <div className="usage" aria-label="MCP client">
+        {["Codex", "Claude Code", "VS Code", "JSON"].map((name) => (
+          <button
+            key={name}
+            aria-pressed={client === name}
+            onClick={() => select(name)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <label className="inline">
+        <Switch checked={direct} onChange={(e) => allow(e.target.checked)} />
+        Enable npm installation in one project
+      </label>
+      {direct ? (
+        <p>
+          Replace <code>/absolute/path/to/app</code> with a trusted standalone
+          npm app folder containing package.json. Quote paths with spaces in a
+          terminal. Keep client confirmation enabled. Applying a change can
+          update package.json, the lockfile and node_modules.
+        </p>
+      ) : (
+        <p>
+          Read-only mode lets agents preview commands without modifying a
+          project.
+        </p>
+      )}
+      <Block text={config} />
+      <p>
+        {client === "VS Code" ? (
+          <>
+            Merge this entry into <code>.vscode/mcp.json</code> and start the
+            server.{" "}
+            <a href="https://code.visualstudio.com/docs/agents/reference/mcp-configuration">
+              VS Code reference
+            </a>
+          </>
+        ) : client === "JSON" ? (
+          "Merge this entry into your client’s mcpServers configuration and restart the client."
+        ) : (
+          <>
+            Run this command in your terminal and reconnect the client.{" "}
+            {client === "Claude Code" && (
+              <a href="https://code.claude.com/docs/en/mcp">
+                Claude Code reference
+              </a>
+            )}
+          </>
+        )}
+      </p>
+      <h2>Try it with your agent</h2>
+      <Block text="Use Rivet MCP to find a card that tilts on hover. Preview installation for Vite, then show me its props and TSX. Ask before installing." />
+      <h2>Tools</h2>
+      <div className="mcp-tools">
+        {[
+          [
+            "rivet_search_components",
+            "Search by name, category or description. Follow nextOffset until it is omitted.",
+            { query: "card", limit: 10 },
+          ],
+          [
+            "rivet_get_component",
+            "Read prop types, setup guidance and one complete example.",
+            { name: "TiltCard", platform: "next" },
+          ],
+          [
+            "rivet_get_examples",
+            "Get a combined import and separate examples for up to 20 components.",
+            { names: ["Button", "Slider"], platform: "native" },
+          ],
+          [
+            "rivet_install",
+            "Preview an install command. All components ship in one dependency.",
+            {
+              platform: "vite",
+              names: ["TiltCard"],
+              manager: "npm",
+              apply: false,
+            },
+          ],
+        ].map(([name, description, input]) => (
+          <section key={String(name)}>
+            <code>{String(name)}</code>
+            <p>{String(description)}</p>
+            <Block text={JSON.stringify(input, null, 2)} />
+          </section>
+        ))}
+      </div>
+      <p>
+        Use <code>next</code>, <code>vite</code> or <code>native</code> for the
+        platform. After reviewing the preview, an authorized agent can pass{" "}
+        <code>apply: true</code> with direct installation enabled. npm installs
+        Rivet UI {registry.version} with lifecycle scripts disabled. For
+        workspaces, pnpm, Yarn or Bun, use the preview command with the
+        project’s tooling. The agent edits application code separately.
+      </p>
+      <h2>Resources and prompts</h2>
+      <p>
+        Read <code>rivet://ui/catalog</code> or a single record such as{" "}
+        <code>rivet://ui/components/Button</code>. The{" "}
+        <code>rivet_use_component</code> prompt takes a name and platform.
+      </p>
+      <p>
+        To check the executable, run the version command below. Without a flag,
+        the server waits for an MCP client.
+      </p>
+      <Block text="npx -y @thepscreator/rivet-ui-mcp@1.0.0 --version" />
+    </>
+  );
+}
+
 function Guide({ page }: { page: string }) {
   return (
     <section className="guide">
       <h1>{page}</h1>
-      {page === "AI Agents" ? (
+      {page === "MCP Server" ? (
+        <MCPGuide />
+      ) : page === "AI Agents" ? (
         <>
           <p>
-            First <a href="#installation">install Rivet UI</a>. Give your coding
-            assistant the component catalog to choose the right imports, props
-            and examples for your project.
+            <a href="#mcp-server">Connect the Rivet MCP server</a> to search
+            components, preview an install and get platform-specific examples.
+            You can also <a href="#installation">install Rivet UI</a> manually.
+            Give your coding assistant the component catalog to choose the right
+            imports, props and examples for your project.
           </p>
           <div className="resources">
             <a href="/catalog.json" download>
@@ -904,13 +1068,19 @@ function App() {
           </a>
           <a
             href="#introduction"
-            aria-current={!home && page !== "AI Agents" ? "page" : undefined}
+            aria-current={
+              !home && page !== "MCP Server" && page !== "AI Agents"
+                ? "page"
+                : undefined
+            }
           >
             Docs
           </a>
           <a
             href="#ai-agents"
-            aria-current={page === "AI Agents" ? "page" : undefined}
+            aria-current={
+              page === "MCP Server" || page === "AI Agents" ? "page" : undefined
+            }
           >
             <Bot />
             AI Agents

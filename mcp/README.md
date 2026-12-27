@@ -1,0 +1,49 @@
+# Rivet UI MCP
+
+Discover 110 components and get typed usage examples for Next.js, Vite and React Native through a local Model Context Protocol server. The server bundles the Rivet UI 0.3.0 catalog. It needs no API key, network listener or remote catalog after installation.
+
+[Interactive docs](https://thepscreator-rivet-ui.vercel.app/#mcp-server) · [Gallery](https://thepscreator-rivet-ui.vercel.app/) · [Source](https://github.com/thepscreator/rivet-ui/tree/main/mcp)
+
+## Connect your coding agent
+
+Use Node.js 22.13+ with npm. Merge this entry into a client that accepts an `mcpServers` configuration, then restart the client. Other clients can use the same command and arguments for a local stdio server.
+
+```json
+{
+  "mcpServers": {
+    "rivet-ui": {
+      "command": "npx",
+      "args": ["-y", "@thepscreator/rivet-ui-mcp@1.0.0"]
+    }
+  }
+}
+```
+
+The first launch downloads the MCP package. Running that command in a terminal waits for an MCP client on standard input. For a quick check, run `npx -y @thepscreator/rivet-ui-mcp@1.0.0 --version`.
+
+Try asking your agent to find a card that responds to pointer movement, preview installation in a Vite app and show a typed example with an accessible action.
+
+## Tools
+
+| Tool | Example arguments |
+| --- | --- |
+| rivet_search_components | `{"query":"card","limit":10,"offset":0}` |
+| rivet_get_component | `{"name":"OrbitCard","platform":"next"}` |
+| rivet_get_examples | `{"names":["Button","Slider"],"platform":"native"}` |
+| rivet_install | `{"names":["TiltCard"],"platform":"vite","manager":"npm","apply":false}` |
+
+Search returns groups and a nextOffset for paging. Omit query to browse all items. Filter with group, for example Scenes. Use next, vite or native as the platform. Examples are separate TSX modules. The agent can adapt them to the project using its editor. Import @thepscreator/rivet-ui/styles.css once for web. React Native uses @thepscreator/rivet-ui/native without CSS.
+
+Clients with resource support can read `rivet://ui/catalog` or `rivet://ui/components/OrbitCard`. The `rivet_use_component` prompt takes name and platform.
+
+## Enable direct installation
+
+The default setup only previews package commands. For a trusted standalone npm app, replace the args array with the following, substituting your absolute project folder.
+
+```json
+["-y", "@thepscreator/rivet-ui-mcp@1.0.0", "--project", "/absolute/path/to/app"]
+```
+
+Restart the server. Preview the change with rivet_install first. After approval, call the same tool with `"apply":true`. This grants the client permission to install the pinned Rivet UI package in the configured project. Keep client confirmation enabled for writes. One dependency provides all components.
+
+The installer runs npm with lifecycle scripts disabled. It can change package.json, package-lock.json and node_modules. It does not edit application source, accept paths from tool arguments or replace a different declared version. Review and test the changes. For workspaces, pnpm, Yarn and Bun, request a preview and run the returned command with the project's normal tooling.

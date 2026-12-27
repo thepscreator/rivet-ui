@@ -4,6 +4,10 @@
 
 A dependency-free Rust component catalog, static HTML renderer, and build-time compiler for React. The web output uses standard DOM elements and native browser behavior. The separate React Native adapter uses the generated palette, size tokens and variant types.
 
+## Connect an AI coding agent
+
+Use the [MCP setup guide](https://thepscreator-rivet-ui.vercel.app/#mcp-server) or [server README](mcp/README.md). Launch the local stdio server with `npx -y @thepscreator/rivet-ui-mcp@1.0.0`. It searches all 110 components, returns platform-specific props and TSX, and previews installation. Direct npm installation requires a trusted project path at startup and an explicit apply request.
+
 ## Install from npm
 
 ```sh

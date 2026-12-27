@@ -1,0 +1,48 @@
+{
+  "name": "@thepscreator/rivet-ui-mcp",
+  "version": "1.0.0",
+  "description": "Local MCP server for Rivet UI component discovery, installation, props and typed Next.js, Vite and React Native examples",
+  "type": "module",
+  "bin": {
+    "rivet-ui-mcp": "dist/server.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thepscreator/rivet-ui.git",
+    "directory": "mcp"
+  },
+  "homepage": "https://thepscreator-rivet-ui.vercel.app/#mcp-server",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "rivet-ui",
+    "react",
+    "react-native",
+    "nextjs",
+    "vite",
+    "ai-agents"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p . && node build.mjs",
+    "test": "npm run build && node --test test.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "@types/node": "^22"
+  }
+}

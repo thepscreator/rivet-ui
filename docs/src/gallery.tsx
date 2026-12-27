@@ -91,7 +91,13 @@ export function Prompt({
       catalog.stylesheet +
       " once on web or the /native entry without CSS on React Native. Check the project types and tests.";
   return (
-    <Clip text={prompt} label="Copy for AI">
+    <Clip
+      text={
+        "If Rivet MCP is connected, use rivet_search_components and rivet_get_component for the target platform. Preview rivet_install and ask before applying changes. " +
+        prompt
+      }
+      label="Copy for AI"
+    >
       <Bot />
       Copy for AI
     </Clip>
@@ -449,6 +455,7 @@ export function Gallery({ find }: { find: () => void }) {
       <footer>
         Rivet UI v{catalog.version} <a href="/llms.txt">llms.txt</a>
         <a href="/catalog.json">catalog.json</a>
+        <a href="#mcp-server">MCP Server</a>
         <a href="#installation">Installation</a>
       </footer>
     </main>

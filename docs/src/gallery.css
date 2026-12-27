@@ -673,3 +673,48 @@ pre .keyword {
     font-size: clamp(10px, 3.2vw, 12px);
   }
 }
+.guide .inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 520;
+}
+.guide code {
+  overflow-wrap: anywhere;
+}
+.mcp-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.mcp-tools section {
+  padding: 18px;
+  background: var(--side);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.mcp-tools section > code {
+  color: var(--orange);
+  font-size: 14px;
+}
+.mcp-tools .block {
+  margin-top: auto;
+}
+.mcp-tools pre {
+  font-size: 12px;
+  padding: 14px 42px 14px 14px;
+  background: var(--bg);
+}
+.guide .mcp-tools p {
+  font-size: 14px;
+  margin: 10px 0 18px;
+}
+@media (max-width: 1050px) {
+  .mcp-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

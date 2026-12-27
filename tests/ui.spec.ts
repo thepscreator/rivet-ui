@@ -236,3 +236,38 @@ test("component records are discoverable without JavaScript", async ({
   ).toHaveText("TiltCard");
   await page.close();
 });
+test("MCP guide builds read-only and project-scoped client configurations", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/#ai-agents");
+  await page
+    .getByRole("link", { name: "Connect the Rivet MCP server" })
+    .click();
+  await expect(page.locator("h1")).toHaveText("MCP Server");
+  const config = page.locator(".guide .block pre").first();
+  await expect(config).toHaveText(
+    "codex mcp add rivet-ui -- npx -y @thepscreator/rivet-ui-mcp@1.0.0",
+  );
+  await page.getByRole("button", { name: "Claude Code" }).click();
+  await expect(config).toContainText("claude mcp add --transport stdio");
+  await page.getByRole("button", { name: "VS Code" }).click();
+  const vscode = JSON.parse(await config.innerText());
+  expect(vscode.servers["rivet-ui"].type).toBe("stdio");
+  await page.getByText("Enable npm installation in one project").click();
+  await page.getByRole("button", { name: "JSON", exact: true }).click();
+  const json = JSON.parse(await config.innerText());
+  expect(json.mcpServers["rivet-ui"].args).toEqual([
+    "-y",
+    "@thepscreator/rivet-ui-mcp@1.0.0",
+    "--project",
+    "/absolute/path/to/app",
+  ]);
+  await page.setViewportSize({ width: 375, height: 812 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(375);
+  expect(await (await request.get("/llms.txt")).text()).toContain(
+    "rivet_get_component",
+  );
+});
