@@ -279,6 +279,37 @@ function MCPGuide() {
           </>
         )}
       </p>
+      <details className="mcp-source">
+        <summary>Run from source without the npm release</summary>
+        <p>
+          If the package is unavailable or you want to inspect the server, build
+          it from the repository. Use a fresh folder.
+        </p>
+        <Block
+          text={
+            "git clone https://github.com/thepscreator/rivet-ui.git\ncd rivet-ui/mcp\nnpm ci --ignore-scripts\nnpm run build\nnode dist/server.js --version"
+          }
+        />
+        <p>
+          Set the client command to <code>node</code> and its only argument to
+          the absolute path of the built server. For example, use this
+          configuration with a client that accepts mcpServers.
+        </p>
+        <Block
+          text={JSON.stringify(
+            {
+              mcpServers: {
+                "rivet-ui": {
+                  command: "node",
+                  args: ["/absolute/path/to/rivet-ui/mcp/dist/server.js"],
+                },
+              },
+            },
+            null,
+            2,
+          )}
+        />
+      </details>
       <h2>Try it with your agent</h2>
       <Block text="Use Rivet MCP to find a card that tilts on hover. Preview installation for Vite, then show me its props and TSX. Ask before installing." />
       <h2>Tools</h2>

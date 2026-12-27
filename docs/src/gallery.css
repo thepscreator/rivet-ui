@@ -718,3 +718,8 @@ pre .keyword {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.mcp-source summary {
+  cursor: pointer;
+  color: var(--orange);
+  font-weight: 550;
+}
