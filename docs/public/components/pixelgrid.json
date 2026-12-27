@@ -1,0 +1,49 @@
+{
+  "name": "PixelGrid",
+  "group": "Scenes",
+  "description": "Pulse a matrix of tiles from the center.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "accent": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { PixelGrid } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PixelGrid\n      label=\"Explore pixels\"\n      onPress={() => console.log(\"Explore pixels\")}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "accent": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { PixelGrid } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PixelGrid\n      label=\"Explore pixels\"\n      onPress={() => console.log(\"Explore pixels\")}\n    />\n  );\n}\n"
+  }
+}

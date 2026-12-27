@@ -56,6 +56,61 @@ import {
   FlipCard,
   RevealText,
   PulseButton,
+  TiltCard,
+  SpotlightCard,
+  MagneticButton,
+  Typewriter,
+  ScrambleText,
+  NumberTicker,
+  StaggerText,
+  RotatingText,
+  CommandPalette,
+  TagInput,
+  FilterList,
+  PasswordMeter,
+  Checklist,
+  Poll,
+  QuizCard,
+  FlashcardDeck,
+  TreeView,
+  SortableTable,
+  PagedList,
+  RangePicker,
+  SeekBar,
+  Countdown,
+  Stopwatch,
+  ConfirmButton,
+  UndoToast,
+  ReorderList,
+  Dock,
+  ExpandableCard,
+  ReactionBar,
+  Keypad,
+  ChatComposer,
+  NotificationStack,
+  AllocationSlider,
+  OrbitCard,
+  Waveform,
+  ConfettiBurst,
+  RadarSweep,
+  HelixCard,
+  RippleField,
+  CardFan,
+  MeteorShower,
+  PixelGrid,
+  Aperture,
+  DownloadButton,
+  UploadButton,
+  SendButton,
+  RefreshButton,
+  TrashButton,
+  CartButton,
+  SparkButton,
+  MailButton,
+  ChartButton,
+  SunButton,
+  CodeButton,
+  SearchButton,
 } from "@thepscreator/rivet-ui";
 export const examples = {
   Accordion: function AccordionDemo({
@@ -445,5 +500,401 @@ export const examples = {
     return (
       <PulseButton label="Launch project" onPress={() => onAction("Launch")} />
     );
+  },
+  TiltCard: function TiltCardDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <TiltCard
+        title="Spacewalk"
+        detail="Tilt the surface to explore"
+        onPress={() => onAction("Open")}
+      />
+    );
+  },
+  SpotlightCard: function SpotlightCardDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <SpotlightCard
+        title="Northern lights"
+        detail="Move the light across the card"
+        onPress={() => onAction("Open")}
+      />
+    );
+  },
+  MagneticButton: function MagneticButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <MagneticButton title="Get started" onPress={() => onAction("Open")} />
+    );
+  },
+  Typewriter: function TypewriterDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <Typewriter text="Hello, explorer." />;
+  },
+  ScrambleText: function ScrambleTextDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <ScrambleText text="Signal acquired" />;
+  },
+  NumberTicker: function NumberTickerDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <NumberTicker target={12500} prefix="$" />;
+  },
+  StaggerText: function StaggerTextDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <StaggerText text="Make room for wonder" />;
+  },
+  RotatingText: function RotatingTextDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <RotatingText items={["Design", "Build", "Deploy"]} />;
+  },
+  CommandPalette: function CommandPaletteDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <CommandPalette
+        items={["Design", "Build", "Deploy"]}
+        onRun={(command) => onAction(command)}
+      />
+    );
+  },
+  TagInput: function TagInputDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <TagInput label="Topics" defaultValue={["Motion"]} />;
+  },
+  FilterList: function FilterListDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <FilterList items={["Design", "Build", "Deploy"]} />;
+  },
+  PasswordMeter: function PasswordMeterDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <PasswordMeter label="New password" />;
+  },
+  Checklist: function ChecklistDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <Checklist items={["Design", "Build", "Deploy"]} defaultValue={[0]} />
+    );
+  },
+  Poll: function PollDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <Poll
+        question="Next project?"
+        options={["Studio", "Journal"]}
+        votes={[12, 8]}
+      />
+    );
+  },
+  QuizCard: function QuizCardDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <QuizCard
+        question="Which planet has rings?"
+        options={["Earth", "Saturn"]}
+        answer="Saturn"
+      />
+    );
+  },
+  FlashcardDeck: function FlashcardDeckDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <FlashcardDeck
+        cards={[
+          { front: "Capital of Japan?", back: "Tokyo" },
+          { front: "Capital of France?", back: "Paris" },
+        ]}
+      />
+    );
+  },
+  TreeView: function TreeViewDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <TreeView
+        nodes={[
+          { label: "Source", children: ["main.rs", "lib.rs"] },
+          { label: "Tests", children: ["ui.spec.ts"] },
+        ]}
+      />
+    );
+  },
+  SortableTable: function SortableTableDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <SortableTable
+        headers={["Project", "Stars"]}
+        rows={[
+          ["Atlas", "42"],
+          ["Dawn", "130"],
+        ]}
+      />
+    );
+  },
+  PagedList: function PagedListDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <PagedList items={["Design", "Build", "Deploy"]} pageSize={2} />;
+  },
+  RangePicker: function RangePickerDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <RangePicker label="Price band" defaultValue={[20, 75]} />;
+  },
+  SeekBar: function SeekBarDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <SeekBar duration={180} label="Audio position" defaultValue={42} />;
+  },
+  Countdown: function CountdownDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <Countdown seconds={30} />;
+  },
+  Stopwatch: function StopwatchDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <Stopwatch label="Session" />;
+  },
+  ConfirmButton: function ConfirmButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <ConfirmButton label="Archive" onConfirm={() => onAction("Archived")} />
+    );
+  },
+  UndoToast: function UndoToastDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <UndoToast message="Item moved" onUndo={() => onAction("Restored")} />
+    );
+  },
+  ReorderList: function ReorderListDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <ReorderList
+        label="Priority"
+        defaultValue={["Inbox", "Review", "Done"]}
+      />
+    );
+  },
+  Dock: function DockDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <Dock items={["Design", "Build", "Deploy"]} />;
+  },
+  ExpandableCard: function ExpandableCardDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <ExpandableCard
+        title="Field notes"
+        summary="Iceland, day 4"
+        detail="The trail follows the coast to a black sand beach."
+      />
+    );
+  },
+  ReactionBar: function ReactionBarDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <ReactionBar items={["🔥", "🎉", "💡"]} />;
+  },
+  Keypad: function KeypadDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <Keypad maxDigits={6} />;
+  },
+  ChatComposer: function ChatComposerDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <ChatComposer limit={240} onSend={(message) => onAction(message)} />;
+  },
+  NotificationStack: function NotificationStackDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <NotificationStack
+        title="Updates"
+        defaultValue={["Build passed", "Preview ready"]}
+      />
+    );
+  },
+  AllocationSlider: function AllocationSliderDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <AllocationSlider left="Save" right="Spend" defaultValue={35} />;
+  },
+  OrbitCard: function OrbitCardDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <OrbitCard
+        label="Mission control"
+        onPress={() => onAction("Mission control")}
+      />
+    );
+  },
+  Waveform: function WaveformDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <Waveform
+        label="Voice preview"
+        onPress={() => onAction("Voice preview")}
+      />
+    );
+  },
+  ConfettiBurst: function ConfettiBurstDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <ConfettiBurst label="Celebrate" onPress={() => onAction("Celebrate")} />
+    );
+  },
+  RadarSweep: function RadarSweepDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <RadarSweep
+        label="Find devices"
+        onPress={() => onAction("Find devices")}
+      />
+    );
+  },
+  HelixCard: function HelixCardDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <HelixCard label="Sequence" onPress={() => onAction("Sequence")} />;
+  },
+  RippleField: function RippleFieldDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <RippleField
+        label="Send a signal"
+        onPress={() => onAction("Send a signal")}
+      />
+    );
+  },
+  CardFan: function CardFanDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <CardFan
+        label="Browse collection"
+        onPress={() => onAction("Browse collection")}
+      />
+    );
+  },
+  MeteorShower: function MeteorShowerDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <MeteorShower label="Night sky" onPress={() => onAction("Night sky")} />
+    );
+  },
+  PixelGrid: function PixelGridDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <PixelGrid
+        label="Explore pixels"
+        onPress={() => onAction("Explore pixels")}
+      />
+    );
+  },
+  Aperture: function ApertureDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <Aperture label="Capture" onPress={() => onAction("Capture")} />;
+  },
+  DownloadButton: function DownloadButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <DownloadButton label="Download" onPress={() => onAction("Download")} />
+    );
+  },
+  UploadButton: function UploadButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <UploadButton label="Upload" onPress={() => onAction("Upload")} />;
+  },
+  SendButton: function SendButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <SendButton label="Send" onPress={() => onAction("Send")} />;
+  },
+  RefreshButton: function RefreshButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <RefreshButton label="Refresh" onPress={() => onAction("Refresh")} />
+    );
+  },
+  TrashButton: function TrashButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <TrashButton label="Remove" onPress={() => onAction("Remove")} />;
+  },
+  CartButton: function CartButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <CartButton label="Add to cart" onPress={() => onAction("Add to cart")} />
+    );
+  },
+  SparkButton: function SparkButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <SparkButton label="Generate" onPress={() => onAction("Generate")} />
+    );
+  },
+  MailButton: function MailButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <MailButton label="Inbox" onPress={() => onAction("Inbox")} />;
+  },
+  ChartButton: function ChartButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <ChartButton label="Analytics" onPress={() => onAction("Analytics")} />
+    );
+  },
+  SunButton: function SunButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return (
+      <SunButton label="Light mode" onPress={() => onAction("Light mode")} />
+    );
+  },
+  CodeButton: function CodeButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <CodeButton label="Source" onPress={() => onAction("Source")} />;
+  },
+  SearchButton: function SearchButtonDemo({
+    onAction = console.log,
+  }: { onAction?: (message: string | number) => void } = {}) {
+    return <SearchButton label="Search" onPress={() => onAction("Search")} />;
   },
 };

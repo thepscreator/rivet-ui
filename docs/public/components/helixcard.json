@@ -1,0 +1,49 @@
+{
+  "name": "HelixCard",
+  "group": "Scenes",
+  "description": "Two strands twist around a common axis.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "accent": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { HelixCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HelixCard label=\"Sequence\" onPress={() => console.log(\"Sequence\")} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "accent": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { HelixCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HelixCard label=\"Sequence\" onPress={() => console.log(\"Sequence\")} />;\n}\n"
+  }
+}

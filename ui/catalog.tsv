@@ -39,3 +39,58 @@ NotificationBell	Motion	Ring a notification bell and clear the unread count.	cou
 FlipCard	Motion	Turn a card over to reveal its reverse side.	front='What is Rivet?' back='A Rust-powered UI library.'
 RevealText	Motion	Reveal text with a short entrance animation.	text='Build something remarkable.'
 PulseButton	Motion	Draw attention to a call to action on hover or press.	label='Launch project' onPress={()=>console.log('Launch')}
+TiltCard	Motion	Rotate a card in perspective with pointer or touch.	title='Spacewalk' detail='Tilt the surface to explore' onPress={()=>console.log('Open')}
+SpotlightCard	Motion	Follow touch or cursor position with a moving highlight.	title='Northern lights' detail='Move the light across the card' onPress={()=>console.log('Open')}
+MagneticButton	Motion	Pull the action toward the press position.	title='Get started' onPress={()=>console.log('Open')}
+Typewriter	Kinetic	Type a line once at a configurable speed.	text="Hello, explorer."
+ScrambleText	Kinetic	Resolve shifting symbols into a message.	text="Signal acquired"
+NumberTicker	Kinetic	Ease a whole number toward its target.	target={12500} prefix="$"
+StaggerText	Kinetic	Lift words into place in sequence.	text="Make room for wonder"
+RotatingText	Kinetic	Cycle through words on demand.	items={['Design','Build','Deploy']}
+CommandPalette	Navigation	Search commands and run a matching action.	items={['Design','Build','Deploy']} onRun={command=>console.log(command)}
+TagInput	Forms	Add unique tags and remove them individually.	label="Topics" defaultValue={["Motion"]}
+FilterList	Data	Filter a list with a live result count.	items={['Design','Build','Deploy']}
+PasswordMeter	Forms	Check length, numbers and symbols as you type.	label="New password"
+Checklist	Forms	Track completion by selected item indices.	items={['Design','Build','Deploy']} defaultValue={[0]}
+Poll	Data	Add a vote to baseline counts and compare shares.	question="Next project?" options={["Studio","Journal"]} votes={[12,8]}
+QuizCard	Feedback	Check an answer and retry.	question="Which planet has rings?" options={["Earth","Saturn"]} answer="Saturn"
+FlashcardDeck	Data	Study a deck one answer at a time.	cards={[{front:"Capital of Japan?",back:"Tokyo"},{front:"Capital of France?",back:"Paris"}]}
+TreeView	Navigation	Expand multiple branches of a two-level tree.	nodes={[{label:"Source",children:["main.rs","lib.rs"]},{label:"Tests",children:["ui.spec.ts"]}]}
+SortableTable	Data	Sort rows by column and reverse their order.	headers={["Project","Stars"]} rows={[["Atlas","42"],["Dawn","130"]]}
+PagedList	Data	Browse a list by zero-based page index.	items={['Design','Build','Deploy']} pageSize={2}
+RangePicker	Forms	Adjust lower and upper percentage bounds.	label="Price band" defaultValue={[20,75]}
+SeekBar	Forms	Scrub a media position in seconds.	duration={180} label="Audio position" defaultValue={42}
+Countdown	Feedback	Start, pause or restart a countdown.	seconds={30}
+Stopwatch	Data	Time an activity and record laps.	label="Session"
+ConfirmButton	Feedback	Require explicit confirmation before an action.	label="Archive" onConfirm={()=>console.log("Archived")}
+UndoToast	Feedback	Undo or dismiss an action notice.	message="Item moved" onUndo={()=>console.log("Restored")}
+ReorderList	Data	Move items up or down with accessible controls.	label="Priority" defaultValue={["Inbox","Review","Done"]}
+Dock	Navigation	Preview and select a destination.	items={['Design','Build','Deploy']}
+ExpandableCard	Layout	Unfold extra content beneath a summary.	title="Field notes" summary="Iceland, day 4" detail="The trail follows the coast to a black sand beach."
+ReactionBar	Motion	Toggle a reaction and animate the selection.	items={["🔥","🎉","💡"]}
+Keypad	Forms	Enter or erase digits with a length limit.	maxDigits={6}
+ChatComposer	Forms	Compose and send a nonempty message with a character budget.	limit={240} onSend={message=>console.log(message)}
+NotificationStack	Feedback	Clear individual notices or the entire stack.	title="Updates" defaultValue={["Build passed","Preview ready"]}
+AllocationSlider	Forms	Split a percentage between two categories.	left="Save" right="Spend" defaultValue={35}
+OrbitCard	Scenes	Three tilted orbital paths and moving satellites.	label='Mission control' onPress={()=>console.log('Mission control')}
+Waveform	Scenes	A sound wave with staggered peaks.	label='Voice preview' onPress={()=>console.log('Voice preview')}
+ConfettiBurst	Scenes	Scatter colored paper from a central spark.	label='Celebrate' onPress={()=>console.log('Celebrate')}
+RadarSweep	Scenes	Scan concentric range rings for nearby targets.	label='Find devices' onPress={()=>console.log('Find devices')}
+HelixCard	Scenes	Two strands twist around a common axis.	label='Sequence' onPress={()=>console.log('Sequence')}
+RippleField	Scenes	Radiate progressively larger ripples.	label='Send a signal' onPress={()=>console.log('Send a signal')}
+CardFan	Scenes	Spread a hand of overlapping cards.	label='Browse collection' onPress={()=>console.log('Browse collection')}
+MeteorShower	Scenes	Send a shower of light across a star field.	label='Night sky' onPress={()=>console.log('Night sky')}
+PixelGrid	Scenes	Pulse a matrix of tiles from the center.	label='Explore pixels' onPress={()=>console.log('Explore pixels')}
+Aperture	Scenes	Open the rotating blades of a camera iris.	label='Capture' onPress={()=>console.log('Capture')}
+DownloadButton	Icons	Drop an arrow into a tray.	label='Download' onPress={()=>console.log('Download')}
+UploadButton	Icons	Lift an arrow from a tray.	label='Upload' onPress={()=>console.log('Upload')}
+SendButton	Icons	Launch a folded paper plane.	label='Send' onPress={()=>console.log('Send')}
+RefreshButton	Icons	Spin a circular arrow.	label='Refresh' onPress={()=>console.log('Refresh')}
+TrashButton	Icons	Lift a lid and shake the bin.	label='Remove' onPress={()=>console.log('Remove')}
+CartButton	Icons	Bounce the basket above its wheels.	label='Add to cart' onPress={()=>console.log('Add to cart')}
+SparkButton	Icons	Twinkle a cluster of stars.	label='Generate' onPress={()=>console.log('Generate')}
+MailButton	Icons	Unfold the envelope flap.	label='Inbox' onPress={()=>console.log('Inbox')}
+ChartButton	Icons	Raise columns in sequence.	label='Analytics' onPress={()=>console.log('Analytics')}
+SunButton	Icons	Expand the rays around a sun.	label='Light mode' onPress={()=>console.log('Light mode')}
+CodeButton	Icons	Separate brackets around a slash.	label='Source' onPress={()=>console.log('Source')}
+SearchButton	Icons	Magnify a search lens.	label='Search' onPress={()=>console.log('Search')}

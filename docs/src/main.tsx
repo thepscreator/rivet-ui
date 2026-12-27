@@ -69,6 +69,9 @@ import {
 import registry from "../../ui/catalog.json";
 import { examples } from "./examples";
 const groups: Record<string, typeof Bot> = {
+  Scenes: Sparkles,
+  Icons: Tag,
+  Kinetic: Sparkles,
   Motion: Sparkles,
   Forms: FormInput,
   Navigation: Compass,
@@ -156,8 +159,9 @@ function Guide({ page }: { page: string }) {
       {page === "AI Agents" ? (
         <>
           <p>
-            First <a href="#installation">install Rivet UI</a>. Give your coding assistant the component catalog to choose the right
-            imports, props and examples for your project.
+            First <a href="#installation">install Rivet UI</a>. Give your coding
+            assistant the component catalog to choose the right imports, props
+            and examples for your project.
           </p>
           <div className="resources">
             <a href="/catalog.json" download>
@@ -189,13 +193,25 @@ console.log(item.native.example);`}
       ) : page === "Introduction" ? (
         <>
           <p>
-            Rivet UI provides 55 components for Next.js, Vite and React Native.
-            The Rust crate also renders 14 of these as static HTML.
+            Rivet UI provides {registry.components.length} components for
+            Next.js, Vite and React Native. The Rust crate also renders 14 of
+            these as static HTML.
           </p>
           <a href="#installation">
             Install Rivet UI <ArrowUpRight />
           </a>
-          <p><a href="https://github.com/thepscreator/rivet-ui">View the source on GitHub <ArrowUpRight /></a></p>
+          <p>
+            <a href="https://github.com/thepscreator/rivet-ui">
+              View the source on GitHub <ArrowUpRight />
+            </a>
+          </p>
+          <h2>Motion</h2>
+          <p>
+            Try the <a href="#orbitcard">orbital scene</a>, move a finger or
+            pointer across the <a href="#spotlightcard">spotlight</a>, or
+            activate the <a href="#sendbutton">paper plane</a>. The effects
+            respect reduced motion settings.
+          </p>
           <h2>Rust</h2>
           <p>
             Add the root crate as a path dependency and include ui/styles.css on
@@ -211,9 +227,20 @@ console.log(item.native.example);`}
         <>
           <p>Install Rivet UI in your React or React Native project.</p>
           <Block text={`npm install ${registry.package}`} />
-          <p><a href={`https://www.npmjs.com/package/${registry.package}`}>View on npm <ArrowUpRight /></a></p>
-          <p><a href={`/rivet-ui-${registry.version}.tgz`} download>Download the release archive</a> or use these commands in your project directory.</p>
-          <Block text={`curl -fLO ${registry.homepage}/rivet-ui-${registry.version}.tgz\nnpm install ./rivet-ui-${registry.version}.tgz`} />
+          <p>
+            <a href={`https://www.npmjs.com/package/${registry.package}`}>
+              View on npm <ArrowUpRight />
+            </a>
+          </p>
+          <p>
+            <a href={`/rivet-ui-${registry.version}.tgz`} download>
+              Download the release archive
+            </a>{" "}
+            or use these commands in your project directory.
+          </p>
+          <Block
+            text={`curl -fLO ${registry.homepage}/rivet-ui-${registry.version}.tgz\nnpm install ./rivet-ui-${registry.version}.tgz`}
+          />
           <h2>Next.js and Vite</h2>
           <p>
             Import the stylesheet once in app/layout.tsx or src/main.tsx. In
@@ -255,8 +282,8 @@ console.log(item.native.example);`}
           <p>
             Follow the <a href="#installation">installation steps</a> to install
             the archive in your React Native project. Skip the CSS import. All
-            55 components are available from the native entry. See the React
-            Native usage tab on each component page.
+            {registry.components.length} components are available from the
+            native entry. See the React Native usage tab on each component page.
           </p>
           <Block
             text={

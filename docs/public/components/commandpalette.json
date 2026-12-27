@@ -1,0 +1,33 @@
+{
+  "name": "CommandPalette",
+  "group": "Navigation",
+  "description": "Search commands and run a matching action.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "onRun": {
+        "type": "(command: string) => void",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { CommandPalette } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <CommandPalette\n      items={[\"Design\", \"Build\", \"Deploy\"]}\n      onRun={(command) => console.log(command)}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "items": {
+        "type": "readonly string[]",
+        "required": true
+      },
+      "onRun": {
+        "type": "(command: string) => void",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { CommandPalette } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <CommandPalette\n      items={[\"Design\", \"Build\", \"Deploy\"]}\n      onRun={(command) => console.log(command)}\n    />\n  );\n}\n"
+  }
+}

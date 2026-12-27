@@ -41,6 +41,105 @@ export type NotificationBellProps = {count:number; onPress:()=>void};
 export type FlipCardProps = {front:string; back:string} & Control<boolean>;
 export type RevealTextProps = {text:string};
 export type PulseButtonProps = {label:string; onPress:()=>void};
+export type TiltCardProps = {title:string; detail:string; disabled?:boolean; onPress:()=>void};
+export type SpotlightCardProps = {title:string; detail:string; disabled?:boolean; onPress:()=>void};
+export type MagneticButtonProps = {title:string; disabled?:boolean; onPress:()=>void};
+export type TypewriterProps = {text:string; durationMs?:number};
+export type ScrambleTextProps = {text:string; durationMs?:number};
+export type NumberTickerProps = {target:number; prefix?:string; durationMs?:number};
+export type StaggerTextProps = {text:string};
+export type RotatingTextProps = {items:readonly string[]} & Control<number>;
+export type CommandPaletteProps = {items:readonly string[]; onRun:(command:string)=>void};
+export type TagInputProps = {label:string} & Control<string[]>;
+export type FilterListProps = {items:readonly string[]} & Control<string>;
+export type PasswordMeterProps = {label:string} & Control<string>;
+export type ChecklistProps = {items:readonly string[]} & Control<number[]>;
+export type PollProps = {question:string; options:readonly string[]; votes:readonly number[]} & Control<string>;
+export type QuizCardProps = {question:string; options:readonly string[]; answer:string} & Control<string>;
+export type FlashcardDeckProps = {cards:readonly {front:string;back:string}[]} & Control<number>;
+export type TreeViewProps = {nodes:readonly {label:string;children:readonly string[]}[]} & Control<number[]>;
+export type SortableTableProps = {headers:readonly string[]; rows:readonly (readonly string[])[]};
+export type PagedListProps = {items:readonly string[]; pageSize:number} & Control<number>;
+export type RangePickerProps = {label:string} & Control<number[]>;
+export type SeekBarProps = {duration:number; label:string} & Control<number>;
+export type CountdownProps = {seconds:number};
+export type StopwatchProps = {label:string};
+export type ConfirmButtonProps = {label:string; onConfirm:()=>void; disabled?:boolean};
+export type UndoToastProps = {message:string; onUndo:()=>void};
+export type ReorderListProps = {label:string} & Control<string[]>;
+export type DockProps = {items:readonly string[]} & Control<number>;
+export type ExpandableCardProps = {title:string; summary:string; detail:string} & Control<boolean>;
+export type ReactionBarProps = {items:readonly string[]} & Control<string>;
+export type KeypadProps = {maxDigits:number} & Control<string>;
+export type ChatComposerProps = {limit:number; onSend:(message:string)=>void} & Control<string>;
+export type NotificationStackProps = {title:string} & Control<string[]>;
+export type AllocationSliderProps = {left:string; right:string} & Control<number>;
+const OrbitCardLayers=[[110, 52, 134, 43, -36, 80, -2, 0, 0, 42, 108, 0], [110, 52, 134, 43, 0, 80, -3, 0, 0, 42, 108, 8], [110, 52, 134, 43, 36, 80, -4, 0, 0, 42, 108, 16], [155, 74, 8, 8, 0, 8, 1, -90, 0, 0, 125, 0], [65, 74, 8, 8, 0, 8, 2, 0, -44, 0, 125, 6], [65, 30, 8, 8, 0, 8, 3, 90, 0, 0, 125, 12], [155, 30, 8, 8, 0, 8, 1, 0, 44, 0, 125, 18], [110, 52, 23, 23, 0, 23, 1, 0, 0, 0, 73, 12]] as const;
+export type OrbitCardProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function OrbitCard(p:OrbitCardProps){return <Artwork {...p} layers={OrbitCardLayers} large={true}/>}
+const WaveformLayers=[[20, 52, 4, 8, 0, 3, 1, 0, 0, 0, 180, 0], [26, 52, 4, 18, 0, 3, 1, 0, 0, 0, 180, 1], [32, 52, 4, 30, 0, 3, 1, 0, 0, 0, 36, 2], [38, 52, 4, 37, 0, 3, 1, 0, 0, 0, 36, 3], [44, 52, 4, 37, 0, 3, 1, 0, 0, 0, 36, 4], [50, 52, 4, 27, 0, 3, 1, 0, 0, 0, 36, 5], [56, 52, 4, 8, 0, 3, 1, 0, 0, 0, 180, 6], [62, 52, 4, 29, 0, 3, 1, 0, 0, 0, 36, 7], [68, 52, 4, 50, 0, 3, 1, 0, 0, 0, 36, 8], [74, 52, 4, 61, 0, 3, 1, 0, 0, 0, 36, 9], [80, 52, 4, 59, 0, 3, 1, 0, 0, 0, 36, 10], [86, 52, 4, 41, 0, 3, 2, 0, 0, 0, 36, 11], [92, 52, 4, 10, 0, 3, 2, 0, 0, 0, 180, 12], [98, 52, 4, 40, 0, 3, 2, 0, 0, 0, 36, 13], [104, 52, 4, 70, 0, 3, 2, 0, 0, 0, 36, 14], [110, 52, 4, 85, 0, 3, 2, 0, 0, 0, 36, 15], [116, 52, 4, 74, 0, 3, 2, 0, 0, 0, 36, 16], [122, 52, 4, 46, 0, 3, 2, 0, 0, 0, 36, 17], [128, 52, 4, 12, 0, 3, 2, 0, 0, 0, 180, 18], [134, 52, 4, 35, 0, 3, 2, 0, 0, 0, 36, 19], [140, 52, 4, 56, 0, 3, 2, 0, 0, 0, 36, 20], [146, 52, 4, 61, 0, 3, 2, 0, 0, 0, 36, 21], [152, 52, 4, 53, 0, 3, 3, 0, 0, 0, 36, 22], [158, 52, 4, 34, 0, 3, 3, 0, 0, 0, 36, 23], [164, 52, 4, 11, 0, 3, 3, 0, 0, 0, 180, 24], [170, 52, 4, 23, 0, 3, 3, 0, 0, 0, 36, 25], [176, 52, 4, 35, 0, 3, 3, 0, 0, 0, 36, 26], [182, 52, 4, 37, 0, 3, 3, 0, 0, 0, 36, 27], [188, 52, 4, 31, 0, 3, 3, 0, 0, 0, 36, 28], [194, 52, 4, 20, 0, 3, 3, 0, 0, 0, 180, 29], [200, 52, 4, 9, 0, 3, 3, 0, 0, 0, 180, 30]] as const;
+export type WaveformProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function Waveform(p:WaveformProps){return <Artwork {...p} layers={WaveformLayers} large={true}/>}
+const ConfettiBurstLayers=[[125, 52, 4, 9, 0, 1, 1, 15, 0, 170, 135, 0], [113, 66, 4, 9, 37, 1, 2, 3, 14, 171, 135, 1], [70, 56, 4, 9, 74, 1, 3, -40, 4, 172, 135, 2], [102, 39, 4, 9, 111, 1, 4, -8, -13, 173, 135, 3], [147, 44, 4, 9, 148, 1, 1, 37, -8, 174, 135, 4], [123, 63, 4, 9, 185, 1, 2, 13, 11, 175, 135, 5], [78, 63, 4, 9, 222, 1, 3, -32, 11, 176, 135, 6], [93, 43, 4, 9, 259, 1, 4, -17, -9, 177, 135, 7], [135, 38, 4, 9, 296, 1, 1, 25, -14, 178, 135, 8], [129, 59, 4, 9, 333, 1, 2, 19, 7, 179, 135, 9], [92, 68, 4, 9, 370, 1, 3, -18, 16, 180, 135, 10], [89, 48, 4, 9, 407, 1, 4, -21, -4, 181, 135, 11], [121, 35, 4, 9, 444, 1, 1, 11, -17, 182, 135, 12], [132, 54, 4, 9, 481, 1, 2, 22, 2, 183, 135, 13], [106, 69, 4, 9, 518, 1, 3, -4, 17, 184, 135, 14], [89, 52, 4, 9, 555, 1, 4, -21, 0, 185, 135, 0], [106, 35, 4, 9, 592, 1, 1, -4, -17, 186, 135, 1], [130, 50, 4, 9, 629, 1, 2, 20, -2, 187, 135, 2], [120, 67, 4, 9, 666, 1, 3, 10, 15, 188, 135, 3], [93, 56, 4, 9, 703, 1, 4, -17, 4, 189, 135, 4], [94, 38, 4, 9, 740, 1, 1, -16, -14, 190, 135, 5], [125, 47, 4, 9, 777, 1, 2, 15, -5, 191, 135, 6], [131, 63, 4, 9, 814, 1, 3, 21, 11, 192, 135, 7], [99, 58, 4, 9, 851, 1, 4, -11, 6, 193, 135, 8], [86, 43, 4, 9, 888, 1, 1, -24, -9, 194, 135, 9], [118, 45, 4, 9, 925, 1, 2, 8, -7, 195, 135, 10], [136, 58, 4, 9, 962, 1, 3, 26, 6, 196, 135, 11], [105, 59, 4, 9, 999, 1, 4, -5, 7, 197, 135, 12], [83, 49, 4, 9, 1036, 1, 1, -27, -3, 198, 135, 13], [114, 32, 4, 9, 1073, 1, 2, 4, -20, 199, 135, 14]] as const;
+export type ConfettiBurstProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function ConfettiBurst(p:ConfettiBurstProps){return <Artwork {...p} layers={ConfettiBurstLayers} large={true}/>}
+const RadarSweepLayers=[[110, 52, 22, 22, 0, 22, -3, 0, 0, 0, 112, 5], [110, 52, 44, 44, 0, 44, -3, 0, 0, 0, 112, 10], [110, 52, 66, 66, 0, 66, -3, 0, 0, 0, 112, 15], [110, 52, 88, 88, 0, 88, -3, 0, 0, 0, 112, 20], [110, 52, 98, 1, 0, 0, 3, 0, 0, 170, 100, 0], [87, 35, 6, 6, 0, 6, 1, 0, 0, 0, 185, 8], [132, 62, 6, 6, 0, 6, 2, 0, 0, 0, 185, 16], [123, 24, 6, 6, 0, 6, 3, 0, 0, 0, 185, 24]] as const;
+export type RadarSweepProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function RadarSweep(p:RadarSweepProps){return <Artwork {...p} layers={RadarSweepLayers} large={true}/>}
+const HelixCardLayers=[[20, 52, 7, 7, 0, 7, 1, 0, 0, 0, 135, 0], [20, 52, 7, 7, 0, 7, 3, 0, 0, 0, 135, 0], [30, 38, 7, 7, 0, 7, 1, 0, 28, 0, 135, 2], [30, 66, 7, 7, 0, 7, 3, 0, -28, 0, 135, 2], [40, 27, 7, 7, 0, 7, 1, 0, 50, 0, 135, 4], [40, 77, 7, 7, 0, 7, 3, 0, -50, 0, 135, 4], [50, 22, 7, 7, 0, 7, 1, 0, 60, 0, 135, 6], [50, 82, 7, 7, 0, 7, 3, 0, -60, 0, 135, 6], [60, 24, 7, 7, 0, 7, 1, 0, 56, 0, 135, 8], [60, 80, 7, 7, 0, 7, 3, 0, -56, 0, 135, 8], [70, 32, 7, 7, 0, 7, 1, 0, 40, 0, 135, 10], [70, 72, 7, 7, 0, 7, 3, 0, -40, 0, 135, 10], [80, 44, 7, 7, 0, 7, 1, 0, 16, 0, 135, 12], [80, 60, 7, 7, 0, 7, 3, 0, -16, 0, 135, 12], [90, 59, 7, 7, 0, 7, 1, 0, -14, 0, 135, 14], [90, 45, 7, 7, 0, 7, 3, 0, 14, 0, 135, 14], [100, 71, 7, 7, 0, 7, 1, 0, -38, 0, 135, 16], [100, 33, 7, 7, 0, 7, 3, 0, 38, 0, 135, 16], [110, 80, 7, 7, 0, 7, 1, 0, -56, 0, 135, 18], [110, 24, 7, 7, 0, 7, 3, 0, 56, 0, 135, 18], [120, 82, 7, 7, 0, 7, 1, 0, -60, 0, 135, 20], [120, 22, 7, 7, 0, 7, 3, 0, 60, 0, 135, 20], [130, 77, 7, 7, 0, 7, 1, 0, -50, 0, 135, 22], [130, 27, 7, 7, 0, 7, 3, 0, 50, 0, 135, 22], [140, 67, 7, 7, 0, 7, 1, 0, -30, 0, 135, 24], [140, 37, 7, 7, 0, 7, 3, 0, 30, 0, 135, 24], [150, 53, 7, 7, 0, 7, 1, 0, -2, 0, 135, 26], [150, 51, 7, 7, 0, 7, 3, 0, 2, 0, 135, 26], [160, 39, 7, 7, 0, 7, 1, 0, 26, 0, 135, 28], [160, 65, 7, 7, 0, 7, 3, 0, -26, 0, 135, 28], [170, 28, 7, 7, 0, 7, 1, 0, 48, 0, 135, 30], [170, 76, 7, 7, 0, 7, 3, 0, -48, 0, 135, 30], [180, 22, 7, 7, 0, 7, 1, 0, 60, 0, 135, 32], [180, 82, 7, 7, 0, 7, 3, 0, -60, 0, 135, 32], [190, 23, 7, 7, 0, 7, 1, 0, 58, 0, 135, 34], [190, 81, 7, 7, 0, 7, 3, 0, -58, 0, 135, 34], [200, 31, 7, 7, 0, 7, 1, 0, 42, 0, 135, 36], [200, 73, 7, 7, 0, 7, 3, 0, -42, 0, 135, 36]] as const;
+export type HelixCardProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function HelixCard(p:HelixCardProps){return <Artwork {...p} layers={HelixCardLayers} large={true}/>}
+const RippleFieldLayers=[[110, 52, 12, 12, 0, 12, -1, 0, 0, 0, 165, 0], [110, 52, 22, 22, 0, 22, -2, 0, 0, 0, 165, 4], [110, 52, 32, 32, 0, 32, -3, 0, 0, 0, 165, 8], [110, 52, 42, 42, 0, 42, -1, 0, 0, 0, 165, 12], [110, 52, 52, 52, 0, 52, -2, 0, 0, 0, 110, 16], [110, 52, 62, 62, 0, 62, -3, 0, 0, 0, 110, 20], [110, 52, 72, 72, 0, 72, -1, 0, 0, 0, 110, 24], [110, 52, 82, 82, 0, 82, -2, 0, 0, 0, 110, 28], [110, 52, 92, 92, 0, 92, -3, 0, 0, 0, 110, 32]] as const;
+export type RippleFieldProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function RippleField(p:RippleFieldProps){return <Artwork {...p} layers={RippleFieldLayers} large={true}/>}
+const CardFanLayers=[[70, 59, 49, 66, -20, 6, -2, -20, -5, -18, 104, 0], [90, 50, 49, 66, -10, 6, -3, -10, -5, -9, 104, 6], [110, 47, 49, 66, 0, 6, -4, 0, -5, 0, 104, 12], [130, 50, 49, 66, 10, 6, -5, 10, -5, 9, 104, 18], [150, 59, 49, 66, 20, 6, -6, 20, -5, 18, 104, 24]] as const;
+export type CardFanProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function CardFan(p:CardFanProps){return <Artwork {...p} layers={CardFanLayers} large={true}/>}
+const MeteorShowerLayers=[[14, 14, 2, 2, 0, 2, 4, 0, 0, 0, 100, 0], [14, 14, 32, 2, -37, 1, 1, -48, 36, 0, 155, 0], [25, 37, 3, 3, 0, 3, 4, 0, 0, 0, 100, 0], [36, 60, 4, 4, 0, 4, 4, 0, 0, 0, 100, 0], [36, 60, 32, 2, -37, 1, 3, -48, 36, 0, 155, 4], [47, 83, 2, 2, 0, 2, 4, 0, 0, 0, 100, 0], [58, 32, 3, 3, 0, 3, 4, 0, 0, 0, 100, 0], [58, 32, 32, 2, -37, 1, 2, -48, 36, 0, 155, 8], [69, 55, 4, 4, 0, 4, 4, 0, 0, 0, 100, 0], [80, 78, 2, 2, 0, 2, 4, 0, 0, 0, 100, 0], [80, 78, 32, 2, -37, 1, 1, -48, 36, 0, 155, 12], [91, 27, 3, 3, 0, 3, 4, 0, 0, 0, 100, 0], [102, 50, 4, 4, 0, 4, 4, 0, 0, 0, 100, 0], [102, 50, 32, 2, -37, 1, 3, -48, 36, 0, 155, 16], [113, 73, 2, 2, 0, 2, 4, 0, 0, 0, 100, 0], [124, 22, 3, 3, 0, 3, 4, 0, 0, 0, 100, 0], [124, 22, 32, 2, -37, 1, 2, -48, 36, 0, 155, 20], [135, 45, 4, 4, 0, 4, 4, 0, 0, 0, 100, 0], [146, 68, 2, 2, 0, 2, 4, 0, 0, 0, 100, 0], [146, 68, 32, 2, -37, 1, 1, -48, 36, 0, 155, 24], [157, 17, 3, 3, 0, 3, 4, 0, 0, 0, 100, 0], [168, 40, 4, 4, 0, 4, 4, 0, 0, 0, 100, 0], [168, 40, 32, 2, -37, 1, 3, -48, 36, 0, 155, 28], [179, 63, 2, 2, 0, 2, 4, 0, 0, 0, 100, 0], [190, 86, 3, 3, 0, 3, 4, 0, 0, 0, 100, 0], [190, 86, 32, 2, -37, 1, 2, -48, 36, 0, 155, 32], [201, 35, 4, 4, 0, 4, 4, 0, 0, 0, 100, 0]] as const;
+export type MeteorShowerProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function MeteorShower(p:MeteorShowerProps){return <Artwork {...p} layers={MeteorShowerLayers} large={true}/>}
+const PixelGridLayers=[[38, 16, 13, 13, 0, 3, 4, 0, 0, 90, 45, 40], [56, 16, 13, 13, 0, 3, 4, 0, 0, 90, 45, 26], [74, 16, 13, 13, 0, 3, 3, 0, 0, 90, 45, 16], [92, 16, 13, 13, 0, 3, 2, 0, 0, 90, 45, 10], [110, 16, 13, 13, 0, 3, 2, 0, 0, 90, 45, 8], [128, 16, 13, 13, 0, 3, 2, 0, 0, 90, 45, 10], [146, 16, 13, 13, 0, 3, 3, 0, 0, 90, 45, 16], [164, 16, 13, 13, 0, 3, 4, 0, 0, 90, 45, 26], [182, 16, 13, 13, 0, 3, 4, 0, 0, 90, 45, 40], [38, 34, 13, 13, 0, 3, 4, 0, 0, 90, 45, 34], [56, 34, 13, 13, 0, 3, 3, 0, 0, 90, 45, 20], [74, 34, 13, 13, 0, 3, 2, 0, 0, 90, 45, 10], [92, 34, 13, 13, 0, 3, 1, 0, 0, 90, 45, 4], [110, 34, 13, 13, 0, 3, 1, 0, 0, 90, 45, 2], [128, 34, 13, 13, 0, 3, 1, 0, 0, 90, 45, 4], [146, 34, 13, 13, 0, 3, 2, 0, 0, 90, 45, 10], [164, 34, 13, 13, 0, 3, 3, 0, 0, 90, 45, 20], [182, 34, 13, 13, 0, 3, 4, 0, 0, 90, 45, 34], [38, 52, 13, 13, 0, 3, 4, 0, 0, 90, 45, 32], [56, 52, 13, 13, 0, 3, 3, 0, 0, 90, 45, 18], [74, 52, 13, 13, 0, 3, 2, 0, 0, 90, 45, 8], [92, 52, 13, 13, 0, 3, 1, 0, 0, 90, 45, 2], [110, 52, 13, 13, 0, 3, 1, 0, 0, 90, 45, 0], [128, 52, 13, 13, 0, 3, 1, 0, 0, 90, 45, 2], [146, 52, 13, 13, 0, 3, 2, 0, 0, 90, 45, 8], [164, 52, 13, 13, 0, 3, 3, 0, 0, 90, 45, 18], [182, 52, 13, 13, 0, 3, 4, 0, 0, 90, 45, 32], [38, 70, 13, 13, 0, 3, 4, 0, 0, 90, 45, 34], [56, 70, 13, 13, 0, 3, 3, 0, 0, 90, 45, 20], [74, 70, 13, 13, 0, 3, 2, 0, 0, 90, 45, 10], [92, 70, 13, 13, 0, 3, 1, 0, 0, 90, 45, 4], [110, 70, 13, 13, 0, 3, 1, 0, 0, 90, 45, 2], [128, 70, 13, 13, 0, 3, 1, 0, 0, 90, 45, 4], [146, 70, 13, 13, 0, 3, 2, 0, 0, 90, 45, 10], [164, 70, 13, 13, 0, 3, 3, 0, 0, 90, 45, 20], [182, 70, 13, 13, 0, 3, 4, 0, 0, 90, 45, 34], [38, 88, 13, 13, 0, 3, 4, 0, 0, 90, 45, 40], [56, 88, 13, 13, 0, 3, 4, 0, 0, 90, 45, 26], [74, 88, 13, 13, 0, 3, 3, 0, 0, 90, 45, 16], [92, 88, 13, 13, 0, 3, 2, 0, 0, 90, 45, 10], [110, 88, 13, 13, 0, 3, 2, 0, 0, 90, 45, 8], [128, 88, 13, 13, 0, 3, 2, 0, 0, 90, 45, 10], [146, 88, 13, 13, 0, 3, 3, 0, 0, 90, 45, 16], [164, 88, 13, 13, 0, 3, 4, 0, 0, 90, 45, 26], [182, 88, 13, 13, 0, 3, 4, 0, 0, 90, 45, 40]] as const;
+export type PixelGridProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function PixelGrid(p:PixelGridProps){return <Artwork {...p} layers={PixelGridLayers} large={true}/>}
+const ApertureLayers=[[134, 52, 42, 8, 50, 4, 1, 12, 0, 46, 82, 0], [131, 64, 42, 8, 80, 4, 1, 10, 6, 46, 82, 2], [122, 73, 42, 8, 110, 4, 1, 6, 10, 46, 82, 4], [110, 76, 42, 8, 140, 4, 1, 0, 12, 46, 82, 6], [98, 73, 42, 8, 170, 4, 2, -6, 10, 46, 82, 8], [89, 64, 42, 8, 200, 4, 2, -10, 6, 46, 82, 10], [86, 52, 42, 8, 230, 4, 2, -12, 0, 46, 82, 12], [89, 40, 42, 8, 260, 4, 2, -10, -6, 46, 82, 14], [98, 31, 42, 8, 290, 4, 3, -6, -10, 46, 82, 16], [110, 28, 42, 8, 320, 4, 3, 0, -12, 46, 82, 18], [122, 31, 42, 8, 350, 4, 3, 6, -10, 46, 82, 20], [131, 40, 42, 8, 380, 4, 3, 10, -6, 46, 82, 22]] as const;
+export type ApertureProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function Aperture(p:ApertureProps){return <Artwork {...p} layers={ApertureLayers} large={true}/>}
+const DownloadButtonLayers=[[3, 18, 6, 2, 90, 1, 0, 0, 0, 0, 100, 0], [12, 21, 19, 2, 0, 1, 0, 0, 0, 0, 100, 0], [21, 18, 6, 2, -90, 1, 0, 0, 0, 0, 100, 0], [12, 9, 13, 2, 90, 1, 0, 0, 4, 0, 100, 0], [9, 12, 8, 2, 45, 1, 0, 0, 4, 0, 100, 0], [14, 12, 8, 2, -45, 1, 0, 0, 4, 0, 100, 0]] as const;
+export type DownloadButtonProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function DownloadButton(p:DownloadButtonProps){return <Artwork {...p} layers={DownloadButtonLayers} large={false}/>}
+const UploadButtonLayers=[[3, 18, 6, 2, 90, 1, 0, 0, 0, 0, 100, 0], [12, 21, 19, 2, 0, 1, 0, 0, 0, 0, 100, 0], [21, 18, 6, 2, -90, 1, 0, 0, 0, 0, 100, 0], [12, 9, 13, 2, 90, 1, 0, 0, -4, 0, 100, 0], [9, 5, 8, 2, -45, 1, 0, 0, -4, 0, 100, 0], [14, 5, 8, 2, 45, 1, 0, 0, -4, 0, 100, 0]] as const;
+export type UploadButtonProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function UploadButton(p:UploadButtonProps){return <Artwork {...p} layers={UploadButtonLayers} large={false}/>}
+const SendButtonLayers=[[12, 6, 23, 2, -22, 1, 0, 3, -3, 0, 100, 0], [18, 12, 23, 2, 112, 1, 0, 3, -3, 0, 100, 0], [12, 17, 10, 2, -108, 1, 0, 3, -3, 0, 100, 0], [6, 11, 10, 2, -162, 1, 0, 3, -3, 0, 100, 0], [16, 7, 17, 2, -45, 1, 0, 3, -3, 0, 100, 0]] as const;
+export type SendButtonProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function SendButton(p:SendButtonProps){return <Artwork {...p} layers={SendButtonLayers} large={false}/>}
+const RefreshButtonLayers=[[12, 12, 17, 17, 0, 17, -1, 0, 0, 180, 78, 0], [18, 8, 6, 2, 0, 1, 0, 1, 1, 0, 100, 10], [21, 5, 6, 2, -90, 1, 0, 1, 1, 0, 100, 10]] as const;
+export type RefreshButtonProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function RefreshButton(p:RefreshButtonProps){return <Artwork {...p} layers={RefreshButtonLayers} large={false}/>}
+const TrashButtonLayers=[[6, 14, 14, 2, 81, 1, 0, 1, 0, 0, 100, 15], [12, 21, 11, 2, 0, 1, 0, 1, 0, 0, 100, 15], [18, 14, 14, 2, -81, 1, 0, 1, 0, 0, 100, 15], [12, 6, 19, 2, 0, 1, 0, 1, -4, 15, 100, 0], [12, 3, 7, 2, 0, 1, 0, 1, -3, 15, 100, 0]] as const;
+export type TrashButtonProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function TrashButton(p:TrashButtonProps){return <Artwork {...p} layers={TrashButtonLayers} large={false}/>}
+const CartButtonLayers=[[3, 4, 4, 2, 0, 1, 0, 0, -3, 0, 100, 0], [6, 10, 13, 2, 76, 1, 0, 0, -3, 0, 100, 0], [13, 16, 11, 2, 0, 1, 0, 0, -3, 0, 100, 0], [19, 12, 10, 2, -69, 1, 0, 0, -3, 0, 100, 0], [13, 8, 16, 2, 180, 1, 0, 0, -3, 0, 100, 0], [9, 20, 4, 4, 0, 4, 0, 2, 0, 0, 90, 10], [17, 20, 4, 4, 0, 4, 0, 2, 0, 0, 90, 10]] as const;
+export type CartButtonProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function CartButton(p:CartButtonProps){return <Artwork {...p} layers={CartButtonLayers} large={false}/>}
+const SparkButtonLayers=[[9, 13, 14, 2, 0, 1, 0, 0, 0, 90, 125, 0], [9, 13, 14, 2, 90, 1, 0, 0, 0, 90, 125, 0], [19, 5, 6, 2, 0, 1, 0, 0, 0, 90, 125, 18], [19, 5, 6, 2, 90, 1, 0, 0, 0, 90, 125, 18], [19, 19, 4, 2, 0, 1, 0, 0, 0, 90, 125, 30], [19, 19, 4, 2, 90, 1, 0, 0, 0, 90, 125, 30]] as const;
+export type SparkButtonProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function SparkButton(p:SparkButtonProps){return <Artwork {...p} layers={SparkButtonLayers} large={false}/>}
+const MailButtonLayers=[[12, 13, 20, 14, 0, 3, -1, 0, 0, 0, 100, 0], [7, 10, 12, 2, 38, 1, 0, 0, -6, -72, 100, 0], [16, 10, 12, 2, -38, 1, 0, 0, -6, 72, 100, 0]] as const;
+export type MailButtonProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function MailButton(p:MailButtonProps){return <Artwork {...p} layers={MailButtonLayers} large={false}/>}
+const ChartButtonLayers=[[5, 16, 4, 8, 0, 2, 0, 0, -2, 0, 140, 0], [12, 14, 4, 12, 0, 2, 0, 0, -2, 0, 140, 13], [19, 12, 4, 16, 0, 2, 0, 0, -2, 0, 140, 26]] as const;
+export type ChartButtonProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function ChartButton(p:ChartButtonProps){return <Artwork {...p} layers={ChartButtonLayers} large={false}/>}
+const SunButtonLayers=[[12, 12, 10, 10, 0, 10, -1, 0, 0, 0, 82, 10], [21, 12, 4, 2, 0, 1, 0, 2, 0, 0, 112, 0], [18, 18, 4, 2, 45, 1, 0, 1, 1, 0, 112, 3], [12, 21, 4, 2, 90, 1, 0, 0, 2, 0, 112, 6], [6, 18, 4, 2, 135, 1, 0, -1, 1, 0, 112, 9], [3, 12, 4, 2, 180, 1, 0, -2, 0, 0, 112, 12], [6, 6, 4, 2, 225, 1, 0, -1, -1, 0, 112, 15], [12, 3, 4, 2, 270, 1, 0, 0, -2, 0, 112, 18], [18, 6, 4, 2, 315, 1, 0, 1, -1, 0, 112, 21]] as const;
+export type SunButtonProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function SunButton(p:SunButtonProps){return <Artwork {...p} layers={SunButtonLayers} large={false}/>}
+const CodeButtonLayers=[[4, 9, 8, 2, 135, 1, 0, -2, 0, 0, 100, 0], [4, 14, 8, 2, 45, 1, 0, -2, 0, 0, 100, 0], [19, 9, 8, 2, 45, 1, 0, 2, 0, 0, 100, 0], [19, 14, 8, 2, 135, 1, 0, 2, 0, 0, 100, 0], [12, 12, 19, 2, -77, 1, 0, 0, 0, 18, 95, 15]] as const;
+export type CodeButtonProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function CodeButton(p:CodeButtonProps){return <Artwork {...p} layers={CodeButtonLayers} large={false}/>}
+const SearchButtonLayers=[[10, 10, 14, 14, 0, 14, -1, 1, 1, 0, 133, 0], [18, 18, 9, 2, 45, 1, 0, 2, 2, 0, 100, 0]] as const;
+export type SearchButtonProps = {label:string;onPress:()=>void;disabled?:boolean;accent?:string};
+export function SearchButton(p:SearchButtonProps){return <Artwork {...p} layers={SearchButtonLayers} large={false}/>}
 
 import React, { useState, useEffect, useRef } from "react";
 import {
@@ -681,5 +780,748 @@ export function PulseButton(p: PulseButtonProps) {
     <Tap primary effect="pop" onPress={p.onPress}>
       {p.label} ↗
     </Tap>
+  );
+}
+
+import {
+  Artwork,
+  Entry,
+  Surface,
+  Track,
+  useReduced,
+} from "./mobile-motion.js";
+export function TiltCard(p: TiltCardProps) {
+  return <Surface {...p} kind="tilt" />;
+}
+export function SpotlightCard(p: SpotlightCardProps) {
+  return <Surface {...p} kind="spot" />;
+}
+export function MagneticButton(p: MagneticButtonProps) {
+  return <Surface {...p} kind="magnet" />;
+}
+
+function useReveal(duration: number, identity: string | number) {
+  const reduced = useReduced();
+  const [fraction, update] = useState(1);
+  useEffect(() => {
+    if (reduced || duration <= 0) return;
+    const start = Date.now();
+    update(0);
+    const timer = setInterval(() => {
+      const t = Math.min(1, (Date.now() - start) / duration);
+      update(t);
+      if (t >= 1) clearInterval(timer);
+    }, 32);
+    return () => clearInterval(timer);
+  }, [duration, identity, reduced]);
+  return reduced ? 1 : fraction;
+}
+
+export function Typewriter(p: TypewriterProps) {
+  const letters = Array.from(p.text);
+  const t = useReveal(p.durationMs ?? 1200, p.text);
+  return (
+    <Txt kind="title">
+      {letters.slice(0, Math.floor(t * letters.length)).join("")}
+      {t < 1 ? "▍" : ""}
+    </Txt>
+  );
+}
+export function ScrambleText(p: ScrambleTextProps) {
+  const t = useReveal(p.durationMs ?? 900, p.text);
+  const chars = Array.from(p.text);
+  return (
+    <Txt kind="code">
+      {chars
+        .map((c, i) =>
+          i < t * chars.length || c === " "
+            ? c
+            : "#$@%&*+"[(i + Math.floor(t * 30)) % 7],
+        )
+        .join("")}
+    </Txt>
+  );
+}
+export function NumberTicker(p: NumberTickerProps) {
+  const t = useReveal(p.durationMs ?? 900, p.target);
+  return (
+    <Txt kind="title">
+      {p.prefix}
+      {Math.round(p.target * (1 - (1 - t) ** 3))}
+    </Txt>
+  );
+}
+export function StaggerText(p: StaggerTextProps) {
+  return (
+    <Box kind="row">
+      {p.text.split(/\s+/).map((w, i) => (
+        <Entry key={i + w} mode="word" delay={Math.min(i, 15) * 70}>
+          <Txt kind="title">{w}</Txt>
+        </Entry>
+      ))}
+    </Box>
+  );
+}
+export function RotatingText(p: RotatingTextProps) {
+const [value,set]=useControl<number>(p,0);
+  return (
+    <Box kind="row">
+      <Entry key={value} mode="spin" delay={0}>
+        <Txt kind="title">{p.items[value] ?? "—"}</Txt>
+      </Entry>
+      <Tap
+        disabled={p.disabled || p.items.length < 2}
+        onPress={() => set((value + 1) % p.items.length)}
+      >
+        Next word
+      </Tap>
+    </Box>
+  );
+}
+export function CommandPalette(p: CommandPaletteProps) {
+  const [query, filter] = useState("");
+  const matches = p.items.filter((x) =>
+    x.toLowerCase().includes(query.trim().toLowerCase()),
+  );
+  return (
+    <Box kind="panel">
+      <Edit label="Find command" value={query} onEdit={filter} />
+      {matches.length === 0 && <Txt>No commands found</Txt>}
+      {matches.map((x, i) => (
+        <Tap
+          key={i}
+          effect="rise"
+          onPress={() => {
+            filter("");
+            p.onRun(x);
+          }}
+        >
+          {x}
+        </Tap>
+      ))}
+    </Box>
+  );
+}
+export function TagInput(p: TagInputProps) {
+const [value,set]=useControl<string[]>(p,[]);
+  const [draft, edit] = useState("");
+  const tag = draft.trim();
+  return (
+    <Box kind="panel">
+      <Edit label={p.label} disabled={p.disabled} value={draft} onEdit={edit} />
+      <Box kind="row">
+        {value.map((x, i) => (
+          <Tap
+            key={i}
+            disabled={p.disabled}
+            label={"Remove " + x}
+            onPress={() => set(value.filter((_, j) => j !== i))}
+          >
+            {x} ×
+          </Tap>
+        ))}
+        <Tap
+          primary
+          disabled={p.disabled || !tag || value.includes(tag)}
+          onPress={() => {
+            set([...value, tag]);
+            edit("");
+          }}
+        >
+          Add tag
+        </Tap>
+      </Box>
+    </Box>
+  );
+}
+export function FilterList(p: FilterListProps) {
+const [value,set]=useControl<string>(p,'');
+  const results = p.items.filter((x) =>
+    x.toLowerCase().includes(value.toLowerCase()),
+  );
+  return (
+    <Box kind="panel">
+      <Edit
+        label="Filter items"
+        value={value}
+        onEdit={set}
+        disabled={p.disabled}
+      />
+      <Txt kind="muted">{results.length} results</Txt>
+      {results.map((x, i) => (
+        <Entry key={x + i} mode="drop" delay={0}>
+          <Txt>{x}</Txt>
+        </Entry>
+      ))}
+    </Box>
+  );
+}
+export function PasswordMeter(p: PasswordMeterProps) {
+const [value,set]=useControl<string>(p,'');
+  const rules = [
+    value.length >= 12,
+    /\d/.test(value),
+    /[^a-zA-Z0-9\s]/.test(value),
+  ];
+  return (
+    <Box kind="panel">
+      <Edit
+        secret
+        label={p.label}
+        value={value}
+        onEdit={set}
+        disabled={p.disabled}
+      />
+      <Bar fraction={rules.filter(Boolean).length / 3} />
+      {["12 characters", "One digit", "One symbol"].map((x, i) => (
+        <Txt kind={rules[i] ? "success" : "muted"} key={x}>
+          {rules[i] ? "✓ " : "○ "}
+          {x}
+        </Txt>
+      ))}
+    </Box>
+  );
+}
+export function Checklist(p: ChecklistProps) {
+const [value,set]=useControl<number[]>(p,[]);
+  const n = p.items.filter((_, i) => value.includes(i)).length;
+  return (
+    <Box kind="panel">
+      <Txt>
+        {n} of {p.items.length} done
+      </Txt>
+      <Bar fraction={n / (p.items.length || 1)} />
+      {p.items.map((x, i) => (
+        <Tap
+          key={i}
+          selected={value.includes(i)}
+          disabled={p.disabled}
+          onPress={() =>
+            set(
+              value.includes(i) ? value.filter((j) => i !== j) : [...value, i],
+            )
+          }
+        >
+          {value.includes(i) ? "✓ " : "○ "}
+          {x}
+        </Tap>
+      ))}
+    </Box>
+  );
+}
+export function Poll(p: PollProps) {
+const [value,set]=useControl<string>(p,'');
+  const counts = p.options.map(
+    (x, i) => (p.votes[i] ?? 0) + Number(value === x),
+  );
+  const total = counts.reduce((a, b) => a + b, 0) || 1;
+  return (
+    <Box kind="panel">
+      <Txt kind="title">{p.question}</Txt>
+      {p.options.map((x, i) => (
+        <Box key={i} kind="stack">
+          <Tap
+            disabled={p.disabled}
+            selected={value === x}
+            onPress={() => set(x)}
+          >
+            {x} · {Math.round((counts[i] / total) * 100)}%
+          </Tap>
+          <Bar fraction={counts[i] / total} />
+        </Box>
+      ))}
+    </Box>
+  );
+}
+export function QuizCard(p: QuizCardProps) {
+const [value,set]=useControl<string>(p,'');
+  return (
+    <Box kind="panel">
+      <Txt kind="title">{p.question}</Txt>
+      {p.options.map((x, i) => (
+        <Tap
+          key={i}
+          selected={value === x}
+          disabled={p.disabled}
+          onPress={() => set(x)}
+        >
+          {x}
+        </Tap>
+      ))}
+      {!!value && (
+        <Entry mode="spin" delay={0} key={value}>
+          <Txt>{value === p.answer ? "Correct!" : "Try again"}</Txt>
+        </Entry>
+      )}
+    </Box>
+  );
+}
+export function FlashcardDeck(p: FlashcardDeckProps) {
+const [value,set]=useControl<number>(p,0);
+  const [shown, show] = useState<number | null>(null);
+  const c = p.cards[value];
+  return (
+    <Box kind="panel">
+      <Entry key={value + ":" + shown} mode="drop" delay={0}>
+        <Txt kind="title">{shown === value ? c?.back : c?.front}</Txt>
+      </Entry>
+      <Box kind="row">
+        <Tap
+          disabled={p.disabled || !c}
+          onPress={() => show(shown === value ? null : value)}
+        >
+          {shown === value ? "Question" : "Answer"}
+        </Tap>
+        <Tap
+          disabled={p.disabled || p.cards.length < 2}
+          onPress={() => {
+            show(null);
+            set((value + 1) % p.cards.length);
+          }}
+        >
+          Next card
+        </Tap>
+      </Box>
+    </Box>
+  );
+}
+export function TreeView(p: TreeViewProps) {
+const [value,set]=useControl<number[]>(p,[]);
+  return (
+    <Box kind="panel">
+      {p.nodes.map((node, i) => (
+        <Box kind="stack" key={i}>
+          <Tap
+            disabled={p.disabled}
+            selected={value.includes(i)}
+            onPress={() =>
+              set(
+                value.includes(i)
+                  ? value.filter((j) => j !== i)
+                  : [...value, i],
+              )
+            }
+          >
+            {value.includes(i) ? "− " : "+ "}
+            {node.label}
+          </Tap>
+          {value.includes(i) &&
+            node.children.map((x, j) => (
+              <Entry key={j} mode="drop" delay={Math.min(j, 8) * 40}>
+                <Txt>└ {x}</Txt>
+              </Entry>
+            ))}
+        </Box>
+      ))}
+    </Box>
+  );
+}
+export function SortableTable(p: SortableTableProps) {
+  const [order, sort] = useState(0);
+  const col = Math.abs(order) - 1;
+  const rows = order
+    ? [...p.rows].sort(
+        (a, b) =>
+          Math.sign(order) *
+          (a[col] ?? "").localeCompare(b[col] ?? "", "en", { numeric: true }),
+      )
+    : p.rows;
+  return (
+    <Box kind="panel">
+      <Box kind="row">
+        {p.headers.map((x, i) => (
+          <Tap
+            key={i}
+            selected={i === col}
+            onPress={() => sort(order === i + 1 ? -order : i + 1)}
+          >
+            {x}
+            {i === col ? (order > 0 ? " ↑" : " ↓") : ""}
+          </Tap>
+        ))}
+      </Box>
+      <Grid headers={p.headers} rows={rows} />
+    </Box>
+  );
+}
+export function PagedList(p: PagedListProps) {
+const [value,set]=useControl<number>(p,0);
+  const size = Math.max(1, Math.floor(p.pageSize));
+  const pages = Math.ceil(p.items.length / size);
+  const page = Math.min(Math.max(0, pages - 1), Math.max(0, value));
+  return (
+    <Box kind="panel">
+      <Entry mode="drop" delay={0} key={page}>
+        <Box kind="stack">
+          {p.items.slice(page * size, (page + 1) * size).map((x, i) => (
+            <Txt key={i}>{x}</Txt>
+          ))}
+        </Box>
+      </Entry>
+      <Box kind="row">
+        <Tap disabled={p.disabled || page === 0} onPress={() => set(page - 1)}>
+          Back
+        </Tap>
+        <Txt>
+          {pages ? page + 1 : 0} / {pages}
+        </Txt>
+        <Tap
+          disabled={p.disabled || page + 1 >= pages}
+          onPress={() => set(page + 1)}
+        >
+          More
+        </Tap>
+      </Box>
+    </Box>
+  );
+}
+export function RangePicker(p: RangePickerProps) {
+const [value,set]=useControl<number[]>(p,[]);
+  const lo = value[0] ?? 0,
+    hi = value[1] ?? 100;
+  return (
+    <Box kind="panel">
+      <Txt>
+        {p.label} · {lo}–{hi}
+      </Txt>
+      <Track
+        disabled={p.disabled}
+        label={p.label + " minimum"}
+        value={lo}
+        change={(n) => set([Math.min(n, hi), hi])}
+      />
+      <Track
+        disabled={p.disabled}
+        label={p.label + " maximum"}
+        value={hi}
+        change={(n) => set([lo, Math.max(n, lo)])}
+      />
+    </Box>
+  );
+}
+function clockText(n: number) {
+  return Math.floor(n / 60) + ":" + String(Math.floor(n % 60)).padStart(2, "0");
+}
+export function SeekBar(p: SeekBarProps) {
+const [value,set]=useControl<number>(p,0);
+  return (
+    <Box kind="panel">
+      <Txt>
+        {p.label} · {clockText(value)} / {clockText(p.duration)}
+      </Txt>
+      <Track
+        label={p.label}
+        disabled={p.disabled || p.duration <= 0}
+        value={(value / Math.max(1, p.duration)) * 100}
+        change={(n) => set(Math.round((n * p.duration) / 100))}
+      />
+    </Box>
+  );
+}
+function useClock(limit: number) {
+  const [start, run] = useState<number | null>(null);
+  const [elapsed, update] = useState(0);
+  useEffect(() => {
+    if (start === null) return;
+    const id = setInterval(() => {
+      const ms = Date.now() - start;
+      update(Math.min(limit, ms));
+      if (ms >= limit) run(null);
+    }, 100);
+    return () => clearInterval(id);
+  }, [start, limit]);
+  return {
+    elapsed,
+    running: start !== null,
+    toggle: () => run(start === null ? Date.now() - elapsed : null),
+    reset: () => {
+      run(null);
+      update(0);
+    },
+  };
+}
+export function Countdown(p: CountdownProps) {
+  const limit = Math.max(0, p.seconds) * 1000;
+  const c = useClock(limit);
+  return (
+    <Box kind="panel">
+      <Txt kind="title">
+        {clockText(Math.ceil(Math.max(0, limit - c.elapsed) / 1000))}
+      </Txt>
+      <Bar fraction={Math.max(0, 1 - c.elapsed / (limit || 1))} />
+      <Box kind="row">
+        <Tap disabled={c.elapsed >= limit} onPress={c.toggle}>
+          {c.running ? "Pause" : "Start"}
+        </Tap>
+        <Tap onPress={c.reset}>Reset timer</Tap>
+      </Box>
+    </Box>
+  );
+}
+export function Stopwatch(p: StopwatchProps) {
+  const c = useClock(Infinity);
+  const [laps, save] = useState<number[]>([]);
+  return (
+    <Box kind="panel">
+      <Txt kind="title">
+        {p.label} · {clockText(c.elapsed / 1000)}.
+        {Math.floor((c.elapsed % 1000) / 100)}
+      </Txt>
+      <Box kind="row">
+        <Tap onPress={c.toggle}>{c.running ? "Pause" : "Start"}</Tap>
+        <Tap disabled={!c.running} onPress={() => save([...laps, c.elapsed])}>
+          Lap
+        </Tap>
+        <Tap
+          onPress={() => {
+            save([]);
+            c.reset();
+          }}
+        >
+          Clear
+        </Tap>
+      </Box>
+      {laps.map((ms, i) => (
+        <Txt key={i}>
+          Lap {i + 1} · {(ms / 1000).toFixed(1)}s
+        </Txt>
+      ))}
+    </Box>
+  );
+}
+export function ConfirmButton(p: ConfirmButtonProps) {
+  const [armed, arm] = useState(false);
+  return (
+    <Box kind="row">
+      <Tap
+        primary
+        disabled={p.disabled}
+        onPress={() => {
+          arm(!armed);
+          if (armed) p.onConfirm();
+        }}
+      >
+        {armed ? "Confirm " + p.label : p.label}
+      </Tap>
+      {armed && <Tap onPress={() => arm(false)}>Cancel</Tap>}
+    </Box>
+  );
+}
+export function UndoToast(p: UndoToastProps) {
+  const [hidden, hide] = useState(false);
+  return hidden ? null : (
+    <Entry mode="drop" delay={0}>
+      <Box kind="panel">
+        <Txt>{p.message}</Txt>
+        <Box kind="row">
+          <Tap
+            onPress={() => {
+              hide(true);
+              p.onUndo();
+            }}
+          >
+            Undo
+          </Tap>
+          <Tap onPress={() => hide(true)}>Dismiss</Tap>
+        </Box>
+      </Box>
+    </Entry>
+  );
+}
+export function ReorderList(p: ReorderListProps) {
+const [value,set]=useControl<string[]>(p,[]);
+  function move(i: number, j: number) {
+    const copy = value.slice();
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+    set(copy);
+  }
+  return (
+    <Box kind="panel">
+      <Txt kind="title">{p.label}</Txt>
+      {value.map((x, i) => (
+        <Box kind="row" key={i}>
+          <Entry mode="drop" key={x} delay={0}>
+            <Txt>{x}</Txt>
+          </Entry>
+          <Tap
+            label={"Move " + x + " up"}
+            disabled={p.disabled || i === 0}
+            onPress={() => move(i, i - 1)}
+          >
+            ↑
+          </Tap>
+          <Tap
+            label={"Move " + x + " down"}
+            disabled={p.disabled || i === value.length - 1}
+            onPress={() => move(i, i + 1)}
+          >
+            ↓
+          </Tap>
+        </Box>
+      ))}
+    </Box>
+  );
+}
+export function Dock(p: DockProps) {
+const [value,set]=useControl<number>(p,0);
+  const [hover, preview] = useState<number | null>(null);
+  return (
+    <Box kind="stack">
+      <Entry key={hover ?? value} delay={0} mode="spin">
+        <Txt kind="title">{p.items[hover ?? value]}</Txt>
+      </Entry>
+      <Box kind="row">
+        {p.items.map((x, i) => (
+          <Tap
+            key={i}
+            effect="rise"
+            disabled={p.disabled}
+            selected={value === i}
+            onHover={(v) => preview(v ? i : null)}
+            onPress={() => set(i)}
+          >
+            {x}
+          </Tap>
+        ))}
+      </Box>
+    </Box>
+  );
+}
+export function ExpandableCard(p: ExpandableCardProps) {
+const [value,set]=useControl<boolean>(p,false);
+  return (
+    <Box kind="panel">
+      <Txt kind="title">{p.title}</Txt>
+      <Txt>{p.summary}</Txt>
+      {value && (
+        <Entry mode="word" delay={0}>
+          <Txt>{p.detail}</Txt>
+        </Entry>
+      )}
+      <Tap disabled={p.disabled} onPress={() => set(!value)}>
+        {value ? "Show less" : "Read more"}
+      </Tap>
+    </Box>
+  );
+}
+export function ReactionBar(p: ReactionBarProps) {
+const [value,set]=useControl<string>(p,'');
+  return (
+    <Box kind="stack">
+      <Entry key={value} delay={0} mode="spin">
+        <Txt kind="title">{value || "React"}</Txt>
+      </Entry>
+      <Box kind="row">
+        {p.items.map((x, i) => (
+          <Tap
+            key={i}
+            effect="pop"
+            selected={value === x}
+            disabled={p.disabled}
+            onPress={() => set(value === x ? "" : x)}
+          >
+            {x}
+          </Tap>
+        ))}
+      </Box>
+    </Box>
+  );
+}
+export function Keypad(p: KeypadProps) {
+const [value,set]=useControl<string>(p,'');
+  return (
+    <Box kind="panel">
+      <Txt kind="title">{value || "—"}</Txt>
+      {["123", "456", "789", "C0←"].map((row) => (
+        <Box key={row} kind="row">
+          {Array.from(row, (x) => (
+            <Tap
+              key={x}
+              disabled={
+                p.disabled || (/^[0-9]$/.test(x) && value.length >= p.maxDigits)
+              }
+              onPress={() =>
+                set(x === "C" ? "" : x === "←" ? value.slice(0, -1) : value + x)
+              }
+            >
+              {x}
+            </Tap>
+          ))}
+        </Box>
+      ))}
+    </Box>
+  );
+}
+export function ChatComposer(p: ChatComposerProps) {
+const [value,set]=useControl<string>(p,'');
+  return (
+    <Box kind="panel">
+      <Edit
+        label="Message"
+        multiline
+        limit={p.limit}
+        disabled={p.disabled}
+        value={value}
+        onEdit={set}
+      />
+      <Box kind="row">
+        <Txt>
+          {value.length} / {p.limit}
+        </Txt>
+        <Tap
+          disabled={p.disabled || !value.trim() || value.length > p.limit}
+          primary
+          onPress={() => {
+            p.onSend(value.trim());
+            set("");
+          }}
+        >
+          Send message
+        </Tap>
+      </Box>
+    </Box>
+  );
+}
+export function NotificationStack(p: NotificationStackProps) {
+const [value,set]=useControl<string[]>(p,[]);
+  return (
+    <Box kind="panel">
+      <Txt kind="title">
+        {p.title} · {value.length}
+      </Txt>
+      {value.map((x, i) => (
+        <Entry key={i + x} mode="drop" delay={Math.min(i, 8) * 65}>
+          <Box kind="row">
+            <Txt>{x}</Txt>
+            <Tap
+              label={"Dismiss " + x}
+              disabled={p.disabled}
+              onPress={() => set(value.filter((_, j) => i !== j))}
+            >
+              ×
+            </Tap>
+          </Box>
+        </Entry>
+      ))}
+      <Tap disabled={p.disabled || !value.length} onPress={() => set([])}>
+        Clear all
+      </Tap>
+    </Box>
+  );
+}
+export function AllocationSlider(p: AllocationSliderProps) {
+const [value,set]=useControl<number>(p,0);
+  return (
+    <Box kind="panel">
+      <Txt>
+        {p.left} · {value}%
+      </Txt>
+      <Bar fraction={value / 100} />
+      <Track label={p.left} disabled={p.disabled} value={value} change={set} />
+      <Bar muted fraction={1 - value / 100} />
+      <Txt>
+        {p.right} · {100 - value}%
+      </Txt>
+    </Box>
   );
 }

@@ -3,7 +3,7 @@
   "homepage": "https://thepscreator-rivet-ui.vercel.app",
   "repository": "https://github.com/thepscreator/rivet-ui",
   "install": "npm install @thepscreator/rivet-ui",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "stylesheet": "@thepscreator/rivet-ui/styles.css",
   "components": [
     {
@@ -2863,6 +2863,2765 @@
           }
         },
         "example": "import React from \"react\";\nimport { PulseButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PulseButton label=\"Launch project\" onPress={() => console.log(\"Launch\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "TiltCard",
+      "group": "Motion",
+      "description": "Rotate a card in perspective with pointer or touch.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "title": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { TiltCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <TiltCard\n      title=\"Spacewalk\"\n      detail=\"Tilt the surface to explore\"\n      onPress={() => console.log(\"Open\")}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "title": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { TiltCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <TiltCard\n      title=\"Spacewalk\"\n      detail=\"Tilt the surface to explore\"\n      onPress={() => console.log(\"Open\")}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "SpotlightCard",
+      "group": "Motion",
+      "description": "Follow touch or cursor position with a moving highlight.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "title": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { SpotlightCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <SpotlightCard\n      title=\"Northern lights\"\n      detail=\"Move the light across the card\"\n      onPress={() => console.log(\"Open\")}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "title": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { SpotlightCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <SpotlightCard\n      title=\"Northern lights\"\n      detail=\"Move the light across the card\"\n      onPress={() => console.log(\"Open\")}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "MagneticButton",
+      "group": "Motion",
+      "description": "Pull the action toward the press position.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "title": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { MagneticButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <MagneticButton title=\"Get started\" onPress={() => console.log(\"Open\")} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "title": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { MagneticButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <MagneticButton title=\"Get started\" onPress={() => console.log(\"Open\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "Typewriter",
+      "group": "Kinetic",
+      "description": "Type a line once at a configurable speed.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "durationMs": {
+            "type": "number | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { Typewriter } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Typewriter text=\"Hello, explorer.\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "durationMs": {
+            "type": "number | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { Typewriter } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Typewriter text=\"Hello, explorer.\" />;\n}\n"
+      }
+    },
+    {
+      "name": "ScrambleText",
+      "group": "Kinetic",
+      "description": "Resolve shifting symbols into a message.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "durationMs": {
+            "type": "number | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ScrambleText } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <ScrambleText text=\"Signal acquired\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "durationMs": {
+            "type": "number | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ScrambleText } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <ScrambleText text=\"Signal acquired\" />;\n}\n"
+      }
+    },
+    {
+      "name": "NumberTicker",
+      "group": "Kinetic",
+      "description": "Ease a whole number toward its target.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "target": {
+            "type": "number",
+            "required": true
+          },
+          "prefix": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "durationMs": {
+            "type": "number | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { NumberTicker } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <NumberTicker target={12500} prefix=\"$\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "target": {
+            "type": "number",
+            "required": true
+          },
+          "prefix": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "durationMs": {
+            "type": "number | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { NumberTicker } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <NumberTicker target={12500} prefix=\"$\" />;\n}\n"
+      }
+    },
+    {
+      "name": "StaggerText",
+      "group": "Kinetic",
+      "description": "Lift words into place in sequence.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "text": {
+            "type": "string",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { StaggerText } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <StaggerText text=\"Make room for wonder\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "text": {
+            "type": "string",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { StaggerText } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <StaggerText text=\"Make room for wonder\" />;\n}\n"
+      }
+    },
+    {
+      "name": "RotatingText",
+      "group": "Kinetic",
+      "description": "Cycle through words on demand.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { RotatingText } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <RotatingText items={[\"Design\", \"Build\", \"Deploy\"]} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { RotatingText } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <RotatingText items={[\"Design\", \"Build\", \"Deploy\"]} />;\n}\n"
+      }
+    },
+    {
+      "name": "CommandPalette",
+      "group": "Navigation",
+      "description": "Search commands and run a matching action.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "onRun": {
+            "type": "(command: string) => void",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { CommandPalette } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <CommandPalette\n      items={[\"Design\", \"Build\", \"Deploy\"]}\n      onRun={(command) => console.log(command)}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "onRun": {
+            "type": "(command: string) => void",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { CommandPalette } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <CommandPalette\n      items={[\"Design\", \"Build\", \"Deploy\"]}\n      onRun={(command) => console.log(command)}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "TagInput",
+      "group": "Forms",
+      "description": "Add unique tags and remove them individually.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string[]) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { TagInput } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TagInput label=\"Topics\" defaultValue={[\"Motion\"]} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string[]) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { TagInput } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TagInput label=\"Topics\" defaultValue={[\"Motion\"]} />;\n}\n"
+      }
+    },
+    {
+      "name": "FilterList",
+      "group": "Data",
+      "description": "Filter a list with a live result count.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { FilterList } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FilterList items={[\"Design\", \"Build\", \"Deploy\"]} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { FilterList } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FilterList items={[\"Design\", \"Build\", \"Deploy\"]} />;\n}\n"
+      }
+    },
+    {
+      "name": "PasswordMeter",
+      "group": "Forms",
+      "description": "Check length, numbers and symbols as you type.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { PasswordMeter } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PasswordMeter label=\"New password\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { PasswordMeter } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PasswordMeter label=\"New password\" />;\n}\n"
+      }
+    },
+    {
+      "name": "Checklist",
+      "group": "Forms",
+      "description": "Track completion by selected item indices.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "value": {
+            "type": "number[] | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number[] | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number[]) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { Checklist } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Checklist items={[\"Design\", \"Build\", \"Deploy\"]} defaultValue={[0]} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "value": {
+            "type": "number[] | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number[] | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number[]) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { Checklist } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Checklist items={[\"Design\", \"Build\", \"Deploy\"]} defaultValue={[0]} />;\n}\n"
+      }
+    },
+    {
+      "name": "Poll",
+      "group": "Data",
+      "description": "Add a vote to baseline counts and compare shares.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "question": {
+            "type": "string",
+            "required": true
+          },
+          "options": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "votes": {
+            "type": "readonly number[]",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { Poll } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Poll\n      question=\"Next project?\"\n      options={[\"Studio\", \"Journal\"]}\n      votes={[12, 8]}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "question": {
+            "type": "string",
+            "required": true
+          },
+          "options": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "votes": {
+            "type": "readonly number[]",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { Poll } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Poll\n      question=\"Next project?\"\n      options={[\"Studio\", \"Journal\"]}\n      votes={[12, 8]}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "QuizCard",
+      "group": "Feedback",
+      "description": "Check an answer and retry.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "question": {
+            "type": "string",
+            "required": true
+          },
+          "options": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "answer": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { QuizCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <QuizCard\n      question=\"Which planet has rings?\"\n      options={[\"Earth\", \"Saturn\"]}\n      answer=\"Saturn\"\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "question": {
+            "type": "string",
+            "required": true
+          },
+          "options": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "answer": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { QuizCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <QuizCard\n      question=\"Which planet has rings?\"\n      options={[\"Earth\", \"Saturn\"]}\n      answer=\"Saturn\"\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "FlashcardDeck",
+      "group": "Data",
+      "description": "Study a deck one answer at a time.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "cards": {
+            "type": "readonly { front: string; back: string; }[]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { FlashcardDeck } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <FlashcardDeck\n      cards={[\n        { front: \"Capital of Japan?\", back: \"Tokyo\" },\n        { front: \"Capital of France?\", back: \"Paris\" },\n      ]}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "cards": {
+            "type": "readonly { front: string; back: string; }[]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { FlashcardDeck } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <FlashcardDeck\n      cards={[\n        { front: \"Capital of Japan?\", back: \"Tokyo\" },\n        { front: \"Capital of France?\", back: \"Paris\" },\n      ]}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "TreeView",
+      "group": "Navigation",
+      "description": "Expand multiple branches of a two-level tree.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "nodes": {
+            "type": "readonly { label: string; children: readonly string[]; }[]",
+            "required": true
+          },
+          "value": {
+            "type": "number[] | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number[] | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number[]) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { TreeView } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <TreeView\n      nodes={[\n        { label: \"Source\", children: [\"main.rs\", \"lib.rs\"] },\n        { label: \"Tests\", children: [\"ui.spec.ts\"] },\n      ]}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "nodes": {
+            "type": "readonly { label: string; children: readonly string[]; }[]",
+            "required": true
+          },
+          "value": {
+            "type": "number[] | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number[] | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number[]) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { TreeView } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <TreeView\n      nodes={[\n        { label: \"Source\", children: [\"main.rs\", \"lib.rs\"] },\n        { label: \"Tests\", children: [\"ui.spec.ts\"] },\n      ]}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "SortableTable",
+      "group": "Data",
+      "description": "Sort rows by column and reverse their order.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "headers": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "rows": {
+            "type": "readonly (readonly string[])[]",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { SortableTable } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <SortableTable\n      headers={[\"Project\", \"Stars\"]}\n      rows={[\n        [\"Atlas\", \"42\"],\n        [\"Dawn\", \"130\"],\n      ]}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "headers": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "rows": {
+            "type": "readonly (readonly string[])[]",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { SortableTable } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <SortableTable\n      headers={[\"Project\", \"Stars\"]}\n      rows={[\n        [\"Atlas\", \"42\"],\n        [\"Dawn\", \"130\"],\n      ]}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "PagedList",
+      "group": "Data",
+      "description": "Browse a list by zero-based page index.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "pageSize": {
+            "type": "number",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { PagedList } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PagedList items={[\"Design\", \"Build\", \"Deploy\"]} pageSize={2} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "pageSize": {
+            "type": "number",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { PagedList } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PagedList items={[\"Design\", \"Build\", \"Deploy\"]} pageSize={2} />;\n}\n"
+      }
+    },
+    {
+      "name": "RangePicker",
+      "group": "Forms",
+      "description": "Adjust lower and upper percentage bounds.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number[] | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number[] | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number[]) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { RangePicker } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <RangePicker label=\"Price band\" defaultValue={[20, 75]} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number[] | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number[] | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number[]) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { RangePicker } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <RangePicker label=\"Price band\" defaultValue={[20, 75]} />;\n}\n"
+      }
+    },
+    {
+      "name": "SeekBar",
+      "group": "Forms",
+      "description": "Scrub a media position in seconds.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "duration": {
+            "type": "number",
+            "required": true
+          },
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { SeekBar } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SeekBar duration={180} label=\"Audio position\" defaultValue={42} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "duration": {
+            "type": "number",
+            "required": true
+          },
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { SeekBar } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SeekBar duration={180} label=\"Audio position\" defaultValue={42} />;\n}\n"
+      }
+    },
+    {
+      "name": "Countdown",
+      "group": "Feedback",
+      "description": "Start, pause or restart a countdown.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "seconds": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { Countdown } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Countdown seconds={30} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "seconds": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { Countdown } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Countdown seconds={30} />;\n}\n"
+      }
+    },
+    {
+      "name": "Stopwatch",
+      "group": "Data",
+      "description": "Time an activity and record laps.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { Stopwatch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Stopwatch label=\"Session\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { Stopwatch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Stopwatch label=\"Session\" />;\n}\n"
+      }
+    },
+    {
+      "name": "ConfirmButton",
+      "group": "Feedback",
+      "description": "Require explicit confirmation before an action.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onConfirm": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ConfirmButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ConfirmButton label=\"Archive\" onConfirm={() => console.log(\"Archived\")} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onConfirm": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ConfirmButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ConfirmButton label=\"Archive\" onConfirm={() => console.log(\"Archived\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "UndoToast",
+      "group": "Feedback",
+      "description": "Undo or dismiss an action notice.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "message": {
+            "type": "string",
+            "required": true
+          },
+          "onUndo": {
+            "type": "() => void",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { UndoToast } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <UndoToast message=\"Item moved\" onUndo={() => console.log(\"Restored\")} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "message": {
+            "type": "string",
+            "required": true
+          },
+          "onUndo": {
+            "type": "() => void",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { UndoToast } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <UndoToast message=\"Item moved\" onUndo={() => console.log(\"Restored\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "ReorderList",
+      "group": "Data",
+      "description": "Move items up or down with accessible controls.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string[]) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ReorderList } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ReorderList label=\"Priority\" defaultValue={[\"Inbox\", \"Review\", \"Done\"]} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string[]) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ReorderList } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ReorderList label=\"Priority\" defaultValue={[\"Inbox\", \"Review\", \"Done\"]} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "Dock",
+      "group": "Navigation",
+      "description": "Preview and select a destination.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { Dock } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Dock items={[\"Design\", \"Build\", \"Deploy\"]} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { Dock } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Dock items={[\"Design\", \"Build\", \"Deploy\"]} />;\n}\n"
+      }
+    },
+    {
+      "name": "ExpandableCard",
+      "group": "Layout",
+      "description": "Unfold extra content beneath a summary.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "title": {
+            "type": "string",
+            "required": true
+          },
+          "summary": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ExpandableCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ExpandableCard\n      title=\"Field notes\"\n      summary=\"Iceland, day 4\"\n      detail=\"The trail follows the coast to a black sand beach.\"\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "title": {
+            "type": "string",
+            "required": true
+          },
+          "summary": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ExpandableCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ExpandableCard\n      title=\"Field notes\"\n      summary=\"Iceland, day 4\"\n      detail=\"The trail follows the coast to a black sand beach.\"\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "ReactionBar",
+      "group": "Motion",
+      "description": "Toggle a reaction and animate the selection.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ReactionBar } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <ReactionBar items={[\"🔥\", \"🎉\", \"💡\"]} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "items": {
+            "type": "readonly string[]",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ReactionBar } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <ReactionBar items={[\"🔥\", \"🎉\", \"💡\"]} />;\n}\n"
+      }
+    },
+    {
+      "name": "Keypad",
+      "group": "Forms",
+      "description": "Enter or erase digits with a length limit.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "maxDigits": {
+            "type": "number",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { Keypad } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Keypad maxDigits={6} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "maxDigits": {
+            "type": "number",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { Keypad } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Keypad maxDigits={6} />;\n}\n"
+      }
+    },
+    {
+      "name": "ChatComposer",
+      "group": "Forms",
+      "description": "Compose and send a nonempty message with a character budget.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "limit": {
+            "type": "number",
+            "required": true
+          },
+          "onSend": {
+            "type": "(message: string) => void",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ChatComposer } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ChatComposer limit={240} onSend={(message) => console.log(message)} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "limit": {
+            "type": "number",
+            "required": true
+          },
+          "onSend": {
+            "type": "(message: string) => void",
+            "required": true
+          },
+          "value": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ChatComposer } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ChatComposer limit={240} onSend={(message) => console.log(message)} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "NotificationStack",
+      "group": "Feedback",
+      "description": "Clear individual notices or the entire stack.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "title": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string[]) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { NotificationStack } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <NotificationStack\n      title=\"Updates\"\n      defaultValue={[\"Build passed\", \"Preview ready\"]}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "title": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "string[] | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: string[]) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { NotificationStack } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <NotificationStack\n      title=\"Updates\"\n      defaultValue={[\"Build passed\", \"Preview ready\"]}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "AllocationSlider",
+      "group": "Forms",
+      "description": "Split a percentage between two categories.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "left": {
+            "type": "string",
+            "required": true
+          },
+          "right": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { AllocationSlider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <AllocationSlider left=\"Save\" right=\"Spend\" defaultValue={35} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "left": {
+            "type": "string",
+            "required": true
+          },
+          "right": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { AllocationSlider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <AllocationSlider left=\"Save\" right=\"Spend\" defaultValue={35} />;\n}\n"
+      }
+    },
+    {
+      "name": "OrbitCard",
+      "group": "Scenes",
+      "description": "Three tilted orbital paths and moving satellites.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { OrbitCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <OrbitCard\n      label=\"Mission control\"\n      onPress={() => console.log(\"Mission control\")}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { OrbitCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <OrbitCard\n      label=\"Mission control\"\n      onPress={() => console.log(\"Mission control\")}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "Waveform",
+      "group": "Scenes",
+      "description": "A sound wave with staggered peaks.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { Waveform } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Waveform\n      label=\"Voice preview\"\n      onPress={() => console.log(\"Voice preview\")}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { Waveform } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Waveform\n      label=\"Voice preview\"\n      onPress={() => console.log(\"Voice preview\")}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "ConfettiBurst",
+      "group": "Scenes",
+      "description": "Scatter colored paper from a central spark.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ConfettiBurst } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ConfettiBurst label=\"Celebrate\" onPress={() => console.log(\"Celebrate\")} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ConfettiBurst } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ConfettiBurst label=\"Celebrate\" onPress={() => console.log(\"Celebrate\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "RadarSweep",
+      "group": "Scenes",
+      "description": "Scan concentric range rings for nearby targets.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { RadarSweep } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <RadarSweep\n      label=\"Find devices\"\n      onPress={() => console.log(\"Find devices\")}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { RadarSweep } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <RadarSweep\n      label=\"Find devices\"\n      onPress={() => console.log(\"Find devices\")}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "HelixCard",
+      "group": "Scenes",
+      "description": "Two strands twist around a common axis.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { HelixCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HelixCard label=\"Sequence\" onPress={() => console.log(\"Sequence\")} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { HelixCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HelixCard label=\"Sequence\" onPress={() => console.log(\"Sequence\")} />;\n}\n"
+      }
+    },
+    {
+      "name": "RippleField",
+      "group": "Scenes",
+      "description": "Radiate progressively larger ripples.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { RippleField } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <RippleField\n      label=\"Send a signal\"\n      onPress={() => console.log(\"Send a signal\")}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { RippleField } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <RippleField\n      label=\"Send a signal\"\n      onPress={() => console.log(\"Send a signal\")}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "CardFan",
+      "group": "Scenes",
+      "description": "Spread a hand of overlapping cards.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { CardFan } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <CardFan\n      label=\"Browse collection\"\n      onPress={() => console.log(\"Browse collection\")}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { CardFan } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <CardFan\n      label=\"Browse collection\"\n      onPress={() => console.log(\"Browse collection\")}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "MeteorShower",
+      "group": "Scenes",
+      "description": "Send a shower of light across a star field.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { MeteorShower } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <MeteorShower label=\"Night sky\" onPress={() => console.log(\"Night sky\")} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { MeteorShower } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <MeteorShower label=\"Night sky\" onPress={() => console.log(\"Night sky\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "PixelGrid",
+      "group": "Scenes",
+      "description": "Pulse a matrix of tiles from the center.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { PixelGrid } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PixelGrid\n      label=\"Explore pixels\"\n      onPress={() => console.log(\"Explore pixels\")}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { PixelGrid } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PixelGrid\n      label=\"Explore pixels\"\n      onPress={() => console.log(\"Explore pixels\")}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "Aperture",
+      "group": "Scenes",
+      "description": "Open the rotating blades of a camera iris.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { Aperture } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Aperture label=\"Capture\" onPress={() => console.log(\"Capture\")} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { Aperture } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Aperture label=\"Capture\" onPress={() => console.log(\"Capture\")} />;\n}\n"
+      }
+    },
+    {
+      "name": "DownloadButton",
+      "group": "Icons",
+      "description": "Drop an arrow into a tray.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { DownloadButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <DownloadButton label=\"Download\" onPress={() => console.log(\"Download\")} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { DownloadButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <DownloadButton label=\"Download\" onPress={() => console.log(\"Download\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "UploadButton",
+      "group": "Icons",
+      "description": "Lift an arrow from a tray.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { UploadButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <UploadButton label=\"Upload\" onPress={() => console.log(\"Upload\")} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { UploadButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <UploadButton label=\"Upload\" onPress={() => console.log(\"Upload\")} />;\n}\n"
+      }
+    },
+    {
+      "name": "SendButton",
+      "group": "Icons",
+      "description": "Launch a folded paper plane.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { SendButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SendButton label=\"Send\" onPress={() => console.log(\"Send\")} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { SendButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SendButton label=\"Send\" onPress={() => console.log(\"Send\")} />;\n}\n"
+      }
+    },
+    {
+      "name": "RefreshButton",
+      "group": "Icons",
+      "description": "Spin a circular arrow.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { RefreshButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <RefreshButton label=\"Refresh\" onPress={() => console.log(\"Refresh\")} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { RefreshButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <RefreshButton label=\"Refresh\" onPress={() => console.log(\"Refresh\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "TrashButton",
+      "group": "Icons",
+      "description": "Lift a lid and shake the bin.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { TrashButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TrashButton label=\"Remove\" onPress={() => console.log(\"Remove\")} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { TrashButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TrashButton label=\"Remove\" onPress={() => console.log(\"Remove\")} />;\n}\n"
+      }
+    },
+    {
+      "name": "CartButton",
+      "group": "Icons",
+      "description": "Bounce the basket above its wheels.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { CartButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <CartButton\n      label=\"Add to cart\"\n      onPress={() => console.log(\"Add to cart\")}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { CartButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <CartButton\n      label=\"Add to cart\"\n      onPress={() => console.log(\"Add to cart\")}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "SparkButton",
+      "group": "Icons",
+      "description": "Twinkle a cluster of stars.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { SparkButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <SparkButton label=\"Generate\" onPress={() => console.log(\"Generate\")} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { SparkButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <SparkButton label=\"Generate\" onPress={() => console.log(\"Generate\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "MailButton",
+      "group": "Icons",
+      "description": "Unfold the envelope flap.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { MailButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <MailButton label=\"Inbox\" onPress={() => console.log(\"Inbox\")} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { MailButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <MailButton label=\"Inbox\" onPress={() => console.log(\"Inbox\")} />;\n}\n"
+      }
+    },
+    {
+      "name": "ChartButton",
+      "group": "Icons",
+      "description": "Raise columns in sequence.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ChartButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ChartButton label=\"Analytics\" onPress={() => console.log(\"Analytics\")} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ChartButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ChartButton label=\"Analytics\" onPress={() => console.log(\"Analytics\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "SunButton",
+      "group": "Icons",
+      "description": "Expand the rays around a sun.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { SunButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <SunButton label=\"Light mode\" onPress={() => console.log(\"Light mode\")} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { SunButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <SunButton label=\"Light mode\" onPress={() => console.log(\"Light mode\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "CodeButton",
+      "group": "Icons",
+      "description": "Separate brackets around a slash.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { CodeButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <CodeButton label=\"Source\" onPress={() => console.log(\"Source\")} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { CodeButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <CodeButton label=\"Source\" onPress={() => console.log(\"Source\")} />;\n}\n"
+      }
+    },
+    {
+      "name": "SearchButton",
+      "group": "Icons",
+      "description": "Magnify a search lens.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { SearchButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SearchButton label=\"Search\" onPress={() => console.log(\"Search\")} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "accent": {
+            "type": "string | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { SearchButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SearchButton label=\"Search\" onPress={() => console.log(\"Search\")} />;\n}\n"
       }
     }
   ]

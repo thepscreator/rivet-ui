@@ -41,3 +41,51 @@ export type GridProps = {
 };
 export type MotionProps = Children & { effect: Effect };
 export type BarProps = { fraction: number; muted?: boolean };
+
+export type Layer = readonly [
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+];
+export type ArtProps = {
+  label: string;
+  onPress: () => void;
+  disabled?: boolean;
+  accent?: string;
+  large: boolean;
+  layers: readonly Layer[];
+};
+export type SurfaceProps = {
+  kind: "tilt" | "magnet" | "spot";
+  title: string;
+  detail?: string;
+  onPress: () => void;
+  disabled?: boolean;
+};
+export type TrackProps = {
+  label: string;
+  value: number;
+  change: (n: number) => void;
+  disabled?: boolean;
+};
+export type EntryProps = Children & {
+  delay: number;
+  mode: "word" | "drop" | "spin";
+};
+export const colors = [
+  "#ff7744",
+  "#ffbd75",
+  "#9c92fe",
+  "#64e0ce",
+  "#f8fafc",
+  "#f399c5",
+];

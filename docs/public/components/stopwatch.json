@@ -1,0 +1,25 @@
+{
+  "name": "Stopwatch",
+  "group": "Data",
+  "description": "Time an activity and record laps.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Stopwatch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Stopwatch label=\"Session\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { Stopwatch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Stopwatch label=\"Session\" />;\n}\n"
+  }
+}

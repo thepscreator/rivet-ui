@@ -1,0 +1,33 @@
+{
+  "name": "ScrambleText",
+  "group": "Kinetic",
+  "description": "Resolve shifting symbols into a message.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "durationMs": {
+        "type": "number | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ScrambleText } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <ScrambleText text=\"Signal acquired\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "durationMs": {
+        "type": "number | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { ScrambleText } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <ScrambleText text=\"Signal acquired\" />;\n}\n"
+  }
+}

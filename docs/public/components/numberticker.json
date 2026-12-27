@@ -1,0 +1,41 @@
+{
+  "name": "NumberTicker",
+  "group": "Kinetic",
+  "description": "Ease a whole number toward its target.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "target": {
+        "type": "number",
+        "required": true
+      },
+      "prefix": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { NumberTicker } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <NumberTicker target={12500} prefix=\"$\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "target": {
+        "type": "number",
+        "required": true
+      },
+      "prefix": {
+        "type": "string | undefined",
+        "required": false
+      },
+      "durationMs": {
+        "type": "number | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { NumberTicker } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <NumberTicker target={12500} prefix=\"$\" />;\n}\n"
+  }
+}

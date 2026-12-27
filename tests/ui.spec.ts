@@ -78,7 +78,7 @@ test("Next SSR, hydration and catalog interactions", async ({
     if (m.type() === "error") errors.push(m.text());
   });
   const { components } = await (await request.get("/catalog.json")).json();
-  expect(components.length).toBeGreaterThanOrEqual(50);
+  expect(components.length).toBeGreaterThanOrEqual(110);
   const url = "http://127.0.0.1:3188/catalog";
   const html = await (await request.get(url)).text();
   for (const { name } of components)
@@ -122,4 +122,30 @@ test("Vite examples, docs and agent manifest", async ({ page, request }) => {
     "/catalog.json",
   );
   expect(errors).toEqual([]);
+});
+test("motion replay, tracking, reduced motion and input", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#orbitcard");
+  const layer = page.locator(".rv-layerbox > span").first();
+  await page.locator(".rv-scene").hover();
+  await expect(layer).toHaveCSS("animation-name", "rv-excursion");
+  await page.locator(".rv-scene").press("Enter");
+  await expect(page.locator(".stage [role=status]")).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(layer).toHaveCSS("animation-name", "none");
+  await page.goto("/#tiltcard");
+  const card = page.locator(".rv-tilt");
+  await card.hover({ position: { x: 24, y: 24 } });
+  await expect(card.locator("span")).toHaveCSS("transform", "none");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await card.hover({ position: { x: 36, y: 36 } });
+  await expect(card).toHaveAttribute("style", /perspective/);
+  await page.goto("/#taginput");
+  await page.locator(".stage input").fill("Rust");
+  await page.getByText("Add tag", { exact: true }).click();
+  await page.getByLabel("Remove Rust").click();
+  await expect(page.getByLabel("Remove Rust")).toHaveCount(0);
+  await page.goto("/#rangepicker");
+  await page.getByLabel("Price band minimum").press("End");
+  await expect(page.getByLabel("Price band minimum")).toHaveValue("75");
 });

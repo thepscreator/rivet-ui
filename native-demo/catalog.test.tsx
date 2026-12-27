@@ -4,7 +4,7 @@ import { examples } from "./examples";
 import * as library from "@thepscreator/rivet-ui/native";
 test("catalog parity", () => {
   expect(Object.keys(library).sort()).toEqual(Object.keys(examples).sort());
-  expect(Object.keys(library).length).toBeGreaterThanOrEqual(50);
+  expect(Object.keys(library).length).toBeGreaterThanOrEqual(110);
 });
 test.each(Object.entries(examples))("renders %s", (_, Demo) => {
   const view = render(<Demo />);
@@ -112,4 +112,26 @@ test("disabled controls reject input", () => {
   render(<library.Toggle label="Mute" disabled onValueChange={fn} />);
   fireEvent.press(screen.getByText("Mute"));
   expect(fn).not.toHaveBeenCalled();
+});
+test("motion actions", () => {
+  const press = jest.fn();
+  render(<library.OrbitCard label="Explore" onPress={press} />);
+  fireEvent.press(screen.getByLabelText("Explore"));
+  expect(press).toHaveBeenCalledTimes(1);
+});
+test("range boundaries", () => {
+  render(<library.RangePicker label="Band" defaultValue={[20, 23]} />);
+  fireEvent(screen.getByLabelText("Band minimum"), "accessibilityAction", {
+    nativeEvent: { actionName: "increment" },
+  });
+  expect(
+    screen.getByLabelText("Band minimum").props.accessibilityValue.now,
+  ).toBe(23);
+});
+test("deck transitions", () => {
+  render(<examples.FlashcardDeck />);
+  fireEvent.press(screen.getByText("Answer"));
+  expect(screen.getByText("Tokyo")).toBeTruthy();
+  fireEvent.press(screen.getByText("Next card"));
+  expect(screen.getByText("Capital of France?")).toBeTruthy();
 });

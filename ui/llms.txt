@@ -1,11 +1,11 @@
-# Rivet UI 0.2.1
+# Rivet UI 0.3.0
 
 - [GitHub](https://github.com/thepscreator/rivet-ui)
 - [Documentation](https://thepscreator-rivet-ui.vercel.app/)
 - [Full component catalog](https://thepscreator-rivet-ui.vercel.app/catalog.json)
 - [Single component lookup](https://thepscreator-rivet-ui.vercel.app/components/button.json) — replace button with the lowercased component name.
 - Install from npm with npm install @thepscreator/rivet-ui.
-- Download https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.2.1.tgz and run npm install ./rivet-ui-0.2.1.tgz from the project directory.
+- Download https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.3.0.tgz and run npm install ./rivet-ui-0.3.0.tgz from the project directory.
 - Use the local rivet-ui CLI to look up one item, for example rivet-ui Rating native tsx or rivet-ui Button next. Run rivet-ui list to enumerate components.
 - Read catalog.json for import paths, component props and runnable TSX examples. Filter components by name or group.
 - For Next.js or Vite import @thepscreator/rivet-ui/styles.css once in the app entry. Keep event handlers in client components. Import individual named components from @thepscreator/rivet-ui.
@@ -68,3 +68,58 @@
 - FlipCard (Motion): Turn a card over to reveal its reverse side.
 - RevealText (Motion): Reveal text with a short entrance animation.
 - PulseButton (Motion): Draw attention to a call to action on hover or press.
+- TiltCard (Motion): Rotate a card in perspective with pointer or touch.
+- SpotlightCard (Motion): Follow touch or cursor position with a moving highlight.
+- MagneticButton (Motion): Pull the action toward the press position.
+- Typewriter (Kinetic): Type a line once at a configurable speed.
+- ScrambleText (Kinetic): Resolve shifting symbols into a message.
+- NumberTicker (Kinetic): Ease a whole number toward its target.
+- StaggerText (Kinetic): Lift words into place in sequence.
+- RotatingText (Kinetic): Cycle through words on demand.
+- CommandPalette (Navigation): Search commands and run a matching action.
+- TagInput (Forms): Add unique tags and remove them individually.
+- FilterList (Data): Filter a list with a live result count.
+- PasswordMeter (Forms): Check length, numbers and symbols as you type.
+- Checklist (Forms): Track completion by selected item indices.
+- Poll (Data): Add a vote to baseline counts and compare shares.
+- QuizCard (Feedback): Check an answer and retry.
+- FlashcardDeck (Data): Study a deck one answer at a time.
+- TreeView (Navigation): Expand multiple branches of a two-level tree.
+- SortableTable (Data): Sort rows by column and reverse their order.
+- PagedList (Data): Browse a list by zero-based page index.
+- RangePicker (Forms): Adjust lower and upper percentage bounds.
+- SeekBar (Forms): Scrub a media position in seconds.
+- Countdown (Feedback): Start, pause or restart a countdown.
+- Stopwatch (Data): Time an activity and record laps.
+- ConfirmButton (Feedback): Require explicit confirmation before an action.
+- UndoToast (Feedback): Undo or dismiss an action notice.
+- ReorderList (Data): Move items up or down with accessible controls.
+- Dock (Navigation): Preview and select a destination.
+- ExpandableCard (Layout): Unfold extra content beneath a summary.
+- ReactionBar (Motion): Toggle a reaction and animate the selection.
+- Keypad (Forms): Enter or erase digits with a length limit.
+- ChatComposer (Forms): Compose and send a nonempty message with a character budget.
+- NotificationStack (Feedback): Clear individual notices or the entire stack.
+- AllocationSlider (Forms): Split a percentage between two categories.
+- OrbitCard (Scenes): Three tilted orbital paths and moving satellites.
+- Waveform (Scenes): A sound wave with staggered peaks.
+- ConfettiBurst (Scenes): Scatter colored paper from a central spark.
+- RadarSweep (Scenes): Scan concentric range rings for nearby targets.
+- HelixCard (Scenes): Two strands twist around a common axis.
+- RippleField (Scenes): Radiate progressively larger ripples.
+- CardFan (Scenes): Spread a hand of overlapping cards.
+- MeteorShower (Scenes): Send a shower of light across a star field.
+- PixelGrid (Scenes): Pulse a matrix of tiles from the center.
+- Aperture (Scenes): Open the rotating blades of a camera iris.
+- DownloadButton (Icons): Drop an arrow into a tray.
+- UploadButton (Icons): Lift an arrow from a tray.
+- SendButton (Icons): Launch a folded paper plane.
+- RefreshButton (Icons): Spin a circular arrow.
+- TrashButton (Icons): Lift a lid and shake the bin.
+- CartButton (Icons): Bounce the basket above its wheels.
+- SparkButton (Icons): Twinkle a cluster of stars.
+- MailButton (Icons): Unfold the envelope flap.
+- ChartButton (Icons): Raise columns in sequence.
+- SunButton (Icons): Expand the rays around a sun.
+- CodeButton (Icons): Separate brackets around a slash.
+- SearchButton (Icons): Magnify a search lens.

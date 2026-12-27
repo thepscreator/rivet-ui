@@ -101,16 +101,35 @@ Omit the final tsx argument for JSON with the import, stylesheet, props and exam
 
 ## Shared catalog
 
-All 55 components are available in both entry points. The original 14 controls in the table above follow platform conventions. The following 41 additions share their prop contracts across targets.
+All 110 components are available in both entry points. The original 14 controls in the table above follow platform conventions. The following 96 additions share their prop contracts across targets.
 
 | Group | Components |
 | --- | --- |
-| Forms | TextArea, PasswordInput, SearchInput, PinInput, NumberInput, RadioGroup, ChipGroup, Rating, ColorPicker, Toggle |
-| Navigation | Pagination, Breadcrumbs, Stepper, Carousel, Menu, ActionBar |
-| Feedback | Tooltip, Toast, Banner, EmptyState, Spinner, Skeleton, StatusDot |
-| Data | AvatarGroup, Stat, ListItem, Timeline, DataTable, CodeBlock, Shortcut, Quote, BarChart |
-| Layout | Divider, PricingCard, FeatureCard |
-| Motion | LikeButton, BookmarkButton, NotificationBell, FlipCard, RevealText, PulseButton |
+| Forms | TextArea, PasswordInput, SearchInput, PinInput, NumberInput, RadioGroup, ChipGroup, Rating, ColorPicker, Toggle, TagInput, PasswordMeter, Checklist, RangePicker, SeekBar, Keypad, ChatComposer, AllocationSlider |
+| Navigation | Pagination, Breadcrumbs, Stepper, Carousel, Menu, ActionBar, CommandPalette, TreeView, Dock |
+| Feedback | Tooltip, Toast, Banner, EmptyState, Spinner, Skeleton, StatusDot, QuizCard, Countdown, ConfirmButton, UndoToast, NotificationStack |
+| Layout | Divider, PricingCard, FeatureCard, ExpandableCard |
+| Data | AvatarGroup, Stat, ListItem, Timeline, DataTable, CodeBlock, Shortcut, Quote, BarChart, FilterList, Poll, FlashcardDeck, SortableTable, PagedList, Stopwatch, ReorderList |
+| Motion | LikeButton, BookmarkButton, NotificationBell, FlipCard, RevealText, PulseButton, TiltCard, SpotlightCard, MagneticButton, ReactionBar |
+| Kinetic | Typewriter, ScrambleText, NumberTicker, StaggerText, RotatingText |
+| Scenes | OrbitCard, Waveform, ConfettiBurst, RadarSweep, HelixCard, RippleField, CardFan, MeteorShower, PixelGrid, Aperture |
+| Icons | DownloadButton, UploadButton, SendButton, RefreshButton, TrashButton, CartButton, SparkButton, MailButton, ChartButton, SunButton, CodeButton, SearchButton |
+
+### Motion and interaction
+
+[Scenes](https://thepscreator-rivet-ui.vercel.app/#orbitcard) and [animated icons](https://thepscreator-rivet-ui.vercel.app/#sendbutton) replay on hover, keyboard focus or activation on web and on press in React Native. Pass a CSS or native color string as accent. TiltCard, SpotlightCard and MagneticButton respond to pointer movement or touch. New motion effects respect the system reduced motion setting. NumberTicker, Typewriter and ScrambleText accept durationMs.
+
+```tsx
+"use client";
+import { OrbitCard } from "@thepscreator/rivet-ui";
+import "@thepscreator/rivet-ui/styles.css";
+
+export function Explore({ open }: { open: () => void }) {
+  return <OrbitCard label="Explore" accent="#ff8142" onPress={open} />;
+}
+```
+
+For React Native import OrbitCard from @thepscreator/rivet-ui/native and omit CSS. Use the offline CLI to discover more examples with `npx --no-install rivet-ui list Scenes`. RangePicker accepts a pair of percentages, SeekBar uses seconds and FlashcardDeck uses a zero-based index. TagInput, ReorderList and NotificationStack take arrays of strings.
 
 For the new stateful controls, use value and onValueChange together, or defaultValue for internal state. Pagination starts at 1. Stepper, RadioGroup and Carousel use zero-based indices. ChipGroup uses an array of indices. Actions use onPress on both platforms. Set Toast duration to zero to keep it visible until dismissed.
 

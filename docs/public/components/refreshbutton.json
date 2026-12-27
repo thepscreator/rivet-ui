@@ -1,0 +1,49 @@
+{
+  "name": "RefreshButton",
+  "group": "Icons",
+  "description": "Spin a circular arrow.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "accent": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { RefreshButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <RefreshButton label=\"Refresh\" onPress={() => console.log(\"Refresh\")} />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "accent": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { RefreshButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <RefreshButton label=\"Refresh\" onPress={() => console.log(\"Refresh\")} />\n  );\n}\n"
+  }
+}

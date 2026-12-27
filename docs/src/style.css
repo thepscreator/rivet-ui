@@ -272,7 +272,7 @@ h1 {
   background: radial-gradient(circle, var(--dot) 0.85px, transparent 1px)
     center/16px 16px;
 }
-.stage small {
+.stage > small {
   position: absolute;
   bottom: 24px;
   background: var(--bg);

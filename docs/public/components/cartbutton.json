@@ -1,0 +1,49 @@
+{
+  "name": "CartButton",
+  "group": "Icons",
+  "description": "Bounce the basket above its wheels.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "accent": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { CartButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <CartButton\n      label=\"Add to cart\"\n      onPress={() => console.log(\"Add to cart\")}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "accent": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { CartButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <CartButton\n      label=\"Add to cart\"\n      onPress={() => console.log(\"Add to cart\")}\n    />\n  );\n}\n"
+  }
+}

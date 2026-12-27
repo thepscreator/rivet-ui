@@ -1,0 +1,33 @@
+{
+  "name": "UndoToast",
+  "group": "Feedback",
+  "description": "Undo or dismiss an action notice.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "message": {
+        "type": "string",
+        "required": true
+      },
+      "onUndo": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { UndoToast } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <UndoToast message=\"Item moved\" onUndo={() => console.log(\"Restored\")} />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "message": {
+        "type": "string",
+        "required": true
+      },
+      "onUndo": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { UndoToast } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <UndoToast message=\"Item moved\" onUndo={() => console.log(\"Restored\")} />\n  );\n}\n"
+  }
+}

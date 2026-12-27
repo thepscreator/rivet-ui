@@ -1,6 +1,6 @@
 # Rivet UI
 
-55 components for Next.js, Vite and React Native, with an [offline catalog](ui/catalog.json), [AI instructions](ui/llms.txt) and [usage guide](ui/README.md).
+110 components for Next.js, Vite and React Native, with an [offline catalog](ui/catalog.json), [AI instructions](ui/llms.txt) and [usage guide](ui/README.md).
 
 A dependency-free Rust component catalog, static HTML renderer, and build-time compiler for React. The web output uses standard DOM elements and native browser behavior. The separate React Native adapter uses the generated palette, size tokens and variant types.
 
@@ -30,7 +30,7 @@ npm ci
 npm run dev
 ```
 
-Open the Vite URL for the component explorer. Use Ctrl+K or Command+K to search. Run `npm run next` in a separate terminal for the Next.js form. Browse all 55 examples at /catalog in Next.js. Both project creation examples keep state only for the current page.
+Open the Vite URL for the component explorer. Use Ctrl+K or Command+K to search. Run `npm run next` in a separate terminal for the Next.js form. Browse all 110 examples at /catalog in Next.js. Both project creation examples keep state only for the current page.
 
 ## Use in another app
 
@@ -79,7 +79,7 @@ fn main() {
 
 The renderer escapes plain text, labels and option strings. Set checked for toggle inputs, label for a summary or accessible name, and value for a percentage or selected index. Static tabs link to #tab-0, #tab-1 and so on. Supply the destination IDs and dialog behavior in the host page. The Rust renderer does not hydrate React trees.
 
-The Rust static renderer covers the original 14 elements. For these, edit src/lib.rs and src/main.rs for web and ui/native.tsx for mobile. The other 41 React components share a Rust schema in src/catalog.rs and a TSX template in src/components.tsx. Rust emits the state bindings and platform imports. Edit ui/web.tsx and ui/mobile.tsx for rendering primitives. Web styles live in src/styles.css.
+The Rust static renderer covers the original 14 elements. For these, edit src/lib.rs and src/main.rs for web and ui/native.tsx for mobile. Rust generates 74 additional controls from src/catalog.rs, src/components.tsx and src/advanced.tsx. The 22 illustrated controls use precomputed geometry in src/art.rs and platform renderers in ui/web-motion.tsx and ui/mobile-motion.tsx. Rust emits the state bindings and platform imports. Edit ui/web.tsx and ui/mobile.tsx for rendering primitives. Web styles live in src/styles.css.
 
 Run `npm run generate` after edits. scripts/catalog.mjs checks both public entry points against the same names and emits typed example applications, JSON metadata and agent instructions. Use `npm run check:package` to test the CLI and consumer TSX snippets from a packed install.
 

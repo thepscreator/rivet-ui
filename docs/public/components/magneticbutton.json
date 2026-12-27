@@ -1,0 +1,41 @@
+{
+  "name": "MagneticButton",
+  "group": "Motion",
+  "description": "Pull the action toward the press position.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "title": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { MagneticButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <MagneticButton title=\"Get started\" onPress={() => console.log(\"Open\")} />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "title": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { MagneticButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <MagneticButton title=\"Get started\" onPress={() => console.log(\"Open\")} />\n  );\n}\n"
+  }
+}

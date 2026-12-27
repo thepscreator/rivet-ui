@@ -1,0 +1,25 @@
+{
+  "name": "StaggerText",
+  "group": "Kinetic",
+  "description": "Lift words into place in sequence.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "text": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { StaggerText } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <StaggerText text=\"Make room for wonder\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "text": {
+        "type": "string",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { StaggerText } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <StaggerText text=\"Make room for wonder\" />;\n}\n"
+  }
+}

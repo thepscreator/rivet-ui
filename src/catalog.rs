@@ -56,9 +56,46 @@ catalog! {
  FlipCard,"Motion","Turn a card over to reveal its reverse side.","front:string; back:string","boolean","front='What is Rivet?' back='A Rust-powered UI library.'";
  RevealText,"Motion","Reveal text with a short entrance animation.","text:string","","text='Build something remarkable.'";
  PulseButton,"Motion","Draw attention to a call to action on hover or press.","label:string; onPress:()=>void","","label='Launch project' onPress={()=>console.log('Launch')}";
+ TiltCard,"Motion","Rotate a card in perspective with pointer or touch.","title:string; detail:string; disabled?:boolean; onPress:()=>void","","title='Spacewalk' detail='Tilt the surface to explore' onPress={()=>console.log('Open')}";
+ SpotlightCard,"Motion","Follow touch or cursor position with a moving highlight.","title:string; detail:string; disabled?:boolean; onPress:()=>void","","title='Northern lights' detail='Move the light across the card' onPress={()=>console.log('Open')}";
+ MagneticButton,"Motion","Pull the action toward the press position.","title:string; disabled?:boolean; onPress:()=>void","","title='Get started' onPress={()=>console.log('Open')}";
+ Typewriter,"Kinetic","Type a line once at a configurable speed.","text:string; durationMs?:number","","text=\"Hello, explorer.\"";
+ ScrambleText,"Kinetic","Resolve shifting symbols into a message.","text:string; durationMs?:number","","text=\"Signal acquired\"";
+ NumberTicker,"Kinetic","Ease a whole number toward its target.","target:number; prefix?:string; durationMs?:number","","target={12500} prefix=\"$\"";
+ StaggerText,"Kinetic","Lift words into place in sequence.","text:string","","text=\"Make room for wonder\"";
+ RotatingText,"Kinetic","Cycle through words on demand.","items:readonly string[]","number","items={['Design','Build','Deploy']}";
+ CommandPalette,"Navigation","Search commands and run a matching action.","items:readonly string[]; onRun:(command:string)=>void","","items={['Design','Build','Deploy']} onRun={command=>console.log(command)}";
+ TagInput,"Forms","Add unique tags and remove them individually.","label:string","string[]","label=\"Topics\" defaultValue={[\"Motion\"]}";
+ FilterList,"Data","Filter a list with a live result count.","items:readonly string[]","string","items={['Design','Build','Deploy']}";
+ PasswordMeter,"Forms","Check length, numbers and symbols as you type.","label:string","string","label=\"New password\"";
+ Checklist,"Forms","Track completion by selected item indices.","items:readonly string[]","number[]","items={['Design','Build','Deploy']} defaultValue={[0]}";
+ Poll,"Data","Add a vote to baseline counts and compare shares.","question:string; options:readonly string[]; votes:readonly number[]","string","question=\"Next project?\" options={[\"Studio\",\"Journal\"]} votes={[12,8]}";
+ QuizCard,"Feedback","Check an answer and retry.","question:string; options:readonly string[]; answer:string","string","question=\"Which planet has rings?\" options={[\"Earth\",\"Saturn\"]} answer=\"Saturn\"";
+ FlashcardDeck,"Data","Study a deck one answer at a time.","cards:readonly {front:string;back:string}[]","number","cards={[{front:\"Capital of Japan?\",back:\"Tokyo\"},{front:\"Capital of France?\",back:\"Paris\"}]}";
+ TreeView,"Navigation","Expand multiple branches of a two-level tree.","nodes:readonly {label:string;children:readonly string[]}[]","number[]","nodes={[{label:\"Source\",children:[\"main.rs\",\"lib.rs\"]},{label:\"Tests\",children:[\"ui.spec.ts\"]}]}";
+ SortableTable,"Data","Sort rows by column and reverse their order.","headers:readonly string[]; rows:readonly (readonly string[])[]","","headers={[\"Project\",\"Stars\"]} rows={[[\"Atlas\",\"42\"],[\"Dawn\",\"130\"]]}";
+ PagedList,"Data","Browse a list by zero-based page index.","items:readonly string[]; pageSize:number","number","items={['Design','Build','Deploy']} pageSize={2}";
+ RangePicker,"Forms","Adjust lower and upper percentage bounds.","label:string","number[]","label=\"Price band\" defaultValue={[20,75]}";
+ SeekBar,"Forms","Scrub a media position in seconds.","duration:number; label:string","number","duration={180} label=\"Audio position\" defaultValue={42}";
+ Countdown,"Feedback","Start, pause or restart a countdown.","seconds:number","","seconds={30}";
+ Stopwatch,"Data","Time an activity and record laps.","label:string","","label=\"Session\"";
+ ConfirmButton,"Feedback","Require explicit confirmation before an action.","label:string; onConfirm:()=>void; disabled?:boolean","","label=\"Archive\" onConfirm={()=>console.log(\"Archived\")}";
+ UndoToast,"Feedback","Undo or dismiss an action notice.","message:string; onUndo:()=>void","","message=\"Item moved\" onUndo={()=>console.log(\"Restored\")}";
+ ReorderList,"Data","Move items up or down with accessible controls.","label:string","string[]","label=\"Priority\" defaultValue={[\"Inbox\",\"Review\",\"Done\"]}";
+ Dock,"Navigation","Preview and select a destination.","items:readonly string[]","number","items={['Design','Build','Deploy']}";
+ ExpandableCard,"Layout","Unfold extra content beneath a summary.","title:string; summary:string; detail:string","boolean","title=\"Field notes\" summary=\"Iceland, day 4\" detail=\"The trail follows the coast to a black sand beach.\"";
+ ReactionBar,"Motion","Toggle a reaction and animate the selection.","items:readonly string[]","string","items={[\"🔥\",\"🎉\",\"💡\"]}";
+ Keypad,"Forms","Enter or erase digits with a length limit.","maxDigits:number","string","maxDigits={6}";
+ ChatComposer,"Forms","Compose and send a nonempty message with a character budget.","limit:number; onSend:(message:string)=>void","string","limit={240} onSend={message=>console.log(message)}";
+ NotificationStack,"Feedback","Clear individual notices or the entire stack.","title:string","string[]","title=\"Updates\" defaultValue={[\"Build passed\",\"Preview ready\"]}";
+ AllocationSlider,"Forms","Split a percentage between two categories.","left:string; right:string","number","left=\"Save\" right=\"Spend\" defaultValue={35}";
 }
 pub fn compile() -> std::io::Result<()> {
-    let template = include_str!("components.tsx");
+    let template = concat!(
+        include_str!("components.tsx"),
+        "\n",
+        include_str!("advanced.tsx")
+    );
     let mut src = String::new();
     let mut metadata = String::new();
     for spec in SPECS {
@@ -77,6 +114,7 @@ pub fn compile() -> std::io::Result<()> {
         writeln!(src, "export type {name}Props = {{{props}}}{state};").unwrap();
         writeln!(metadata, "{name}\t{group}\t{description}\t{example}").unwrap();
     }
+    crate::art::emit(&mut src, &mut metadata);
     for target in ["web", "mobile"] {
         let mut output = format!("// Generated by cargo run\n'use client';\n{src}\n");
         for line in template.lines() {
@@ -89,7 +127,7 @@ pub fn compile() -> std::io::Result<()> {
                 let initial = match spec.initial {
                     "string" => "''",
                     "number" => "0",
-                    "number[]" => "[]",
+                    "number[]" | "string[]" => "[]",
                     "boolean" => "false",
                     "" => continue,
                     _ => unreachable!(),
@@ -110,10 +148,11 @@ pub fn compile() -> std::io::Result<()> {
 }
 #[test]
 fn unique_specs() {
+    let template = concat!(include_str!("components.tsx"), include_str!("advanced.tsx"));
     let names: std::collections::HashSet<_> = SPECS.iter().map(|s| s.name).collect();
     assert_eq!(names.len(), SPECS.len());
-    assert!(names.len() + rivet_ui::COMPONENTS.len() >= 50);
+    assert!(names.len() + rivet_ui::COMPONENTS.len() + crate::art::count() >= 101);
     for name in names {
-        assert!(include_str!("components.tsx").contains(&format!("// state {name}\n")))
+        assert!(template.contains(&format!("// state {name}\n")))
     }
 }

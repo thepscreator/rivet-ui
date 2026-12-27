@@ -1,0 +1,49 @@
+{
+  "name": "SendButton",
+  "group": "Icons",
+  "description": "Launch a folded paper plane.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "accent": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { SendButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SendButton label=\"Send\" onPress={() => console.log(\"Send\")} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "accent": {
+        "type": "string | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { SendButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SendButton label=\"Send\" onPress={() => console.log(\"Send\")} />;\n}\n"
+  }
+}

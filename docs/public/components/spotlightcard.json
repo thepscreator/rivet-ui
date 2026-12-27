@@ -1,0 +1,49 @@
+{
+  "name": "SpotlightCard",
+  "group": "Motion",
+  "description": "Follow touch or cursor position with a moving highlight.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "title": {
+        "type": "string",
+        "required": true
+      },
+      "detail": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { SpotlightCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <SpotlightCard\n      title=\"Northern lights\"\n      detail=\"Move the light across the card\"\n      onPress={() => console.log(\"Open\")}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "title": {
+        "type": "string",
+        "required": true
+      },
+      "detail": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { SpotlightCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <SpotlightCard\n      title=\"Northern lights\"\n      detail=\"Move the light across the card\"\n      onPress={() => console.log(\"Open\")}\n    />\n  );\n}\n"
+  }
+}

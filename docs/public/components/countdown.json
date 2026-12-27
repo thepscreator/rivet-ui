@@ -1,0 +1,25 @@
+{
+  "name": "Countdown",
+  "group": "Feedback",
+  "description": "Start, pause or restart a countdown.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "seconds": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Countdown } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Countdown seconds={30} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "seconds": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { Countdown } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Countdown seconds={30} />;\n}\n"
+  }
+}

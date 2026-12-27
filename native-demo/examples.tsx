@@ -56,6 +56,61 @@ import {
   FlipCard,
   RevealText,
   PulseButton,
+  TiltCard,
+  SpotlightCard,
+  MagneticButton,
+  Typewriter,
+  ScrambleText,
+  NumberTicker,
+  StaggerText,
+  RotatingText,
+  CommandPalette,
+  TagInput,
+  FilterList,
+  PasswordMeter,
+  Checklist,
+  Poll,
+  QuizCard,
+  FlashcardDeck,
+  TreeView,
+  SortableTable,
+  PagedList,
+  RangePicker,
+  SeekBar,
+  Countdown,
+  Stopwatch,
+  ConfirmButton,
+  UndoToast,
+  ReorderList,
+  Dock,
+  ExpandableCard,
+  ReactionBar,
+  Keypad,
+  ChatComposer,
+  NotificationStack,
+  AllocationSlider,
+  OrbitCard,
+  Waveform,
+  ConfettiBurst,
+  RadarSweep,
+  HelixCard,
+  RippleField,
+  CardFan,
+  MeteorShower,
+  PixelGrid,
+  Aperture,
+  DownloadButton,
+  UploadButton,
+  SendButton,
+  RefreshButton,
+  TrashButton,
+  CartButton,
+  SparkButton,
+  MailButton,
+  ChartButton,
+  SunButton,
+  CodeButton,
+  SearchButton,
 } from "@thepscreator/rivet-ui/native";
 export const examples = {
   Accordion: function AccordionDemo() {
@@ -342,6 +397,315 @@ export const examples = {
         label="Launch project"
         onPress={() => console.log("Launch")}
       />
+    );
+  },
+  TiltCard: function TiltCardDemo() {
+    return (
+      <TiltCard
+        title="Spacewalk"
+        detail="Tilt the surface to explore"
+        onPress={() => console.log("Open")}
+      />
+    );
+  },
+  SpotlightCard: function SpotlightCardDemo() {
+    return (
+      <SpotlightCard
+        title="Northern lights"
+        detail="Move the light across the card"
+        onPress={() => console.log("Open")}
+      />
+    );
+  },
+  MagneticButton: function MagneticButtonDemo() {
+    return (
+      <MagneticButton title="Get started" onPress={() => console.log("Open")} />
+    );
+  },
+  Typewriter: function TypewriterDemo() {
+    return <Typewriter text="Hello, explorer." />;
+  },
+  ScrambleText: function ScrambleTextDemo() {
+    return <ScrambleText text="Signal acquired" />;
+  },
+  NumberTicker: function NumberTickerDemo() {
+    return <NumberTicker target={12500} prefix="$" />;
+  },
+  StaggerText: function StaggerTextDemo() {
+    return <StaggerText text="Make room for wonder" />;
+  },
+  RotatingText: function RotatingTextDemo() {
+    return <RotatingText items={["Design", "Build", "Deploy"]} />;
+  },
+  CommandPalette: function CommandPaletteDemo() {
+    return (
+      <CommandPalette
+        items={["Design", "Build", "Deploy"]}
+        onRun={(command) => console.log(command)}
+      />
+    );
+  },
+  TagInput: function TagInputDemo() {
+    return <TagInput label="Topics" defaultValue={["Motion"]} />;
+  },
+  FilterList: function FilterListDemo() {
+    return <FilterList items={["Design", "Build", "Deploy"]} />;
+  },
+  PasswordMeter: function PasswordMeterDemo() {
+    return <PasswordMeter label="New password" />;
+  },
+  Checklist: function ChecklistDemo() {
+    return (
+      <Checklist items={["Design", "Build", "Deploy"]} defaultValue={[0]} />
+    );
+  },
+  Poll: function PollDemo() {
+    return (
+      <Poll
+        question="Next project?"
+        options={["Studio", "Journal"]}
+        votes={[12, 8]}
+      />
+    );
+  },
+  QuizCard: function QuizCardDemo() {
+    return (
+      <QuizCard
+        question="Which planet has rings?"
+        options={["Earth", "Saturn"]}
+        answer="Saturn"
+      />
+    );
+  },
+  FlashcardDeck: function FlashcardDeckDemo() {
+    return (
+      <FlashcardDeck
+        cards={[
+          { front: "Capital of Japan?", back: "Tokyo" },
+          { front: "Capital of France?", back: "Paris" },
+        ]}
+      />
+    );
+  },
+  TreeView: function TreeViewDemo() {
+    return (
+      <TreeView
+        nodes={[
+          { label: "Source", children: ["main.rs", "lib.rs"] },
+          { label: "Tests", children: ["ui.spec.ts"] },
+        ]}
+      />
+    );
+  },
+  SortableTable: function SortableTableDemo() {
+    return (
+      <SortableTable
+        headers={["Project", "Stars"]}
+        rows={[
+          ["Atlas", "42"],
+          ["Dawn", "130"],
+        ]}
+      />
+    );
+  },
+  PagedList: function PagedListDemo() {
+    return <PagedList items={["Design", "Build", "Deploy"]} pageSize={2} />;
+  },
+  RangePicker: function RangePickerDemo() {
+    return <RangePicker label="Price band" defaultValue={[20, 75]} />;
+  },
+  SeekBar: function SeekBarDemo() {
+    return <SeekBar duration={180} label="Audio position" defaultValue={42} />;
+  },
+  Countdown: function CountdownDemo() {
+    return <Countdown seconds={30} />;
+  },
+  Stopwatch: function StopwatchDemo() {
+    return <Stopwatch label="Session" />;
+  },
+  ConfirmButton: function ConfirmButtonDemo() {
+    return (
+      <ConfirmButton
+        label="Archive"
+        onConfirm={() => console.log("Archived")}
+      />
+    );
+  },
+  UndoToast: function UndoToastDemo() {
+    return (
+      <UndoToast message="Item moved" onUndo={() => console.log("Restored")} />
+    );
+  },
+  ReorderList: function ReorderListDemo() {
+    return (
+      <ReorderList
+        label="Priority"
+        defaultValue={["Inbox", "Review", "Done"]}
+      />
+    );
+  },
+  Dock: function DockDemo() {
+    return <Dock items={["Design", "Build", "Deploy"]} />;
+  },
+  ExpandableCard: function ExpandableCardDemo() {
+    return (
+      <ExpandableCard
+        title="Field notes"
+        summary="Iceland, day 4"
+        detail="The trail follows the coast to a black sand beach."
+      />
+    );
+  },
+  ReactionBar: function ReactionBarDemo() {
+    return <ReactionBar items={["🔥", "🎉", "💡"]} />;
+  },
+  Keypad: function KeypadDemo() {
+    return <Keypad maxDigits={6} />;
+  },
+  ChatComposer: function ChatComposerDemo() {
+    return (
+      <ChatComposer limit={240} onSend={(message) => console.log(message)} />
+    );
+  },
+  NotificationStack: function NotificationStackDemo() {
+    return (
+      <NotificationStack
+        title="Updates"
+        defaultValue={["Build passed", "Preview ready"]}
+      />
+    );
+  },
+  AllocationSlider: function AllocationSliderDemo() {
+    return <AllocationSlider left="Save" right="Spend" defaultValue={35} />;
+  },
+  OrbitCard: function OrbitCardDemo() {
+    return (
+      <OrbitCard
+        label="Mission control"
+        onPress={() => console.log("Mission control")}
+      />
+    );
+  },
+  Waveform: function WaveformDemo() {
+    return (
+      <Waveform
+        label="Voice preview"
+        onPress={() => console.log("Voice preview")}
+      />
+    );
+  },
+  ConfettiBurst: function ConfettiBurstDemo() {
+    return (
+      <ConfettiBurst
+        label="Celebrate"
+        onPress={() => console.log("Celebrate")}
+      />
+    );
+  },
+  RadarSweep: function RadarSweepDemo() {
+    return (
+      <RadarSweep
+        label="Find devices"
+        onPress={() => console.log("Find devices")}
+      />
+    );
+  },
+  HelixCard: function HelixCardDemo() {
+    return (
+      <HelixCard label="Sequence" onPress={() => console.log("Sequence")} />
+    );
+  },
+  RippleField: function RippleFieldDemo() {
+    return (
+      <RippleField
+        label="Send a signal"
+        onPress={() => console.log("Send a signal")}
+      />
+    );
+  },
+  CardFan: function CardFanDemo() {
+    return (
+      <CardFan
+        label="Browse collection"
+        onPress={() => console.log("Browse collection")}
+      />
+    );
+  },
+  MeteorShower: function MeteorShowerDemo() {
+    return (
+      <MeteorShower
+        label="Night sky"
+        onPress={() => console.log("Night sky")}
+      />
+    );
+  },
+  PixelGrid: function PixelGridDemo() {
+    return (
+      <PixelGrid
+        label="Explore pixels"
+        onPress={() => console.log("Explore pixels")}
+      />
+    );
+  },
+  Aperture: function ApertureDemo() {
+    return <Aperture label="Capture" onPress={() => console.log("Capture")} />;
+  },
+  DownloadButton: function DownloadButtonDemo() {
+    return (
+      <DownloadButton
+        label="Download"
+        onPress={() => console.log("Download")}
+      />
+    );
+  },
+  UploadButton: function UploadButtonDemo() {
+    return (
+      <UploadButton label="Upload" onPress={() => console.log("Upload")} />
+    );
+  },
+  SendButton: function SendButtonDemo() {
+    return <SendButton label="Send" onPress={() => console.log("Send")} />;
+  },
+  RefreshButton: function RefreshButtonDemo() {
+    return (
+      <RefreshButton label="Refresh" onPress={() => console.log("Refresh")} />
+    );
+  },
+  TrashButton: function TrashButtonDemo() {
+    return <TrashButton label="Remove" onPress={() => console.log("Remove")} />;
+  },
+  CartButton: function CartButtonDemo() {
+    return (
+      <CartButton
+        label="Add to cart"
+        onPress={() => console.log("Add to cart")}
+      />
+    );
+  },
+  SparkButton: function SparkButtonDemo() {
+    return (
+      <SparkButton label="Generate" onPress={() => console.log("Generate")} />
+    );
+  },
+  MailButton: function MailButtonDemo() {
+    return <MailButton label="Inbox" onPress={() => console.log("Inbox")} />;
+  },
+  ChartButton: function ChartButtonDemo() {
+    return (
+      <ChartButton label="Analytics" onPress={() => console.log("Analytics")} />
+    );
+  },
+  SunButton: function SunButtonDemo() {
+    return (
+      <SunButton label="Light mode" onPress={() => console.log("Light mode")} />
+    );
+  },
+  CodeButton: function CodeButtonDemo() {
+    return <CodeButton label="Source" onPress={() => console.log("Source")} />;
+  },
+  SearchButton: function SearchButtonDemo() {
+    return (
+      <SearchButton label="Search" onPress={() => console.log("Search")} />
     );
   },
 };

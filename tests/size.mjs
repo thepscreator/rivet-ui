@@ -25,7 +25,22 @@ const one = await measure(
   'export {Button} from "@thepscreator/rivet-ui"',
   512,
 );
-const all = await measure("Web", 'export * from "@thepscreator/rivet-ui"', 4096);
+const all = await measure(
+  "Web",
+  'export * from "@thepscreator/rivet-ui"',
+  11500,
+);
 assert.ok(one < all, "unused components must be removable");
 await measure("Styles", 'import "@thepscreator/rivet-ui/styles.css"', 3500);
-await measure("Native", 'export * from "@thepscreator/rivet-ui/native"', 7168);
+await measure("Native", 'export * from "@thepscreator/rivet-ui/native"', 14000);
+for (const [name, budget] of [
+  ["SendButton", 1200],
+  ["OrbitCard", 1700],
+  ["Checklist", 1800],
+]) {
+  await measure(
+    name,
+    "export {" + name + '} from "@thepscreator/rivet-ui"',
+    budget,
+  );
+}
