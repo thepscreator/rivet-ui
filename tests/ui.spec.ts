@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 test("preview and example stay in sync", async ({ page }) => {
   await page.setViewportSize({ width: 1360, height: 900 });
-  await page.goto("/");
+  await page.goto("/#button");
   await page.evaluate(() => document.fonts.ready.then(() => true));
   await page.screenshot({ path: test.info().outputPath("desktop.png") });
   await page.getByLabel("Variant").selectOption("danger");
@@ -22,7 +22,7 @@ test("preview and example stay in sync", async ({ page }) => {
 });
 test("phone navigation and search", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/");
+  await page.goto("/#button");
   await page.evaluate(() => document.fonts.ready.then(() => true));
   await page.screenshot({ path: test.info().outputPath("mobile.png") });
   await page.getByLabel("Menu", { exact: true }).click();
@@ -38,10 +38,11 @@ test("phone navigation and search", async ({ page }) => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByLabel("Toggle theme").click();
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   for (const hash of await page
     .locator("aside a")
     .evaluateAll((links) => links.map((l) => l.getAttribute("href")))) {
+    if (hash === "#components") continue;
     await page.goto("/" + hash);
     await page.waitForFunction(
       () =>
@@ -99,7 +100,7 @@ test("Vite examples, docs and agent manifest", async ({ page, request }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const { components } = await (await request.get("/catalog.json")).json();
-  await page.goto("/");
+  await page.goto("/#button");
   for (const { name, native } of components) {
     await page.goto("/#" + name.toLowerCase());
     await expect(page.locator("h1")).toHaveText(name);
@@ -148,4 +149,90 @@ test("motion replay, tracking, reduced motion and input", async ({ page }) => {
   await page.goto("/#rangepicker");
   await page.getByLabel("Price band minimum").press("End");
   await expect(page.getByLabel("Price band minimum")).toHaveValue("75");
+});
+test("live gallery mounts every component and preserves bookmarks", async ({
+  page,
+  request,
+  context,
+}) => {
+  test.setTimeout(60000);
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  const { components } = await (await request.get("/catalog.json")).json();
+  await page.goto("/");
+  await expect(page.locator(".tile")).toHaveCount(components.length);
+  await page.getByRole("button", { name: "Copy install command" }).click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toBe("npm install @thepscreator/rivet-ui");
+  await page.getByLabel("Copy TiltCard TSX").click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toContain("import { TiltCard }");
+  await page.getByLabel("Save TiltCard", { exact: true }).click();
+  await page.reload();
+  await page.getByText("Saved 1", { exact: true }).click();
+  await expect(page.locator(".tile")).toHaveCount(1);
+  await page.getByLabel("Unsave TiltCard").click();
+  await page.getByText("Browse all components").click();
+  await page.getByText("More", { exact: true }).first().click();
+  await page.locator(".choices").getByText("Basics").click();
+  await expect(page.locator(".tile")).toHaveCount(14);
+  await page.locator(".categories button").first().click();
+  for (const name of await page
+    .locator(".tile")
+    .evaluateAll((tiles) =>
+      tiles.map((t) => t.getAttribute("data-component")),
+    )) {
+    const card = page.locator('[data-component="' + name + '"]');
+    await card.scrollIntoViewIfNeeded();
+    await expect(card.locator(".live").first()).toBeAttached();
+    await expect(card.locator(".live > *").first(), name!).toBeAttached();
+  }
+  expect(errors).toEqual([]);
+  await page.locator(".filters").scrollIntoViewIfNeeded();
+  await page.locator(".filters").getByText("Scenes", { exact: true }).click();
+  await page.getByLabel("Open OrbitCard").click();
+  await page.locator(".usage").getByText("React Native").click();
+  await page.getByLabel("Copy for AI").click();
+  await expect
+    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+    .toContain("rivet-ui/native");
+  await expect(page.locator(".agent-tools a")).toHaveAttribute(
+    "href",
+    "/components/orbitcard.json",
+  );
+  await page.goBack();
+  await expect(page.locator(".tile")).toHaveCount(10);
+});
+test("mobile gallery search, menu and touch", async ({ browser }) => {
+  const page = await browser.newPage({
+    viewport: { width: 375, height: 812 },
+    hasTouch: true,
+  });
+  await page.goto("/");
+  await page.getByLabel("Menu", { exact: true }).tap();
+  await page.locator("aside").getByText("AI Agents", { exact: true }).tap();
+  await expect(page.locator("h1")).toHaveText("AI Agents");
+  await page.locator(".brand").tap();
+  await page.locator(".rv-tilt").tap();
+  await expect(page.locator(".sample [role=status]").first()).toBeVisible();
+  await page.getByLabel("Replay TiltCard").tap();
+  await page.getByRole("button", { name: "Search documentation" }).tap();
+  await page.getByRole("searchbox").fill("magnetic button");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("h1")).toHaveText("MagneticButton");
+  await page.close();
+});
+test("component records are discoverable without JavaScript", async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto("/");
+  await expect(page.locator("noscript li a")).toHaveCount(110);
+  await expect(
+    page.locator('noscript a[href="/components/tiltcard.json"]'),
+  ).toHaveText("TiltCard");
+  await page.close();
 });

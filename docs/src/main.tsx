@@ -56,6 +56,7 @@ import {
 import "@fontsource-variable/inter";
 import "@thepscreator/rivet-ui/styles.css";
 import "./style.css";
+import { Gallery, AgentTools, Prompt } from "./gallery";
 
 import {
   Bot,
@@ -120,7 +121,7 @@ const pages = [
 const route = () =>
   pages.find(
     (p) => p.toLowerCase().replace(" ", "-") === location.hash.slice(1),
-  ) || "Button";
+  ) || "Components";
 const link = (p: string) => "#" + p.toLowerCase().replace(" ", "-");
 const title = (s: string) => s[0].toUpperCase() + s.slice(1);
 function Copier({ text }: { text: string }) {
@@ -144,11 +145,38 @@ function Copier({ text }: { text: string }) {
     </button>
   );
 }
+function Snippet({ text }: { text: string }) {
+  const tokens = text.split(
+    /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b(?:const|let|import|export|from|return|function|default|true|false)\b|\b[A-Z]\w*\b|\b\d+\b)/g,
+  );
+  return (
+    <pre>
+      {tokens.map((part, i) =>
+        i % 2 ? (
+          <span
+            key={i}
+            className={
+              /^["']/.test(part)
+                ? "literal"
+                : /^[A-Z]/.test(part)
+                  ? "symbol"
+                  : "keyword"
+            }
+          >
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </pre>
+  );
+}
 function Block({ text }: { text: string }) {
   return (
     <div className="block">
       <Copier text={text} />
-      <pre>{text}</pre>
+      <Snippet text={text} />
     </div>
   );
 }
@@ -170,6 +198,9 @@ function Guide({ page }: { page: string }) {
             <a href="/llms.txt">
               Read llms.txt <ArrowUpRight />
             </a>
+          </div>
+          <div className="agent-tools">
+            <Prompt />
           </div>
           <h2>Agent instructions</h2>
           <Block
@@ -563,7 +594,7 @@ function Example({ name }: { name: Name }) {
           </div>
         </div>
         {code ? (
-          <pre>{source}</pre>
+          <Snippet text={source} />
         ) : (
           <div className="stage" key={reset}>
             {demo}
@@ -671,6 +702,7 @@ function Usage({ name, source }: { name: string; source?: string }) {
         </button>
       </div>
       <Block text={!native && source ? source : platform.example} />
+      <AgentTools item={entry} native={native} source={source} />
       {props.length > 0 && (
         <>
           <h2>Props</h2>
@@ -728,7 +760,7 @@ function Extra({ name }: { name: keyof typeof examples }) {
           </div>
         </div>
         {code ? (
-          <pre>{entry.web.example}</pre>
+          <Snippet text={entry.web.example} />
         ) : (
           <div key={tick} className="stage">
             <Demo
@@ -750,9 +782,10 @@ function Extra({ name }: { name: keyof typeof examples }) {
 }
 function App() {
   const [page, set] = useState(route),
-    [dark, theme] = useState(localStorage.theme === "dark"),
+    [dark, theme] = useState(localStorage.theme !== "light"),
     [open, menu] = useState(false),
     [query, search] = useState("");
+  const home = page === "Components";
   const modal = useRef<HTMLDialogElement>(null);
   function find() {
     search("");
@@ -782,13 +815,28 @@ function App() {
   }, []);
   useEffect(() => {
     document.title = page + " · Rivet UI";
+    const selected = document.querySelector("aside [aria-current]");
+    if (selected) selected.scrollIntoView({ block: "nearest" });
     document.documentElement.dataset.theme = localStorage.theme = dark
       ? "dark"
       : "light";
   }, [page, dark]);
   const results = pages.filter((p) =>
-    p.toLowerCase().includes(query.trim().toLowerCase()),
+    (
+      p +
+      " " +
+      (byName.get(p)?.group ?? "") +
+      " " +
+      (byName.get(p)?.description ?? "")
+    )
+      .toLowerCase()
+      .replace(/\s/g, "")
+      .includes(query.toLowerCase().replace(/\s/g, "")),
   );
+  const exact = results.findIndex(
+    (p) => p.toLowerCase() === query.trim().toLowerCase(),
+  );
+  if (exact > 0) results.unshift(...results.splice(exact, 1));
   const idx = pages.indexOf(page);
   const guide = page in guides;
   function nav(p: string) {
@@ -821,7 +869,14 @@ function App() {
         >
           {open ? <X /> : <Menu />}
         </button>
-        <a href="#button" className="brand">
+        <a
+          href="#components"
+          className="brand"
+          onClick={() => {
+            menu(false);
+            window.scrollTo(0, 0);
+          }}
+        >
           <svg
             width="32"
             height="32"
@@ -839,9 +894,28 @@ function App() {
           Rivet UI
         </a>
         <span className="version">v{registry.version}</span>
-        <a className="agent" href="#ai-agents">
-          <Bot /> AI Agents
-        </a>
+        <div className="topnav">
+          <a
+            href="#components"
+            aria-current={home ? "page" : undefined}
+            onClick={() => window.scrollTo(0, 0)}
+          >
+            Components
+          </a>
+          <a
+            href="#introduction"
+            aria-current={!home && page !== "AI Agents" ? "page" : undefined}
+          >
+            Docs
+          </a>
+          <a
+            href="#ai-agents"
+            aria-current={page === "AI Agents" ? "page" : undefined}
+          >
+            <Bot />
+            AI Agents
+          </a>
+        </div>
         <button
           className="search"
           onClick={find}
@@ -851,6 +925,15 @@ function App() {
           <span>Search docs...</span>
           <kbd>⌘ K</kbd>
         </button>
+        <a
+          className="icon repo"
+          aria-label="GitHub repository"
+          href="https://github.com/thepscreator/rivet-ui"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.57v-2.2c-3.3.72-4-1.4-4-1.4-.54-1.36-1.32-1.72-1.32-1.72-1.08-.74.08-.72.08-.72 1.2.08 1.83 1.22 1.83 1.22 1.06 1.8 2.78 1.28 3.46.98.1-.76.4-1.28.75-1.58-2.63-.3-5.4-1.32-5.4-5.86 0-1.3.46-2.36 1.22-3.2-.12-.3-.53-1.51.12-3.14 0 0 1-.32 3.28 1.22a11.3 11.3 0 0 1 6 0c2.28-1.54 3.28-1.22 3.28-1.22.65 1.63.24 2.84.12 3.14.76.84 1.22 1.9 1.22 3.2 0 4.55-2.78 5.56-5.42 5.85.43.38.8 1.1.8 2.22v3.22c0 .32.22.68.82.57A11.7 11.7 0 0 0 12 .6Z" />
+          </svg>
+        </a>
         <i />
         <button
           className="icon"
@@ -867,55 +950,88 @@ function App() {
           onClick={() => menu(false)}
         />
       )}
-      <aside className={open ? "open" : ""}>
-        <nav>
-          <h3>Getting started</h3>
-          {Object.keys(guides).map(nav)}
-          {["Components", ...Object.keys(groups)].map((group) => (
-            <React.Fragment key={group}>
-              <h3>{group}</h3>
-              {registry.components
-                .filter((c) => c.group === group)
-                .map((c) => nav(c.name))}
-            </React.Fragment>
-          ))}
-        </nav>
-      </aside>
-      <main>
-        <article>
-          <div className="crumb">
-            {guide ? "Getting started" : byName.get(page)?.group}
-            <ChevronRight />
-            <strong>{page}</strong>
-            <div className="tools">
-              {[-1, 1].map((d) => {
-                const dest = pages[idx + d];
-                return (
-                  dest && (
-                    <a
-                      className="icon"
-                      href={link(dest)}
-                      title={dest}
-                      aria-label={dest}
-                      key={d}
-                    >
-                      {d === 1 ? <ChevronRight /> : <ChevronLeft />}
-                    </a>
-                  )
-                );
-              })}
+      {(!home || open) && (
+        <aside className={open ? "open" : ""}>
+          <nav>
+            <a href="#components" onClick={() => menu(false)}>
+              <LayoutGrid />
+              All components
+            </a>
+            <h3>Getting started</h3>
+            {Object.keys(guides).map(nav)}
+            {["Components", ...Object.keys(groups)].map((group) => (
+              <React.Fragment key={group}>
+                <h3>{group}</h3>
+                {registry.components
+                  .filter((c) => c.group === group)
+                  .map((c) => nav(c.name))}
+              </React.Fragment>
+            ))}
+          </nav>
+        </aside>
+      )}
+      {home ? (
+        <Gallery find={find} />
+      ) : (
+        <main>
+          <article>
+            <div className="crumb">
+              <a
+                href="#components"
+                className="back-grid"
+                aria-label="All components"
+              >
+                <LayoutGrid />
+              </a>
+              {guide ? "Getting started" : byName.get(page)?.group}
+              <ChevronRight />
+              <strong>{page}</strong>
+              <div className="tools">
+                {[-1, 1].map((d) => {
+                  const dest = pages[idx + d];
+                  return (
+                    dest && (
+                      <a
+                        className="icon"
+                        href={link(dest)}
+                        title={dest}
+                        aria-label={dest}
+                        key={d}
+                      >
+                        {d === 1 ? <ChevronRight /> : <ChevronLeft />}
+                      </a>
+                    )
+                  );
+                })}
+              </div>
             </div>
-          </div>
-          {guide ? (
-            <Guide page={page} />
-          ) : page in catalog ? (
-            <Example key={page} name={page as Name} />
-          ) : (
-            <Extra key={page} name={page as keyof typeof examples} />
-          )}
-        </article>
-      </main>
-      <dialog className="finder" aria-label="Search documentation" ref={modal}>
+            {guide ? (
+              <Guide page={page} />
+            ) : page in catalog ? (
+              <Example key={page} name={page as Name} />
+            ) : (
+              <Extra key={page} name={page as keyof typeof examples} />
+            )}
+          </article>
+        </main>
+      )}
+      <dialog
+        className="finder"
+        aria-label="Search documentation"
+        ref={modal}
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+          e.preventDefault();
+          const entries = Array.from(
+            e.currentTarget.querySelectorAll<HTMLElement>("input,nav a"),
+          );
+          const index = entries.indexOf(document.activeElement as HTMLElement);
+          entries[
+            (index + (e.key === "ArrowDown" ? 1 : -1) + entries.length) %
+              entries.length
+          ]?.focus();
+        }}
+      >
         <div>
           <Search />
           <input
