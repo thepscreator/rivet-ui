@@ -253,12 +253,24 @@ function MCPGuide() {
       ) : (
         <>
           <p>
+            In clients that search the{" "}
+            <a href="https://registry.modelcontextprotocol.io/?q=io.github.thepscreator%2Frivet-ui">
+              official MCP Registry <ArrowUpRight />
+            </a>, find <code>io.github.thepscreator/rivet-ui</code> and select Rivet UI.
+            If your client asks for a URL, use the endpoint below.
+          </p>
+          <p>
             Choose <strong>Streamable HTTP</strong> in your MCP client and paste
             this URL. No local server, Node.js installation or API key is
             required.
           </p>
           <div className="endpoint">
             <Block text={url} />
+          </div>
+          <div className="resources">
+            <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.thepscreator%2Frivet-ui/versions/latest">
+              Registry metadata (JSON) <ArrowUpRight />
+            </a>
           </div>
           <p>
             The public server is read-only. It returns installation commands for

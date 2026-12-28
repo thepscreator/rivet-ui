@@ -6,6 +6,8 @@ A dependency-free Rust component catalog, static HTML renderer, and build-time c
 
 ## Connect an AI coding agent
 
+Find [Rivet UI in the official MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.thepscreator%2Frivet-ui) by searching for `io.github.thepscreator/rivet-ui`. Clients can read the [latest registry metadata](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.thepscreator%2Frivet-ui/versions/latest) and use the Streamable HTTP URL in `server.remotes`.
+
 Connect to `https://thepscreator-rivet-ui.vercel.app/mcp` over Streamable HTTP. No local server or API key is needed. Hosted tools are read-only. Agents can run the suggested package command locally with permission.
 
 Use the [MCP setup guide](https://thepscreator-rivet-ui.vercel.app/#mcp-server) or [server README](mcp/README.md). Launch the local stdio server with `npx -y @thepscreator/rivet-ui-mcp@1.0.0`. It searches all 110 components, returns platform-specific props and TSX, and previews installation. Direct npm installation requires a trusted project path at startup and an explicit apply request.

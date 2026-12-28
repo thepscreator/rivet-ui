@@ -6,6 +6,8 @@ Discover 110 components and get typed usage examples for Next.js, Vite and React
 
 ## Hosted connection
 
+Find [Rivet UI in the official MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.thepscreator%2Frivet-ui) by searching for `io.github.thepscreator/rivet-ui`. Clients can read the [latest registry metadata](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.thepscreator%2Frivet-ui/versions/latest) and use the Streamable HTTP URL in `server.remotes`.
+
 Add `https://thepscreator-rivet-ui.vercel.app/mcp` to a client that supports Streamable HTTP. No local installation or API key is needed. The hosted endpoint serves the same catalog, tools, resources and prompt. It has no access to your project and only previews install commands. Use the client’s own project tools to apply a command with permission. Send only public component queries.
 
 ```sh

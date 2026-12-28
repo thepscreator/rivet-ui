@@ -248,6 +248,12 @@ test("MCP guide builds read-only and project-scoped client configurations", asyn
   const config = page.locator(".client-config pre");
   const url = "https://thepscreator-rivet-ui.vercel.app/mcp";
   await expect(page.locator(".endpoint pre")).toHaveText(url);
+  await expect(page.getByRole("link", { name: "official MCP Registry" })).toHaveAttribute(
+    "href", "https://registry.modelcontextprotocol.io/?q=io.github.thepscreator%2Frivet-ui",
+  );
+  await expect(page.getByRole("link", { name: "Registry metadata (JSON)" })).toHaveAttribute(
+    "href", "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.thepscreator%2Frivet-ui/versions/latest",
+  );
   await expect(config).toHaveText("codex mcp add rivet-ui --url " + url);
   await page.getByRole("button", { name: "Claude Code" }).click();
   await expect(config).toHaveText(
