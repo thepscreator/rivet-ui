@@ -70,6 +70,7 @@ import {
 } from "lucide-react";
 import registry from "../../ui/catalog.json";
 import { examples } from "./examples";
+import { QuickConnect, cliCommands } from "./quick-connect";
 const groups: Record<string, typeof Bot> = {
   Scenes: Sparkles,
   Icons: Tag,
@@ -195,9 +196,9 @@ function MCPGuide() {
   const command = "npx " + args.join(" ");
   const config = !local
     ? client === "Codex"
-      ? "codex mcp add rivet-ui --url " + url
+      ? cliCommands.Codex
       : client === "Claude Code"
-        ? "claude mcp add --transport http rivet-ui " + url
+        ? cliCommands["Claude Code"]
         : JSON.stringify(
             client === "VS Code"
               ? { servers: { "rivet-ui": { type: "http", url } } }
@@ -252,6 +253,7 @@ function MCPGuide() {
         </>
       ) : (
         <>
+          <QuickConnect onEditor={select} />
           <p>
             In clients that search the{" "}
             <a href="https://registry.modelcontextprotocol.io/?q=io.github.thepscreator%2Frivet-ui">
@@ -282,7 +284,7 @@ function MCPGuide() {
       )}
       <h2>Connect a client</h2>
       <div className="usage" aria-label="MCP client">
-        {["Codex", "Claude Code", "VS Code", "JSON"].map((name) => (
+        {["Codex", "Claude Code", "Cursor", "VS Code", "JSON"].map((name) => (
           <button
             key={name}
             aria-pressed={client === name}
@@ -330,6 +332,8 @@ function MCPGuide() {
               VS Code reference
             </a>
           </>
+        ) : client === "Cursor" ? (
+          <>Merge this entry into <code>.cursor/mcp.json</code> in your project, then enable Rivet UI in Cursor.</>
         ) : client === "JSON" ? (
           "Merge this entry into your client’s mcpServers configuration and restart the client."
         ) : (
@@ -456,6 +460,7 @@ function Guide({ page }: { page: string }) {
             Give your coding assistant the component catalog to choose the right
             imports, props and examples for your project.
           </p>
+          <QuickConnect />
           <div className="resources">
             <a href="/catalog.json" download>
               Download catalog.json <Download />

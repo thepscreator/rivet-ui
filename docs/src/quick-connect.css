@@ -1,0 +1,112 @@
+.quick-connect {
+  margin: 24px 0;
+}
+.quick-connect h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+.connect-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(176px, 100%), 1fr));
+  gap: 10px;
+}
+.guide .connect-options > :is(button, a) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 17px 14px;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--fg);
+  text-decoration: none;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.guide .connect-options > :is(button, a):is(:focus-visible, :hover) {
+  background: var(--soft);
+  border-color: var(--orange);
+}
+.connect-options strong,
+.connect-options small {
+  display: block;
+  letter-spacing: -0.02em;
+}
+.connect-options strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.connect-options small {
+  color: var(--sub);
+  margin-top: 5px;
+  font-size: 12px;
+}
+.connect-options > * > svg {
+  margin-left: auto;
+  color: var(--sub);
+  width: 15px;
+}
+.connect-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.connect-mark svg {
+  width: 23px;
+  height: 23px;
+}
+.connect-options a:nth-child(2) .connect-mark {
+  color: #2693e9;
+}
+.connect-options button:nth-child(3) .connect-mark {
+  color: #e57851;
+}
+.connect-note {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--sub);
+  margin-top: 12px;
+}
+.connect-note code {
+  display: block;
+  user-select: all;
+  color: var(--fg);
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--side);
+  margin-top: 9px;
+  white-space: pre-wrap;
+}
+@media (max-width: 560px) {
+  .connect-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .guide .connect-options > :is(button, a) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 14px;
+    gap: 10px;
+  }
+  .connect-mark {
+    justify-self: start;
+  }
+  .connect-options > * > span:nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .connect-options > * > svg {
+    grid-area: 1/2;
+  }
+}
+.guide .usage {
+  flex-wrap: wrap;
+}
+.connect-note button {
+  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
