@@ -1,0 +1,36 @@
+name: Publish Rivet UI to the official MCP Registry
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'thepscreator/rivet-ui' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: mcp
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the remote listing against the deployed catalog
+        run: |
+          set -euo pipefail
+          jq -e '.name == "io.github.thepscreator/rivet-ui" and .remotes == [{"type":"streamable-http","url":"https://thepscreator-rivet-ui.vercel.app/mcp"}]' server.json
+          curl -fsSL --retry 2 https://thepscreator-rivet-ui.vercel.app/catalog.json | cmp - ../ui/catalog.json
+      - name: Download and verify the official publisher
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.45/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo 'bc5788bfe84a5766eaed844a17116c12dc4ea1e90d840fa2fa723f7561d05a83  publisher.tar.gz' | sha256sum --check
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate
+      - name: Publish the hosted server using GitHub identity
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
