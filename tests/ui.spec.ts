@@ -245,7 +245,25 @@ test("MCP guide builds read-only and project-scoped client configurations", asyn
     .getByRole("link", { name: "Connect the Rivet MCP server" })
     .click();
   await expect(page.locator("h1")).toHaveText("MCP Server");
-  const config = page.locator(".guide .block pre").first();
+  const config = page.locator(".client-config pre");
+  const url = "https://thepscreator-rivet-ui.vercel.app/mcp";
+  await expect(page.locator(".endpoint pre")).toHaveText(url);
+  await expect(config).toHaveText("codex mcp add rivet-ui --url " + url);
+  await page.getByRole("button", { name: "Claude Code" }).click();
+  await expect(config).toHaveText(
+    "claude mcp add --transport http rivet-ui " + url,
+  );
+  await page.getByRole("button", { name: "VS Code" }).click();
+  expect(JSON.parse(await config.innerText()).servers["rivet-ui"]).toEqual({
+    type: "http",
+    url,
+  });
+  await page.getByRole("button", { name: "JSON", exact: true }).click();
+  expect(JSON.parse(await config.innerText()).mcpServers["rivet-ui"]).toEqual({
+    url,
+  });
+  await page.getByRole("button", { name: "Local server" }).click();
+  await page.getByRole("button", { name: "Codex" }).click();
   await expect(config).toHaveText(
     "codex mcp add rivet-ui -- npx -y @thepscreator/rivet-ui-mcp@1.0.0",
   );

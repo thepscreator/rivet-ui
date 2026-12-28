@@ -21,11 +21,12 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
+      - run: npm ci --prefix mcp --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - name: Verify the MCP catalog and tools
         working-directory: mcp
-        run: npm ci --ignore-scripts && npm test
+        run: npm test && node --test http.test.mjs
       - run: git diff --exit-code -- ui docs/public docs/src/examples.tsx native-demo/examples.tsx
   publish:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')

@@ -4,7 +4,15 @@ Discover 110 components and get typed usage examples for Next.js, Vite and React
 
 [Interactive docs](https://thepscreator-rivet-ui.vercel.app/#mcp-server) · [Gallery](https://thepscreator-rivet-ui.vercel.app/) · [Source](https://github.com/thepscreator/rivet-ui/tree/main/mcp)
 
-## Connect your coding agent
+## Hosted connection
+
+Add `https://thepscreator-rivet-ui.vercel.app/mcp` to a client that supports Streamable HTTP. No local installation or API key is needed. The hosted endpoint serves the same catalog, tools, resources and prompt. It has no access to your project and only previews install commands. Use the client’s own project tools to apply a command with permission. Send only public component queries.
+
+```sh
+codex mcp add rivet-ui --url https://thepscreator-rivet-ui.vercel.app/mcp
+```
+
+## Connect a local server
 
 Use Node.js 22.13+ with npm. Merge this entry into a client that accepts an `mcpServers` configuration, then restart the client. Other clients can use the same command and arguments for a local stdio server.
 

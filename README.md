@@ -6,6 +6,8 @@ A dependency-free Rust component catalog, static HTML renderer, and build-time c
 
 ## Connect an AI coding agent
 
+Connect to `https://thepscreator-rivet-ui.vercel.app/mcp` over Streamable HTTP. No local server or API key is needed. Hosted tools are read-only. Agents can run the suggested package command locally with permission.
+
 Use the [MCP setup guide](https://thepscreator-rivet-ui.vercel.app/#mcp-server) or [server README](mcp/README.md). Launch the local stdio server with `npx -y @thepscreator/rivet-ui-mcp@1.0.0`. It searches all 110 components, returns platform-specific props and TSX, and previews installation. Direct npm installation requires a trusted project path at startup and an explicit apply request.
 
 ## Install from npm
@@ -31,6 +33,7 @@ Use stable Rust with Cargo and Node 22.13+ or 24 with npm. Development was teste
 
 ```sh
 npm ci
+npm ci --prefix mcp --ignore-scripts
 npm run dev
 ```
 
@@ -105,3 +108,8 @@ The [production site](https://thepscreator-rivet-ui.vercel.app/) serves the vers
 Run `npm run build` to create the production site in docs/dist and the scoped npm archive in the workspace root. The staging script copies the same bytes to docs/dist. Deploy only docs/dist to the `thepscreator-rivet-ui` project.
 
 The [release workflow](.github/workflows/release.yml) tests pushes to main, pull requests, and version tags. Publishing runs only on a tag matching the package version. npm trusted publishing is configured for the GitHub repository `thepscreator/rivet-ui`, workflow `release.yml`, environment `npm`. No npm token is stored in GitHub.
+
+
+### Hosted MCP deployment
+
+Run `npm run build:docs` with the workspace and mcp dependencies installed. The build stages the website and a self-contained Vercel Function in docs/dist. Run `node --test mcp/http.test.mjs` to check the bundle. Preserve historical archives before deploying. Deploy docs/dist with the existing Vercel project. Run `RIVET_LIVE=1 node --test mcp/http.test.mjs` to verify the public endpoint against this checkout.

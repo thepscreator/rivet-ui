@@ -259,7 +259,7 @@ const instructions =
   "\n";
 for (const dir of ["ui", "docs/public"]) {
   write(dir + "/catalog.json", json);
-  const mcp = "- [MCP server setup]("+pkg.homepage+"/#mcp-server) — launch npx -y @thepscreator/rivet-ui-mcp@1.0.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.\n";
+  const mcp = "- [MCP server setup]("+pkg.homepage+"/#mcp-server) — connect over Streamable HTTP at "+pkg.homepage+"/mcp without installation or authentication. Hosted requests are read-only and return install commands for the agent to run with consent. For local mode launch npx -y @thepscreator/rivet-ui-mcp@1.0.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.\n";
   write(dir + "/llms.txt", dir === "docs/public" ? instructions.replace("- [GitHub]", mcp + "- [GitHub]") : instructions);
 }
 console.log("Generated", records.length, "components for both platforms");

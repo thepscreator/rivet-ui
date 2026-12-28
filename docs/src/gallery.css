@@ -723,3 +723,8 @@ pre .keyword {
   color: var(--orange);
   font-weight: 550;
 }
+.endpoint pre {
+  color: var(--orange);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

@@ -185,14 +185,27 @@ function Block({ text }: { text: string }) {
 function MCPGuide() {
   const [client, select] = useState("Codex");
   const [direct, allow] = useState(false);
+  const [local, setLocal] = useState(false);
+  const url = registry.homepage + "/mcp";
   const args = [
     "-y",
     "@thepscreator/rivet-ui-mcp@1.0.0",
     ...(direct ? ["--project", "/absolute/path/to/app"] : []),
   ];
   const command = "npx " + args.join(" ");
-  const config =
-    client === "Codex"
+  const config = !local
+    ? client === "Codex"
+      ? "codex mcp add rivet-ui --url " + url
+      : client === "Claude Code"
+        ? "claude mcp add --transport http rivet-ui " + url
+        : JSON.stringify(
+            client === "VS Code"
+              ? { servers: { "rivet-ui": { type: "http", url } } }
+              : { mcpServers: { "rivet-ui": { url } } },
+            null,
+            2,
+          )
+    : client === "Codex"
       ? "codex mcp add rivet-ui -- " + command
       : client === "Claude Code"
         ? "claude mcp add --transport stdio rivet-ui -- " + command
@@ -211,23 +224,51 @@ function MCPGuide() {
     <>
       <p>
         Connect your coding agent to all {registry.components.length} Rivet
-        components. The local server bundles the catalog, prop types and
-        runnable examples for Next.js, Vite and React Native. It runs over
-        standard input and output without an API key.
+        components, prop types and runnable examples for Next.js, Vite and React
+        Native.
       </p>
-      <div className="resources">
-        <a href="https://www.npmjs.com/package/@thepscreator/rivet-ui-mcp">
-          npm · v1.0.0 <ArrowUpRight />
-        </a>
-        <a href="https://github.com/thepscreator/rivet-ui/tree/main/mcp">
-          Source <ArrowUpRight />
-        </a>
+      <div className="usage" aria-label="Connection type">
+        <button aria-pressed={!local} onClick={() => setLocal(false)}>
+          Hosted URL
+        </button>
+        <button aria-pressed={local} onClick={() => setLocal(true)}>
+          Local server
+        </button>
       </div>
+      {local ? (
+        <>
+          <p>
+            Use Node.js 22.13 or newer with npm. The first launch downloads the
+            server. Lookups then work offline over standard input and output.
+          </p>
+          <div className="resources">
+            <a href="https://www.npmjs.com/package/@thepscreator/rivet-ui-mcp">
+              npm · v1.0.0 <ArrowUpRight />
+            </a>
+            <a href="https://github.com/thepscreator/rivet-ui/tree/main/mcp">
+              Source <ArrowUpRight />
+            </a>
+          </div>
+        </>
+      ) : (
+        <>
+          <p>
+            Choose <strong>Streamable HTTP</strong> in your MCP client and paste
+            this URL. No local server, Node.js installation or API key is
+            required.
+          </p>
+          <div className="endpoint">
+            <Block text={url} />
+          </div>
+          <p>
+            The public server is read-only. It returns installation commands for
+            your agent to run in your project with permission. Send component
+            names and search terms only. Keep private code and credentials out
+            of requests.
+          </p>
+        </>
+      )}
       <h2>Connect a client</h2>
-      <p>
-        Use Node.js 22.13 or newer with npm. The first launch downloads the
-        server. Lookups then work offline.
-      </p>
       <div className="usage" aria-label="MCP client">
         {["Codex", "Claude Code", "VS Code", "JSON"].map((name) => (
           <button
@@ -239,24 +280,35 @@ function MCPGuide() {
           </button>
         ))}
       </div>
-      <label className="inline">
-        <Switch checked={direct} onChange={(e) => allow(e.target.checked)} />
-        Enable npm installation in one project
-      </label>
-      {direct ? (
-        <p>
-          Replace <code>/absolute/path/to/app</code> with a trusted standalone
-          npm app folder containing package.json. Quote paths with spaces in a
-          terminal. Keep client confirmation enabled. Applying a change can
-          update package.json, the lockfile and node_modules.
-        </p>
-      ) : (
-        <p>
-          Read-only mode lets agents preview commands without modifying a
-          project.
-        </p>
+      {local && (
+        <>
+          {" "}
+          <label className="inline">
+            <Switch
+              checked={direct}
+              onChange={(e) => allow(e.target.checked)}
+            />
+            Enable npm installation in one project
+          </label>
+          {direct ? (
+            <p>
+              Replace <code>/absolute/path/to/app</code> with a trusted
+              standalone npm app folder containing package.json. Quote paths
+              with spaces in a terminal. Keep client confirmation enabled.
+              Applying a change can update package.json, the lockfile and
+              node_modules.
+            </p>
+          ) : (
+            <p>
+              Read-only mode lets agents preview commands without modifying a
+              project.
+            </p>
+          )}
+        </>
       )}
-      <Block text={config} />
+      <div className="client-config">
+        <Block text={config} />
+      </div>
       <p>
         {client === "VS Code" ? (
           <>
@@ -279,37 +331,39 @@ function MCPGuide() {
           </>
         )}
       </p>
-      <details className="mcp-source">
-        <summary>Run from source without the npm release</summary>
-        <p>
-          If the package is unavailable or you want to inspect the server, build
-          it from the repository. Use a fresh folder.
-        </p>
-        <Block
-          text={
-            "git clone https://github.com/thepscreator/rivet-ui.git\ncd rivet-ui/mcp\nnpm ci --ignore-scripts\nnpm run build\nnode dist/server.js --version"
-          }
-        />
-        <p>
-          Set the client command to <code>node</code> and its only argument to
-          the absolute path of the built server. For example, use this
-          configuration with a client that accepts mcpServers.
-        </p>
-        <Block
-          text={JSON.stringify(
-            {
-              mcpServers: {
-                "rivet-ui": {
-                  command: "node",
-                  args: ["/absolute/path/to/rivet-ui/mcp/dist/server.js"],
+      {local && (
+        <details className="mcp-source">
+          <summary>Run from source without the npm release</summary>
+          <p>
+            If the package is unavailable or you want to inspect the server,
+            build it from the repository. Use a fresh folder.
+          </p>
+          <Block
+            text={
+              "git clone https://github.com/thepscreator/rivet-ui.git\ncd rivet-ui/mcp\nnpm ci --ignore-scripts\nnpm run build\nnode dist/server.js --version"
+            }
+          />
+          <p>
+            Set the client command to <code>node</code> and its only argument to
+            the absolute path of the built server. For example, use this
+            configuration with a client that accepts mcpServers.
+          </p>
+          <Block
+            text={JSON.stringify(
+              {
+                mcpServers: {
+                  "rivet-ui": {
+                    command: "node",
+                    args: ["/absolute/path/to/rivet-ui/mcp/dist/server.js"],
+                  },
                 },
               },
-            },
-            null,
-            2,
-          )}
-        />
-      </details>
+              null,
+              2,
+            )}
+          />
+        </details>
+      )}
       <h2>Try it with your agent</h2>
       <Block text="Use Rivet MCP to find a card that tilts on hover. Preview installation for Vite, then show me its props and TSX. Ask before installing." />
       <h2>Tools</h2>
@@ -350,7 +404,7 @@ function MCPGuide() {
       </div>
       <p>
         Use <code>next</code>, <code>vite</code> or <code>native</code> for the
-        platform. After reviewing the preview, an authorized agent can pass{" "}
+        platform. In local mode only, an authorized agent can pass{" "}
         <code>apply: true</code> with direct installation enabled. npm installs
         Rivet UI {registry.version} with lifecycle scripts disabled. For
         workspaces, pnpm, Yarn or Bun, use the preview command with the
@@ -362,11 +416,15 @@ function MCPGuide() {
         <code>rivet://ui/components/Button</code>. The{" "}
         <code>rivet_use_component</code> prompt takes a name and platform.
       </p>
-      <p>
-        To check the executable, run the version command below. Without a flag,
-        the server waits for an MCP client.
-      </p>
-      <Block text="npx -y @thepscreator/rivet-ui-mcp@1.0.0 --version" />
+      {local && (
+        <>
+          <p>
+            To check the executable, run the version command below. Without a
+            flag, the server waits for an MCP client.
+          </p>
+          <Block text="npx -y @thepscreator/rivet-ui-mcp@1.0.0 --version" />
+        </>
+      )}
     </>
   );
 }
