@@ -254,11 +254,9 @@ test("MCP guide builds read-only and project-scoped client configurations", asyn
   await expect(page.getByRole("link", { name: "Registry metadata (JSON)" })).toHaveAttribute(
     "href", "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.thepscreator%2Frivet-ui/versions/latest",
   );
-  await expect(config).toHaveText("codex mcp add rivet-ui --url " + url);
+  await expect(config).toHaveText('[mcp_servers.rivet-ui]\nurl = "' + url + '"');
   await page.getByRole("button", { name: "Claude Code", exact: true }).click();
-  await expect(config).toHaveText(
-    "claude mcp add --transport http rivet-ui " + url,
-  );
+  expect(JSON.parse(await config.innerText()).mcpServers["rivet-ui"]).toEqual({type:"http", url});
   await page.getByRole("button", { name: "VS Code", exact: true }).click();
   expect(JSON.parse(await config.innerText()).servers["rivet-ui"]).toEqual({
     type: "http",

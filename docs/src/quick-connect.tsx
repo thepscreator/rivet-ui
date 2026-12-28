@@ -1,14 +1,25 @@
-import React, { useRef, useState } from "react";
-import { ArrowUpRight, Check, Copy, Box, SquareTerminal } from "lucide-react";
+import React, { useState } from "react";
+import {
+  ArrowUpRight,
+  Download,
+  FolderPlus,
+  Box,
+  SquareTerminal,
+} from "lucide-react";
 import registry from "../../ui/catalog.json";
 import "./quick-connect.css";
+import {
+  canPick,
+  selectProject,
+  targets,
+  install,
+  download,
+  ConfigError,
+  type ProjectClient,
+} from "./project-install";
 
 const url = registry.homepage + "/mcp";
 const name = "rivet-ui";
-export const cliCommands = {
-  "Claude Code": `claude mcp add --transport http ${name} ${url}`,
-  Codex: `codex mcp add ${name} --url ${url}`,
-};
 const links = {
   Cursor:
     "https://cursor.com/install-mcp?" +
@@ -18,8 +29,8 @@ const links = {
     encodeURIComponent(JSON.stringify({ name, type: "http", url })),
 };
 type Editor = keyof typeof links;
-type TerminalClient = keyof typeof cliCommands;
-type Choice = Editor | TerminalClient;
+
+type Choice = Editor | ProjectClient;
 
 function Mark({ client }: { client: Choice }) {
   return (
@@ -58,27 +69,81 @@ export function QuickConnect({
   onEditor?: (client: Editor) => void;
 }) {
   const [choice, choose] = useState<Choice>();
-  const [copied, setCopied] = useState(false);
-  const latest = useRef(0);
-  const terminal =
-    choice === "Codex" || choice === "Claude Code" ? choice : undefined;
-  function select(client: Choice) {
+  const [folder, setFolder] = useState<FileSystemDirectoryHandle>();
+  const [busy, setBusy] = useState(false);
+  const [message, note] = useState("");
+  const [failed, fail] = useState(false);
+  async function setup(client: ProjectClient, zip = false) {
+    if (busy) return;
     choose(client);
-    setCopied(false);
-    return ++latest.current;
-  }
-  async function copy(client: TerminalClient) {
-    const id = select(client);
+    setBusy(true);
+    fail(false);
+    const path = targets[client];
+    const finish =
+      client === "Codex"
+        ? "Reopen the project in Codex. Project configuration applies only to trusted projects."
+        : "Reopen the project in Claude Code and approve Rivet UI when prompted.";
+    note(
+      zip
+        ? "Preparing configuration…"
+        : folder
+          ? "Saving configuration…"
+          : "Choose your project root and allow editing.",
+    );
     try {
-      await navigator.clipboard.writeText(cliCommands[client]);
-      if (id === latest.current) setCopied(true);
-    } catch {
-      // Keep a selectable command on screen if clipboard access is unavailable.
+      if (zip) {
+        await download(client);
+        note(
+          "Extract the ZIP in your project root. It contains " +
+            path +
+            ". If that file exists, merge the Rivet entry instead of replacing it. " +
+            finish,
+        );
+      } else {
+        const current = folder ?? (await selectProject());
+        const result = await install(client, current);
+        setFolder(current);
+        note(client + " " + result + " in " + path + ". " + finish);
+      }
+    } catch (error) {
+      const cancelled =
+        error instanceof DOMException && error.name === "AbortError";
+      fail(!cancelled && !zip);
+      note(
+        cancelled
+          ? "Setup canceled."
+          : error instanceof ConfigError
+            ? error.message
+            : zip
+              ? "Download unavailable. Use the configuration in the MCP guide."
+              : "Couldn’t update " +
+                path +
+                ". Check folder permissions or download the configuration.",
+      );
+    } finally {
+      setBusy(false);
     }
   }
   return (
     <section className="quick-connect" aria-label="Quick setup">
       <h2>Quick setup</h2>
+      {folder && (
+        <div className="project-folder">
+          <FolderPlus aria-hidden />
+          Project <strong>{folder.name}</strong>
+          <button
+            disabled={busy}
+            onClick={() => {
+              setFolder(undefined);
+              choose(undefined);
+              note("");
+              fail(false);
+            }}
+          >
+            Forget folder
+          </button>
+        </div>
+      )}
       <div className="connect-options">
         {(["Cursor", "VS Code"] as const).map((client) => (
           <a
@@ -87,7 +152,9 @@ export function QuickConnect({
             target={client === "Cursor" ? "_blank" : undefined}
             rel="noopener noreferrer"
             onClick={() => {
-              select(client);
+              choose(client);
+              note("");
+              fail(false);
               onEditor?.(client);
             }}
           >
@@ -102,30 +169,32 @@ export function QuickConnect({
         {(["Claude Code", "Codex"] as const).map((client) => (
           <button
             key={client}
-            onClick={() => copy(client)}
-            aria-label={"Copy " + client + " install command"}
+            disabled={busy}
+            onClick={() => setup(client, !canPick)}
+            aria-label={
+              canPick
+                ? "Install for " + client
+                : "Download " + client + " configuration"
+            }
           >
             <Mark client={client} />
             <span>
               <strong>{client}</strong>
-              <small>
-                {choice === client && copied ? "Copied" : "Copy command"}
-              </small>
+              <small>{canPick ? "Install in project" : "Download ZIP"}</small>
             </span>
-            {choice === client && copied ? <Check /> : <Copy />}
+            {canPick ? <FolderPlus /> : <Download />}
           </button>
         ))}
       </div>
       <div role="status" className="connect-note">
-        {terminal ? (
+        {choice === "Claude Code" || choice === "Codex" ? (
           <>
-            {copied ? "Command copied." : "Select and copy this command."} Run
-            it{" "}
-            {terminal === "Claude Code"
-              ? "in your project folder"
-              : "in a terminal"}{" "}
-            with the {terminal} CLI installed, then reconnect {terminal}.
-            <code dir="ltr">{cliCommands[terminal]}</code>
+            {message}{" "}
+            {failed && (
+              <button onClick={() => setup(choice, true)}>
+                Download configuration ZIP
+              </button>
+            )}
           </>
         ) : choice ? (
           <>
@@ -148,8 +217,10 @@ export function QuickConnect({
             )}
             .
           </>
+        ) : canPick ? (
+          "For Claude Code or Codex, choose your project folder and allow editing. Only .mcp.json or .codex/config.toml is updated. Your files stay on this device."
         ) : (
-          "Confirm the install in your editor, or paste the copied command into your terminal."
+          "For Claude Code or Codex, extract the configuration ZIP in your project folder. Use desktop Chrome or Edge for direct setup."
         )}
       </div>
     </section>

@@ -10,9 +10,11 @@ Find [Rivet UI in the official MCP Registry](https://registry.modelcontextprotoc
 
 Add `https://thepscreator-rivet-ui.vercel.app/mcp` to a client that supports Streamable HTTP. No local installation or API key is needed. The hosted endpoint serves the same catalog, tools, resources and prompt. It has no access to your project and only previews install commands. Use the client’s own project tools to apply a command with permission. Send only public component queries.
 
-```sh
-codex mcp add rivet-ui --url https://thepscreator-rivet-ui.vercel.app/mcp
-```
+### Set up a project without a terminal
+
+Open [Quick setup](https://thepscreator-rivet-ui.vercel.app/#mcp-server) in desktop Chrome or Edge. Select Claude Code or Codex, choose the project root and allow editing. The browser merges the hosted connection into `.mcp.json` for Claude Code or `.codex/config.toml` for Codex. Files stay on your device. While the folder is selected, you can configure the second client with one click. Choose **Forget folder** to switch projects.
+
+Reopen the project and approve the server in Claude Code if prompted. Codex loads project configuration in trusted projects. Other browsers can download a ZIP with the same settings. Extract it at the project root only if the target file is absent. Otherwise merge the entry using the manual configuration in the guide.
 
 ## Connect a local server
 

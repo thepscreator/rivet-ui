@@ -3,9 +3,12 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "vite": "^7",
+    "@fontsource-variable/inter": "^5",
     "@thepscreator/rivet-ui": "*",
+    "fflate": "^0.8.4",
+    "jsonc-parser": "^3.3.1",
     "lucide-react": "latest",
-    "@fontsource-variable/inter": "^5"
+    "smol-toml": "^1.9.1",
+    "vite": "^7"
   }
 }

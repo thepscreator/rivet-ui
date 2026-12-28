@@ -70,7 +70,8 @@ import {
 } from "lucide-react";
 import registry from "../../ui/catalog.json";
 import { examples } from "./examples";
-import { QuickConnect, cliCommands } from "./quick-connect";
+import { QuickConnect } from "./quick-connect";
+import { projectConfigs } from "./project-install";
 const groups: Record<string, typeof Bot> = {
   Scenes: Sparkles,
   Icons: Tag,
@@ -196,9 +197,9 @@ function MCPGuide() {
   const command = "npx " + args.join(" ");
   const config = !local
     ? client === "Codex"
-      ? cliCommands.Codex
+      ? projectConfigs.Codex
       : client === "Claude Code"
-        ? cliCommands["Claude Code"]
+        ? projectConfigs["Claude Code"]
         : JSON.stringify(
             client === "VS Code"
               ? { servers: { "rivet-ui": { type: "http", url } } }
@@ -282,7 +283,7 @@ function MCPGuide() {
           </p>
         </>
       )}
-      <h2>Connect a client</h2>
+      <h2>{local ? "Connect a client" : "Manual configuration"}</h2>
       <div className="usage" aria-label="MCP client">
         {["Codex", "Claude Code", "Cursor", "VS Code", "JSON"].map((name) => (
           <button
@@ -324,7 +325,11 @@ function MCPGuide() {
         <Block text={config} />
       </div>
       <p>
-        {client === "VS Code" ? (
+        {!local && client === "Codex" ? (
+          <>Add this entry to <code>.codex/config.toml</code> under the project root. Reopen the trusted project in Codex.</>
+        ) : !local && client === "Claude Code" ? (
+          <>Merge this entry into <code>.mcp.json</code> at the project root. Reopen Claude Code and approve Rivet UI if prompted.</>
+        ) : client === "VS Code" ? (
           <>
             Merge this entry into <code>.vscode/mcp.json</code> and start the
             server.{" "}

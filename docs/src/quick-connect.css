@@ -110,3 +110,24 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.project-folder {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  color: var(--sub);
+  font-size: 13px;
+}
+.project-folder strong {
+  overflow-wrap: anywhere;
+  color: var(--fg);
+}
+.project-folder button {
+  color: var(--orange);
+  margin-left: auto;
+  white-space: nowrap;
+}
+.connect-options button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
