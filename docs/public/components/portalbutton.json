@@ -1,0 +1,41 @@
+{
+  "name": "PortalButton",
+  "group": "Cinematic",
+  "description": "Rush through nested luminous doorways to enter a new space.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { PortalButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PortalButton label=\"Enter studio\" onPress={() => console.log(\"Enter\")} />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { PortalButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PortalButton label=\"Enter studio\" onPress={() => console.log(\"Enter\")} />\n  );\n}\n"
+  }
+}

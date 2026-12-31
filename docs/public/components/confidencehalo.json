@@ -1,0 +1,33 @@
+{
+  "name": "ConfidenceHalo",
+  "group": "AI Native",
+  "description": "Light calibrated arcs around an estimate. Use only when confidence has been measured.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ConfidenceHalo } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <ConfidenceHalo label=\"Confidence\" value={81} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { ConfidenceHalo } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <ConfidenceHalo label=\"Confidence\" value={81} />;\n}\n"
+  }
+}

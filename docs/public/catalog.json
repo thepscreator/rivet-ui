@@ -3,7 +3,7 @@
   "homepage": "https://thepscreator-rivet-ui.vercel.app",
   "repository": "https://github.com/thepscreator/rivet-ui",
   "install": "npm install @thepscreator/rivet-ui",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "stylesheet": "@thepscreator/rivet-ui/styles.css",
   "components": [
     {
@@ -1062,6 +1062,258 @@
           }
         },
         "example": "import React from \"react\";\nimport { Tabs } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [value, set] = React.useState(0);\n  return <Tabs items={[\"Activity\", \"Settings\"]} value={value} onChange={set} />;\n}\n"
+      }
+    },
+    {
+      "name": "DuskSwitch",
+      "group": "Optics",
+      "description": "Drag or tap a lenticular landscape to toggle dark mode. Bind value to the app theme and onValueChange to its setter. True means night.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { DuskSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <DuskSwitch\n      label=\"Dark mode\"\n      onValueChange={(dark) => console.log(dark ? \"Night\" : \"Day\")}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { DuskSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <DuskSwitch\n      label=\"Dark mode\"\n      onValueChange={(dark) => console.log(dark ? \"Night\" : \"Day\")}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "HorizonDial",
+      "group": "Optics",
+      "description": "Drag the sun through a glass horizon to set intensity from 0 to 100. Map to your model’s supported range before sending.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { HorizonDial } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HorizonDial label=\"Creativity\" defaultValue={68} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { HorizonDial } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HorizonDial label=\"Creativity\" defaultValue={68} />;\n}\n"
+      }
+    },
+    {
+      "name": "PrismSwitch",
+      "group": "Optics",
+      "description": "Slide a glass lens between exactly three short mode names. Bind the zero-based index to the active tool.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { PrismSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PrismSwitch\n      label=\"Work mode\"\n      items={[\"Ask\", \"Plan\", \"Build\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { PrismSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PrismSwitch\n      label=\"Work mode\"\n      items={[\"Ask\", \"Plan\", \"Build\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "AgentBloom",
+      "group": "Optics",
+      "description": "Show actual agent status as a shifting flower. Press to inspect a public progress summary. Bind status to real task events and use value for expanded state.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "status": {
+            "type": "\"idle\" | \"working\" | \"waiting\" | \"complete\" | \"error\"",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { AgentBloom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <AgentBloom\n      label=\"Sketching\"\n      status=\"working\"\n      detail=\"Exploring three layouts for the cover.\"\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "status": {
+            "type": "\"idle\" | \"working\" | \"waiting\" | \"complete\" | \"error\"",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { AgentBloom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <AgentBloom\n      label=\"Sketching\"\n      status=\"working\"\n      detail=\"Exploring three layouts for the cover.\"\n    />\n  );\n}\n"
       }
     },
     {
@@ -5622,6 +5874,4444 @@
           }
         },
         "example": "import React from \"react\";\nimport { SearchButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SearchButton label=\"Search\" onPress={() => console.log(\"Search\")} />;\n}\n"
+      }
+    },
+    {
+      "name": "MercuryDock",
+      "group": "Liquid Glass",
+      "description": "A quicksilver bead bridges three destinations. Use short names in a playful workspace.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { MercuryDock } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <MercuryDock\n      label=\"Workspace\"\n      items={[\"Mail\", \"Files\", \"Notes\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { MercuryDock } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <MercuryDock\n      label=\"Workspace\"\n      items={[\"Mail\", \"Files\", \"Notes\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "GravitySlider",
+      "group": "Liquid Glass",
+      "description": "A suspended droplet stretches as intensity rises. Use for a tactile percentage.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { GravitySlider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GravitySlider label=\"Pull\" defaultValue={46} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { GravitySlider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GravitySlider label=\"Pull\" defaultValue={46} />;\n}\n"
+      }
+    },
+    {
+      "name": "FluidTabs",
+      "group": "Liquid Glass",
+      "description": "Twin bubbles merge over a selected collection. Keep surrounding navigation quiet.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { FluidTabs } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <FluidTabs\n      label=\"Library\"\n      items={[\"All\", \"Saved\", \"New\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { FluidTabs } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <FluidTabs\n      label=\"Library\"\n      items={[\"All\", \"Saved\", \"New\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "CrystalCard",
+      "group": "Liquid Glass",
+      "description": "Inspect a cut crystal by unfolding its hidden specimen note.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { CrystalCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <CrystalCard label=\"Obsidian\" detail=\"Volcanic glass · specimen 07\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { CrystalCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <CrystalCard label=\"Obsidian\" detail=\"Volcanic glass · specimen 07\" />;\n}\n"
+      }
+    },
+    {
+      "name": "WaterLens",
+      "group": "Liquid Glass",
+      "description": "Sweep a magnifying droplet across a ruled field to tune zoom strength.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { WaterLens } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <WaterLens label=\"Magnification\" defaultValue={62} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { WaterLens } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <WaterLens label=\"Magnification\" defaultValue={62} />;\n}\n"
+      }
+    },
+    {
+      "name": "TideSwitch",
+      "group": "Liquid Glass",
+      "description": "Raise a glass tide to mute distractions during a focus session.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { TideSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TideSwitch label=\"Deep focus\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { TideSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TideSwitch label=\"Deep focus\" />;\n}\n"
+      }
+    },
+    {
+      "name": "PrismMixer",
+      "group": "Liquid Glass",
+      "description": "Split white light into a moving spectrum for a color temperature mix.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { PrismMixer } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PrismMixer label=\"Warmth\" defaultValue={38} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { PrismMixer } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PrismMixer label=\"Warmth\" defaultValue={38} />;\n}\n"
+      }
+    },
+    {
+      "name": "GlassHourglass",
+      "group": "Liquid Glass",
+      "description": "Drain luminous sand between two vessels for measured time progress.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { GlassHourglass } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GlassHourglass label=\"Time elapsed\" value={57} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { GlassHourglass } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GlassHourglass label=\"Time elapsed\" value={57} />;\n}\n"
+      }
+    },
+    {
+      "name": "DewCheckbox",
+      "group": "Liquid Glass",
+      "description": "A bead of dew settles into a check mark. Use for an optional preference.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { DewCheckbox } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <DewCheckbox label=\"Keep a copy\" defaultValue />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { DewCheckbox } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <DewCheckbox label=\"Keep a copy\" defaultValue />;\n}\n"
+      }
+    },
+    {
+      "name": "LavaLamp",
+      "group": "Liquid Glass",
+      "description": "Separate glowing wax into weightless pockets for an ambient mode.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { LavaLamp } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <LavaLamp label=\"Ambient light\" defaultValue />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { LavaLamp } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <LavaLamp label=\"Ambient light\" defaultValue />;\n}\n"
+      }
+    },
+    {
+      "name": "IceVault",
+      "group": "Liquid Glass",
+      "description": "Slide transparent frost panels apart to read a policy. Never use for secret storage.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { IceVault } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <IceVault\n      label=\"Access policy\"\n      detail=\"Only invited editors can open this board.\"\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { IceVault } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <IceVault\n      label=\"Access policy\"\n      detail=\"Only invited editors can open this board.\"\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "PearlStepper",
+      "group": "Liquid Glass",
+      "description": "Count individual units on a curved strand from zero to ten.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { PearlStepper } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PearlStepper label=\"Pearls\" defaultValue={4} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { PearlStepper } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PearlStepper label=\"Pearls\" defaultValue={4} />;\n}\n"
+      }
+    },
+    {
+      "name": "HaloPicker",
+      "group": "Liquid Glass",
+      "description": "Sample three iridescent gemstone finishes with a moving rim of light.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { HaloPicker } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <HaloPicker\n      label=\"Finish\"\n      items={[\"Opal\", \"Amber\", \"Jade\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { HaloPicker } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <HaloPicker\n      label=\"Finish\"\n      items={[\"Opal\", \"Amber\", \"Jade\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "BottleGauge",
+      "group": "Liquid Glass",
+      "description": "Fill a corked glass vessel to show remaining capacity.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { BottleGauge } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <BottleGauge label=\"Reservoir\" value={72} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { BottleGauge } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <BottleGauge label=\"Reservoir\" value={72} />;\n}\n"
+      }
+    },
+    {
+      "name": "BubbleLaunch",
+      "group": "Liquid Glass",
+      "description": "Let buoyant glass beads escape a nozzle on a lightweight send action.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { BubbleLaunch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <BubbleLaunch label=\"Release\" onPress={() => console.log(\"Launch\")} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { BubbleLaunch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <BubbleLaunch label=\"Release\" onPress={() => console.log(\"Launch\")} />;\n}\n"
+      }
+    },
+    {
+      "name": "BlackHoleDelete",
+      "group": "Cinematic",
+      "description": "Collapse a star field into a singularity. Connect to an undoable discard or a confirmation.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { BlackHoleDelete } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <BlackHoleDelete\n      label=\"Discard draft\"\n      onPress={() => console.log(\"Discard\")}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { BlackHoleDelete } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <BlackHoleDelete\n      label=\"Discard draft\"\n      onPress={() => console.log(\"Discard\")}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "PortalButton",
+      "group": "Cinematic",
+      "description": "Rush through nested luminous doorways to enter a new space.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { PortalButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PortalButton label=\"Enter studio\" onPress={() => console.log(\"Enter\")} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { PortalButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PortalButton label=\"Enter studio\" onPress={() => console.log(\"Enter\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "EclipseLoader",
+      "group": "Cinematic",
+      "description": "A dark disc crosses a glowing corona. Supply measured render progress.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { EclipseLoader } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <EclipseLoader label=\"Rendering\" value={68} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { EclipseLoader } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <EclipseLoader label=\"Rendering\" value={68} />;\n}\n"
+      }
+    },
+    {
+      "name": "PaperUniverse",
+      "group": "Cinematic",
+      "description": "Unfold a miniature skyline from the pages of a travel journal.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { PaperUniverse } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PaperUniverse\n      label=\"Field notes\"\n      detail=\"A paper city rises along the river.\"\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { PaperUniverse } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PaperUniverse\n      label=\"Field notes\"\n      detail=\"A paper city rises along the river.\"\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "TimeTravelSlider",
+      "group": "Cinematic",
+      "description": "Scrub a tree from snow through blossom and autumn across a year.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { TimeTravelSlider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TimeTravelSlider label=\"Season\" defaultValue={42} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { TimeTravelSlider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TimeTravelSlider label=\"Season\" defaultValue={42} />;\n}\n"
+      }
+    },
+    {
+      "name": "FilmReel",
+      "group": "Cinematic",
+      "description": "Advance a perforated film strip through eleven numbered frames.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { FilmReel } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FilmReel label=\"Frame\" defaultValue={3} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { FilmReel } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FilmReel label=\"Frame\" defaultValue={3} />;\n}\n"
+      }
+    },
+    {
+      "name": "AuroraCurtain",
+      "group": "Cinematic",
+      "description": "Sweep pleated aurora ribbons over a night ridge for a display mode.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { AuroraCurtain } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <AuroraCurtain label=\"Polar lights\" defaultValue />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { AuroraCurtain } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <AuroraCurtain label=\"Polar lights\" defaultValue />;\n}\n"
+      }
+    },
+    {
+      "name": "StarlightTicket",
+      "group": "Cinematic",
+      "description": "Tear a star punched ticket to reveal seating details.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { StarlightTicket } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <StarlightTicket label=\"Admit one\" detail=\"Row G · Seat 14 · Screen 3\" />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { StarlightTicket } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <StarlightTicket label=\"Admit one\" detail=\"Row G · Seat 14 · Screen 3\" />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "SunsetScrubber",
+      "group": "Cinematic",
+      "description": "Steer a sun along its arc above layered dunes to preview daylight.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { SunsetScrubber } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SunsetScrubber label=\"Daylight\" defaultValue={74} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { SunsetScrubber } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SunsetScrubber label=\"Daylight\" defaultValue={74} />;\n}\n"
+      }
+    },
+    {
+      "name": "CometSend",
+      "group": "Cinematic",
+      "description": "Accelerate a comet and its particle tail for a short transmission.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { CometSend } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <CometSend label=\"Transmit\" onPress={() => console.log(\"Send\")} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { CometSend } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <CometSend label=\"Transmit\" onPress={() => console.log(\"Send\")} />;\n}\n"
+      }
+    },
+    {
+      "name": "CinemaShutter",
+      "group": "Cinematic",
+      "description": "Close staggered shutter blades over a frame for a preview preference.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { CinemaShutter } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <CinemaShutter label=\"Blind preview\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { CinemaShutter } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <CinemaShutter label=\"Blind preview\" />;\n}\n"
+      }
+    },
+    {
+      "name": "LighthouseBeacon",
+      "group": "Cinematic",
+      "description": "Swing a beam across coastal rocks to show a broadcast setting.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { LighthouseBeacon } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <LighthouseBeacon label=\"Broadcast\" defaultValue />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { LighthouseBeacon } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <LighthouseBeacon label=\"Broadcast\" defaultValue />;\n}\n"
+      }
+    },
+    {
+      "name": "TrainWindow",
+      "group": "Cinematic",
+      "description": "Slide foreground poles past three distant horizons to choose a route.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { TrainWindow } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <TrainWindow\n      label=\"Route\"\n      items={[\"Coast\", \"Valley\", \"City\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { TrainWindow } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <TrainWindow\n      label=\"Route\"\n      items={[\"Coast\", \"Valley\", \"City\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "HourOfRain",
+      "group": "Cinematic",
+      "description": "Control the density of a diagonal storm over a city skyline.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { HourOfRain } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HourOfRain label=\"Rainfall\" defaultValue={58} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { HourOfRain } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HourOfRain label=\"Rainfall\" defaultValue={58} />;\n}\n"
+      }
+    },
+    {
+      "name": "RocketStage",
+      "group": "Cinematic",
+      "description": "Follow a rocket above the clouds during a measured deployment.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { RocketStage } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <RocketStage label=\"Ascent\" value={35} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { RocketStage } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <RocketStage label=\"Ascent\" value={35} />;\n}\n"
+      }
+    },
+    {
+      "name": "NeuralOrb",
+      "group": "AI Native",
+      "description": "Map live agent activity to a breathing mesh sphere. Use zero when idle.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { NeuralOrb } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <NeuralOrb label=\"Agent activity\" value={56} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { NeuralOrb } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <NeuralOrb label=\"Agent activity\" value={56} />;\n}\n"
+      }
+    },
+    {
+      "name": "AgentSwarm",
+      "group": "AI Native",
+      "description": "Move a swarm between three specialist agents. Bind the index to the selected worker.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { AgentSwarm } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <AgentSwarm\n      label=\"Active agent\"\n      items={[\"Plan\", \"Code\", \"Test\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { AgentSwarm } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <AgentSwarm\n      label=\"Active agent\"\n      items={[\"Plan\", \"Code\", \"Test\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "ContextGalaxy",
+      "group": "AI Native",
+      "description": "Orbit three source sets around the active reference. Connect selection to context inspection.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ContextGalaxy } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ContextGalaxy\n      label=\"Source\"\n      items={[\"Brief\", \"Docs\", \"Code\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ContextGalaxy } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ContextGalaxy\n      label=\"Source\"\n      items={[\"Brief\", \"Docs\", \"Code\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "TokenGarden",
+      "group": "AI Native",
+      "description": "Grow leaves as the context window fills. Supply actual token usage as a percent.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { TokenGarden } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TokenGarden label=\"Context used\" value={63} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { TokenGarden } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TokenGarden label=\"Context used\" value={63} />;\n}\n"
+      }
+    },
+    {
+      "name": "ReasoningLoom",
+      "group": "AI Native",
+      "description": "Weave public task milestones into a fabric. Pass completed steps and omit private reasoning.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "completed": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ReasoningLoom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ReasoningLoom\n      label=\"Workflow\"\n      items={[\"Outline\", \"Draft\", \"Review\"]}\n      completed={2}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "completed": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { ReasoningLoom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ReasoningLoom\n      label=\"Workflow\"\n      items={[\"Outline\", \"Draft\", \"Review\"]}\n      completed={2}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "VoiceNebula",
+      "group": "AI Native",
+      "description": "Feed measured audio amplitude into a cloud of filaments. No microphone access is requested.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { VoiceNebula } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <VoiceNebula label=\"Microphone level\" value={73} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { VoiceNebula } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <VoiceNebula label=\"Microphone level\" value={73} />;\n}\n"
+      }
+    },
+    {
+      "name": "MemoryReef",
+      "group": "AI Native",
+      "description": "Branch coral when a user opts into memory. Connect to the actual retention setting.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { MemoryReef } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <MemoryReef label=\"Remember preferences\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { MemoryReef } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <MemoryReef label=\"Remember preferences\" />;\n}\n"
+      }
+    },
+    {
+      "name": "ConfidenceHalo",
+      "group": "AI Native",
+      "description": "Light calibrated arcs around an estimate. Use only when confidence has been measured.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ConfidenceHalo } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <ConfidenceHalo label=\"Confidence\" value={81} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { ConfidenceHalo } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <ConfidenceHalo label=\"Confidence\" value={81} />;\n}\n"
+      }
+    },
+    {
+      "name": "PromptForge",
+      "group": "AI Native",
+      "description": "Strike sparks from a prompt on submission. Wire the callback to your request handler.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { PromptForge } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PromptForge label=\"Generate\" onPress={() => console.log(\"Forge\")} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { PromptForge } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PromptForge label=\"Generate\" onPress={() => console.log(\"Forge\")} />;\n}\n"
+      }
+    },
+    {
+      "name": "GuardrailGate",
+      "group": "AI Native",
+      "description": "Slide a pair of gates to indicate explicit consent. Enforce permissions in the host.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { GuardrailGate } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GuardrailGate label=\"Allow tool access\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { GuardrailGate } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GuardrailGate label=\"Allow tool access\" />;\n}\n"
+      }
+    },
+    {
+      "name": "ModelCarousel",
+      "group": "AI Native",
+      "description": "Cycle three interlocking model cores to balance speed and capability.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ModelCarousel } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ModelCarousel\n      label=\"Model\"\n      items={[\"Fast\", \"Pro\", \"Local\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ModelCarousel } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ModelCarousel\n      label=\"Model\"\n      items={[\"Fast\", \"Pro\", \"Local\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "InferencePulse",
+      "group": "AI Native",
+      "description": "Map measured inference load to a pulse on a phosphor trace.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { InferencePulse } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <InferencePulse label=\"Load\" value={46} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { InferencePulse } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <InferencePulse label=\"Load\" value={46} />;\n}\n"
+      }
+    },
+    {
+      "name": "CostOrbit",
+      "group": "AI Native",
+      "description": "Track consumed budget with a coin orbit. Convert actual spend to percent first.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { CostOrbit } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <CostOrbit label=\"Budget spent\" value={39} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { CostOrbit } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <CostOrbit label=\"Budget spent\" value={39} />;\n}\n"
+      }
+    },
+    {
+      "name": "RetrievalRadar",
+      "group": "AI Native",
+      "description": "A scanning beam finds three retrieval scopes. Let users choose where to search.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { RetrievalRadar } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <RetrievalRadar\n      label=\"Search scope\"\n      items={[\"Local\", \"Team\", \"Web\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { RetrievalRadar } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <RetrievalRadar\n      label=\"Search scope\"\n      items={[\"Local\", \"Team\", \"Web\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "CitationStack",
+      "group": "AI Native",
+      "description": "Fan a stack of references to reveal a short citation for a claim.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { CitationStack } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <CitationStack label=\"Source 03\" detail=\"Field report · Page 16\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { CitationStack } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <CitationStack label=\"Source 03\" detail=\"Field report · Page 16\" />;\n}\n"
+      }
+    },
+    {
+      "name": "ToolChain",
+      "group": "AI Native",
+      "description": "Join links as tools finish. Only report public completed calls.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "completed": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ToolChain } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ToolChain\n      label=\"Tools\"\n      items={[\"Fetch\", \"Parse\", \"Index\"]}\n      completed={2}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "completed": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { ToolChain } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ToolChain\n      label=\"Tools\"\n      items={[\"Fetch\", \"Parse\", \"Index\"]}\n      completed={2}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "TemperatureFlame",
+      "group": "AI Native",
+      "description": "Sculpt a flame to adjust sampling intensity. Map 0–100 to the model range.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { TemperatureFlame } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TemperatureFlame label=\"Temperature\" defaultValue={64} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { TemperatureFlame } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TemperatureFlame label=\"Temperature\" defaultValue={64} />;\n}\n"
+      }
+    },
+    {
+      "name": "EmbeddingMap",
+      "group": "AI Native",
+      "description": "Separate a projected point cloud into three selectable topic clusters.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { EmbeddingMap } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <EmbeddingMap\n      label=\"Cluster\"\n      items={[\"Ideas\", \"Facts\", \"Tasks\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { EmbeddingMap } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <EmbeddingMap\n      label=\"Cluster\"\n      items={[\"Ideas\", \"Facts\", \"Tasks\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "StreamRibbon",
+      "group": "AI Native",
+      "description": "Drive a braided stream from normalized output rate. Stop at zero when idle.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { StreamRibbon } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <StreamRibbon label=\"Throughput\" value={67} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { StreamRibbon } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <StreamRibbon label=\"Throughput\" value={67} />;\n}\n"
+      }
+    },
+    {
+      "name": "HumanHandoff",
+      "group": "AI Native",
+      "description": "Pass a bright baton from a machine to a hand for a review preference.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { HumanHandoff } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HumanHandoff label=\"Human review\" defaultValue />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { HumanHandoff } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HumanHandoff label=\"Human review\" defaultValue />;\n}\n"
+      }
+    },
+    {
+      "name": "ElasticMenu",
+      "group": "Physics",
+      "description": "Stretch an elastic cord between three anchors to move through a small menu.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ElasticMenu } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ElasticMenu\n      label=\"Destination\"\n      items={[\"Home\", \"Lab\", \"Me\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ElasticMenu } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ElasticMenu\n      label=\"Destination\"\n      items={[\"Home\", \"Lab\", \"Me\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "MagneticCheckbox",
+      "group": "Physics",
+      "description": "Collect scattered magnetic filings into a check when precision mode is enabled.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { MagneticCheckbox } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <MagneticCheckbox label=\"Snap to grid\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { MagneticCheckbox } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <MagneticCheckbox label=\"Snap to grid\" />;\n}\n"
+      }
+    },
+    {
+      "name": "InkSwitch",
+      "group": "Physics",
+      "description": "Spread ink through a paper field for an expressive drawing preference.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { InkSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <InkSwitch label=\"Ink mode\" defaultValue />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { InkSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <InkSwitch label=\"Ink mode\" defaultValue />;\n}\n"
+      }
+    },
+    {
+      "name": "OrigamiUpload",
+      "group": "Physics",
+      "description": "Fold a sheet into a plane to request file selection. Pass your platform picker as onPress.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { OrigamiUpload } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <OrigamiUpload label=\"Choose file\" onPress={() => console.log(\"Choose\")} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { OrigamiUpload } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <OrigamiUpload label=\"Choose file\" onPress={() => console.log(\"Choose\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "GravityGrid",
+      "group": "Physics",
+      "description": "Repack nine weighted tiles to preview a layout selection.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { GravityGrid } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <GravityGrid\n      label=\"Layout\"\n      items={[\"List\", \"Grid\", \"Stack\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { GravityGrid } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <GravityGrid\n      label=\"Layout\"\n      items={[\"List\", \"Grid\", \"Stack\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "NewtonCounter",
+      "group": "Physics",
+      "description": "Transfer momentum between pendulums to count up or down within ten.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { NewtonCounter } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <NewtonCounter label=\"Impacts\" defaultValue={5} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { NewtonCounter } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <NewtonCounter label=\"Impacts\" defaultValue={5} />;\n}\n"
+      }
+    },
+    {
+      "name": "SpringScale",
+      "group": "Physics",
+      "description": "Stretch a suspended coil and brass weight to set resistance.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { SpringScale } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SpringScale label=\"Tension\" defaultValue={36} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { SpringScale } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SpringScale label=\"Tension\" defaultValue={36} />;\n}\n"
+      }
+    },
+    {
+      "name": "DominoRun",
+      "group": "Physics",
+      "description": "Topple a line of colored dominoes to launch a sequence.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { DominoRun } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <DominoRun label=\"Run sequence\" onPress={() => console.log(\"Start\")} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { DominoRun } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <DominoRun label=\"Run sequence\" onPress={() => console.log(\"Start\")} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "PendulumTempo",
+      "group": "Physics",
+      "description": "Shorten a metronome arm to increase relative tempo.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { PendulumTempo } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PendulumTempo label=\"Tempo\" defaultValue={69} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { PendulumTempo } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PendulumTempo label=\"Tempo\" defaultValue={69} />;\n}\n"
+      }
+    },
+    {
+      "name": "GyroLock",
+      "group": "Physics",
+      "description": "Align concentric gimbals to lock orientation in a viewer.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { GyroLock } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GyroLock label=\"Lock rotation\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { GyroLock } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GyroLock label=\"Lock rotation\" />;\n}\n"
+      }
+    },
+    {
+      "name": "PressureGauge",
+      "group": "Physics",
+      "description": "Point a needle at a calibrated dial for measured pressure.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { PressureGauge } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PressureGauge label=\"Pressure\" value={58} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { PressureGauge } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PressureGauge label=\"Pressure\" value={58} />;\n}\n"
+      }
+    },
+    {
+      "name": "BouncePad",
+      "group": "Physics",
+      "description": "Compress a trampoline under a rebounding ball for replay.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { BouncePad } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <BouncePad label=\"Replay\" onPress={() => console.log(\"Bounce\")} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { BouncePad } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <BouncePad label=\"Replay\" onPress={() => console.log(\"Bounce\")} />;\n}\n"
+      }
+    },
+    {
+      "name": "PetalPicker",
+      "group": "Organic",
+      "description": "Grow petals in three distinct stages to select a bloom.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { PetalPicker } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PetalPicker\n      label=\"Bloom\"\n      items={[\"Bud\", \"Open\", \"Full\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { PetalPicker } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PetalPicker\n      label=\"Bloom\"\n      items={[\"Bud\", \"Open\", \"Full\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "FireflyJar",
+      "group": "Organic",
+      "description": "Gather fireflies into a jar to switch on a gentle night light.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { FireflyJar } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FireflyJar label=\"Night light\" defaultValue />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { FireflyJar } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FireflyJar label=\"Night light\" defaultValue />;\n}\n"
+      }
+    },
+    {
+      "name": "VineProgress",
+      "group": "Organic",
+      "description": "Uncurl a climbing vine with each percentage of completed work.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { VineProgress } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <VineProgress label=\"Growth\" value={60} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { VineProgress } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <VineProgress label=\"Growth\" value={60} />;\n}\n"
+      }
+    },
+    {
+      "name": "ButterflyFold",
+      "group": "Organic",
+      "description": "Open paired wings to reveal a single learning note.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ButterflyFold } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ButterflyFold\n      label=\"Metamorphosis\"\n      detail=\"Wings expand after emergence.\"\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ButterflyFold } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ButterflyFold\n      label=\"Metamorphosis\"\n      detail=\"Wings expand after emergence.\"\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "RipplePond",
+      "group": "Organic",
+      "description": "Drop a pebble and watch widening ripples for a quiet acknowledgement.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { RipplePond } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <RipplePond label=\"Send ripple\" onPress={() => console.log(\"Tap\")} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "onPress": {
+            "type": "() => void",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { RipplePond } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <RipplePond label=\"Send ripple\" onPress={() => console.log(\"Tap\")} />;\n}\n"
+      }
+    },
+    {
+      "name": "WindGrass",
+      "group": "Organic",
+      "description": "Bend a field of grass to control wind strength.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { WindGrass } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <WindGrass label=\"Wind\" defaultValue={56} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { WindGrass } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <WindGrass label=\"Wind\" defaultValue={56} />;\n}\n"
+      }
+    },
+    {
+      "name": "SeedCounter",
+      "group": "Organic",
+      "description": "Split a pod to count up to ten individual seeds.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { SeedCounter } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SeedCounter label=\"Seeds\" defaultValue={6} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { SeedCounter } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SeedCounter label=\"Seeds\" defaultValue={6} />;\n}\n"
+      }
+    },
+    {
+      "name": "CoralFan",
+      "group": "Organic",
+      "description": "Vary the angle of a branching coral fan to set complexity.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { CoralFan } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <CoralFan label=\"Branching\" defaultValue={68} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { CoralFan } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <CoralFan label=\"Branching\" defaultValue={68} />;\n}\n"
+      }
+    },
+    {
+      "name": "JellyfishPulse",
+      "group": "Organic",
+      "description": "Map a live signal to trailing tentacles and a luminous bell.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { JellyfishPulse } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <JellyfishPulse label=\"Pulse strength\" value={48} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number",
+            "required": true
+          }
+        },
+        "example": "import React from \"react\";\nimport { JellyfishPulse } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <JellyfishPulse label=\"Pulse strength\" value={48} />;\n}\n"
+      }
+    },
+    {
+      "name": "FeatherSwitch",
+      "group": "Organic",
+      "description": "Fold a feather around its spine to select quiet mode.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { FeatherSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FeatherSwitch label=\"Quiet mode\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { FeatherSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FeatherSwitch label=\"Quiet mode\" />;\n}\n"
+      }
+    },
+    {
+      "name": "TidalType",
+      "group": "Typography",
+      "description": "Replay a traveling wave across a short title for a water themed introduction.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { TidalType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TidalType label=\"Tidal title\" text=\"TIDAL\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { TidalType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TidalType label=\"Tidal title\" text=\"TIDAL\" />;\n}\n"
+      }
+    },
+    {
+      "name": "SplitFlap",
+      "group": "Typography",
+      "description": "Flip mechanical letter tiles for a departure board or location name.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { SplitFlap } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SplitFlap label=\"Departure\" text=\"TOKYO\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { SplitFlap } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SplitFlap label=\"Departure\" text=\"TOKYO\" />;\n}\n"
+      }
+    },
+    {
+      "name": "GravityType",
+      "group": "Typography",
+      "description": "Drop each letter onto a baseline at its own pace for a bold opening.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { GravityType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GravityType label=\"Title\" text=\"DROP\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { GravityType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GravityType label=\"Title\" text=\"DROP\" />;\n}\n"
+      }
+    },
+    {
+      "name": "OrbitType",
+      "group": "Typography",
+      "description": "Rotate characters around a seal for a compact maker mark.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { OrbitType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <OrbitType label=\"Seal\" text=\"ORBIT\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { OrbitType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <OrbitType label=\"Seal\" text=\"ORBIT\" />;\n}\n"
+      }
+    },
+    {
+      "name": "RibbonType",
+      "group": "Typography",
+      "description": "Weave letters into a twisting print ribbon for a welcome.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { RibbonType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <RibbonType label=\"Banner\" text=\"HELLO\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { RibbonType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <RibbonType label=\"Banner\" text=\"HELLO\" />;\n}\n"
+      }
+    },
+    {
+      "name": "EchoType",
+      "group": "Typography",
+      "description": "Trail offset afterimages behind a short word for a sound related title.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { EchoType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <EchoType label=\"Echo\" text=\"ECHO\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { EchoType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <EchoType label=\"Echo\" text=\"ECHO\" />;\n}\n"
+      }
+    },
+    {
+      "name": "StencilType",
+      "group": "Typography",
+      "description": "Stamp individual blocks of type onto an industrial label.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { StencilType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <StencilType label=\"Stamp\" text=\"PRESS\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { StencilType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <StencilType label=\"Stamp\" text=\"PRESS\" />;\n}\n"
+      }
+    },
+    {
+      "name": "ConstellationType",
+      "group": "Typography",
+      "description": "Connect letter stars to form a small constellation for a chapter title.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ConstellationType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <ConstellationType label=\"Signal\" text=\"NOVA\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "text": {
+            "type": "string",
+            "required": true
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ConstellationType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <ConstellationType label=\"Signal\" text=\"NOVA\" />;\n}\n"
+      }
+    },
+    {
+      "name": "HoloDeck",
+      "group": "Spatial",
+      "description": "Tilt a stack of projected planes to choose a viewing angle.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { HoloDeck } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <HoloDeck label=\"View\" items={[\"Top\", \"Side\", \"Iso\"]} defaultValue={1} />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { HoloDeck } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <HoloDeck label=\"View\" items={[\"Top\", \"Side\", \"Iso\"]} defaultValue={1} />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "TunnelZoom",
+      "group": "Spatial",
+      "description": "Move a vanishing point through a corridor of wire frames to adjust depth.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { TunnelZoom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TunnelZoom label=\"Depth\" defaultValue={52} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { TunnelZoom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TunnelZoom label=\"Depth\" defaultValue={52} />;\n}\n"
+      }
+    },
+    {
+      "name": "ParallaxAtlas",
+      "group": "Spatial",
+      "description": "Shift contour layers at different speeds to inspect an atlas.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { ParallaxAtlas } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ParallaxAtlas\n      label=\"Layer\"\n      items={[\"Sea\", \"Land\", \"Sky\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { ParallaxAtlas } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ParallaxAtlas\n      label=\"Layer\"\n      items={[\"Sea\", \"Land\", \"Sky\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "CubeNavigator",
+      "group": "Spatial",
+      "description": "Rotate a wire cube to choose one of three named faces.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { CubeNavigator } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <CubeNavigator\n      label=\"Face\"\n      items={[\"Front\", \"Side\", \"Top\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "items": {
+            "type": "readonly [string, string, string]",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { CubeNavigator } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <CubeNavigator\n      label=\"Face\"\n      items={[\"Front\", \"Side\", \"Top\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+      }
+    },
+    {
+      "name": "StackElevator",
+      "group": "Spatial",
+      "description": "Raise a bright elevator through a ten story cutaway starting at ground level.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { StackElevator } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <StackElevator label=\"Floor\" defaultValue={4} />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "number | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: number) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { StackElevator } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <StackElevator label=\"Floor\" defaultValue={4} />;\n}\n"
+      }
+    },
+    {
+      "name": "FoldSpace",
+      "group": "Spatial",
+      "description": "Unpack a cube into its flat net to reveal dimensions.",
+      "web": {
+        "import": "@thepscreator/rivet-ui",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "\"use client\";\nimport React from \"react\";\nimport { FoldSpace } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FoldSpace label=\"Dimensions\" detail=\"24 × 18 × 12 cm\" />;\n}\n"
+      },
+      "native": {
+        "import": "@thepscreator/rivet-ui/native",
+        "props": {
+          "label": {
+            "type": "string",
+            "required": true
+          },
+          "detail": {
+            "type": "string",
+            "required": true
+          },
+          "value": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "defaultValue": {
+            "type": "boolean | undefined",
+            "required": false
+          },
+          "onValueChange": {
+            "type": "((next: boolean) => void) | undefined",
+            "required": false
+          },
+          "disabled": {
+            "type": "boolean | undefined",
+            "required": false
+          }
+        },
+        "example": "import React from \"react\";\nimport { FoldSpace } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FoldSpace label=\"Dimensions\" detail=\"24 × 18 × 12 cm\" />;\n}\n"
       }
     }
   ]

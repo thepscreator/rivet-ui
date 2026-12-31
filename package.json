@@ -15,7 +15,7 @@
     "check:native": "tsc -p native-demo && jest --runInBand --silent && node native-demo/check.cjs",
     "size": "node tests/size.mjs",
     "check:package": "node tests/package.mjs",
-    "build:docs": "tsc -p docs && vite build docs && node scripts/stage-docs.mjs && node scripts/bundle-mcp.mjs"
+    "build:docs": "tsc -p docs && vite build docs && node scripts/stage-docs.mjs && node scripts/prerender.mjs && node scripts/bundle-mcp.mjs"
   },
   "devDependencies": {
     "@playwright/test": "latest",

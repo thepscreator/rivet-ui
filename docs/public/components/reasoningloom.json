@@ -1,0 +1,41 @@
+{
+  "name": "ReasoningLoom",
+  "group": "AI Native",
+  "description": "Weave public task milestones into a fabric. Pass completed steps and omit private reasoning.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "items": {
+        "type": "readonly [string, string, string]",
+        "required": true
+      },
+      "completed": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ReasoningLoom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ReasoningLoom\n      label=\"Workflow\"\n      items={[\"Outline\", \"Draft\", \"Review\"]}\n      completed={2}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "items": {
+        "type": "readonly [string, string, string]",
+        "required": true
+      },
+      "completed": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { ReasoningLoom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ReasoningLoom\n      label=\"Workflow\"\n      items={[\"Outline\", \"Draft\", \"Review\"]}\n      completed={2}\n    />\n  );\n}\n"
+  }
+}

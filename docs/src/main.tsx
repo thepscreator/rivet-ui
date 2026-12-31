@@ -1,5 +1,7 @@
+import { DuskSwitch } from "@thepscreator/rivet-ui";
+import { Landing } from "./landing";
 import React, { useState, useEffect, useRef } from "react";
-import { createRoot } from "react-dom/client";
+import { pages, link } from "./routes";
 import {
   Search,
   Moon,
@@ -73,6 +75,15 @@ import { examples } from "./examples";
 import { QuickConnect } from "./quick-connect";
 import { projectConfigs } from "./project-install";
 const groups: Record<string, typeof Bot> = {
+  Optics: Sparkles,
+  "Liquid Glass": PanelsTopLeft,
+  "Cinematic": Eye,
+  "AI Native": Bot,
+  "Physics": SlidersHorizontal,
+  "Organic": Sparkles,
+  "Typography": TextCursorInput,
+  "Spatial": LayoutGrid,
+
   Scenes: Sparkles,
   Icons: Tag,
   Kinetic: Sparkles,
@@ -118,15 +129,6 @@ const catalog = {
   Tabs: [PanelTop, "Switch between related views with a group of buttons."],
 } as const;
 type Name = keyof typeof catalog;
-const pages = [
-  ...Object.keys(guides),
-  ...registry.components.map((c) => c.name),
-];
-const route = () =>
-  pages.find(
-    (p) => p.toLowerCase().replace(" ", "-") === location.hash.slice(1),
-  ) || "Components";
-const link = (p: string) => "#" + p.toLowerCase().replace(" ", "-");
 const title = (s: string) => s[0].toUpperCase() + s.slice(1);
 function Copier({ text }: { text: string }) {
   const [done, set] = useState(false);
@@ -191,7 +193,7 @@ function MCPGuide() {
   const url = registry.homepage + "/mcp";
   const args = [
     "-y",
-    "@thepscreator/rivet-ui-mcp@1.0.0",
+    "@thepscreator/rivet-ui-mcp@1.1.0",
     ...(direct ? ["--project", "/absolute/path/to/app"] : []),
   ];
   const command = "npx " + args.join(" ");
@@ -245,7 +247,7 @@ function MCPGuide() {
           </p>
           <div className="resources">
             <a href="https://www.npmjs.com/package/@thepscreator/rivet-ui-mcp">
-              npm · v1.0.0 <ArrowUpRight />
+              npm · v1.1.0 <ArrowUpRight />
             </a>
             <a href="https://github.com/thepscreator/rivet-ui/tree/main/mcp">
               Source <ArrowUpRight />
@@ -443,7 +445,7 @@ function MCPGuide() {
             To check the executable, run the version command below. Without a
             flag, the server waits for an MCP client.
           </p>
-          <Block text="npx -y @thepscreator/rivet-ui-mcp@1.0.0 --version" />
+          <Block text="npx -y @thepscreator/rivet-ui-mcp@1.1.0 --version" />
         </>
       )}
     </>
@@ -459,9 +461,9 @@ function Guide({ page }: { page: string }) {
       ) : page === "AI Agents" ? (
         <>
           <p>
-            <a href="#mcp-server">Connect the Rivet MCP server</a> to search
+            <a href="/docs/mcp-server/">Connect the Rivet MCP server</a> to search
             components, preview an install and get platform-specific examples.
-            You can also <a href="#installation">install Rivet UI</a> manually.
+            You can also <a href="/docs/installation/">install Rivet UI</a> manually.
             Give your coding assistant the component catalog to choose the right
             imports, props and examples for your project.
           </p>
@@ -503,7 +505,7 @@ console.log(item.native.example);`}
             Next.js, Vite and React Native. The Rust crate also renders 14 of
             these as static HTML.
           </p>
-          <a href="#installation">
+          <a href="/docs/installation/">
             Install Rivet UI <ArrowUpRight />
           </a>
           <p>
@@ -513,9 +515,9 @@ console.log(item.native.example);`}
           </p>
           <h2>Motion</h2>
           <p>
-            Try the <a href="#orbitcard">orbital scene</a>, move a finger or
-            pointer across the <a href="#spotlightcard">spotlight</a>, or
-            activate the <a href="#sendbutton">paper plane</a>. The effects
+            Try the <a href="/components/orbitcard/">orbital scene</a>, move a finger or
+            pointer across the <a href="/components/spotlightcard/">spotlight</a>, or
+            activate the <a href="/components/sendbutton/">paper plane</a>. The effects
             respect reduced motion settings.
           </p>
           <h2>Rust</h2>
@@ -586,7 +588,7 @@ console.log(item.native.example);`}
       ) : (
         <>
           <p>
-            Follow the <a href="#installation">installation steps</a> to install
+            Follow the <a href="/docs/installation/">installation steps</a> to install
             the archive in your React Native project. Skip the CSS import. All
             {registry.components.length} components are available from the
             native entry. See the React Native usage tab on each component page.
@@ -968,6 +970,10 @@ function Usage({ name, source }: { name: string; source?: string }) {
   return (
     <>
       <h2>Usage</h2>
+      <p className="usage-intro">
+        Import <code>{name}</code> from <code>{platform.import}</code>.
+        {native ? " Use the native entry without a stylesheet." : <> For Next.js or Vite, <a href="/docs/installation/">load the shared stylesheet</a> once in your app.</>}
+      </p>
       <div className="usage">
         <button aria-pressed={!native} onClick={() => set(false)}>
           Next.js & Vite
@@ -997,12 +1003,17 @@ function Usage({ name, source }: { name: string; source?: string }) {
     </>
   );
 }
-function Extra({ name }: { name: keyof typeof examples }) {
+function Extra({ name, dark, theme }: { name: keyof typeof examples; dark:boolean; theme:(v:boolean)=>void }) {
   const [code, set] = useState(false),
     [tick, reset] = useState(0);
   const entry = byName.get(name)!;
   const [notice, notify] = useState("");
   const Demo = examples[name];
+  const sampleProp = entry.web.example.match(/ (value|completed)=\{(\d+)\}/);
+  const [sample, setSample] = useState<number>();
+  const snippet = sampleProp && sample !== undefined
+    ? entry.web.example.replace(sampleProp[0], " " + sampleProp[1] + "={" + sample + "}")
+    : entry.web.example;
   return (
     <>
       <h1>{name}</h1>
@@ -1024,6 +1035,7 @@ function Extra({ name }: { name: keyof typeof examples }) {
               title="Replay preview"
               onClick={() => {
                 reset(tick + 1);
+                setSample(undefined);
                 set(false);
                 notify("");
               }}
@@ -1031,14 +1043,16 @@ function Extra({ name }: { name: keyof typeof examples }) {
               <RotateCcw />
             </button>
             <i />
-            <Copier text={entry.web.example} />
+            <Copier text={snippet} />
           </div>
         </div>
         {code ? (
-          <Snippet text={entry.web.example} />
+          <Snippet text={snippet} />
         ) : (
           <div key={tick} className="stage">
-            <Demo
+            {name === "DuskSwitch" ? (
+              <DuskSwitch label="Dark mode" value={dark} onValueChange={theme} />
+            ) : <Demo sample={sample}
               onAction={(v) =>
                 notify(
                   typeof v === "number"
@@ -1046,18 +1060,21 @@ function Extra({ name }: { name: keyof typeof examples }) {
                     : v + " selected",
                 )
               }
-            />
+            />}
+            {sampleProp && <label style={{display:"flex",alignItems:"center",gap:12,fontSize:13,marginTop:16}}>
+              {sampleProp[1] === "completed" ? "Completed steps" : "Sample value"}
+              <input type="range" min={0} max={sampleProp[1] === "completed"?3:100} value={sample ?? Number(sampleProp[2])} onChange={e=>setSample(e.target.valueAsNumber)} />
+            </label>}
             {notice && <small role="status">{notice}</small>}
           </div>
         )}
       </div>
-      <Usage name={name} />
+      <Usage name={name} source={snippet} />
     </>
   );
 }
-function App() {
-  const [page, set] = useState(route),
-    [dark, theme] = useState(localStorage.theme !== "light"),
+export function App({page}: {page:string}) {
+  const [dark, theme] = useState(typeof window === "undefined" || localStorage.theme !== "light"),
     [open, menu] = useState(false),
     [query, search] = useState("");
   const home = page === "Components";
@@ -1068,12 +1085,6 @@ function App() {
     modal.current?.querySelector("input")?.focus();
   }
   useEffect(() => {
-    function change() {
-      set(route());
-      window.scrollTo(0, 0);
-      menu(false);
-      modal.current?.close();
-    }
     function key(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
@@ -1081,15 +1092,12 @@ function App() {
       }
       if (e.key === "Escape") menu(false);
     }
-    window.addEventListener("hashchange", change);
     window.addEventListener("keydown", key);
     return () => {
-      window.removeEventListener("hashchange", change);
       window.removeEventListener("keydown", key);
     };
   }, []);
   useEffect(() => {
-    document.title = page + " · Rivet UI";
     const selected = document.querySelector("aside [aria-current]");
     if (selected) selected.scrollIntoView({ block: "nearest" });
     document.documentElement.dataset.theme = localStorage.theme = dark
@@ -1136,6 +1144,7 @@ function App() {
   }
   return (
     <>
+      {page === "Home" ? <Landing /> : <>
       <header>
         <button
           aria-label="Menu"
@@ -1145,40 +1154,27 @@ function App() {
           {open ? <X /> : <Menu />}
         </button>
         <a
-          href="#components"
+          href="/"
           className="brand"
           onClick={() => {
             menu(false);
             window.scrollTo(0, 0);
           }}
         >
-          <svg
-            width="32"
-            height="32"
-            viewBox="0 0 32 32"
-            fill="none"
-            aria-hidden
-          >
-            <path
-              fill="#ff6226"
-              d="M2 3h18c12 0 13 16 2 18l8 8H19L8 16h11a3 3 0 0 0 0-6H2Z"
-            />
-            <path fill="#ed4204" d="M2 13l8 9v7H2Z" />
-            <path fill="#ce3500" d="M22 21l-8 2-6-7h11Z" />
-          </svg>
+          <img src="/rivet.svg" alt="" />
           Rivet UI
         </a>
         <span className="version">v{registry.version}</span>
         <div className="topnav">
           <a
-            href="#components"
+            href="/components/"
             aria-current={home ? "page" : undefined}
             onClick={() => window.scrollTo(0, 0)}
           >
             Components
           </a>
           <a
-            href="#introduction"
+            href="/docs/introduction/"
             aria-current={
               !home && page !== "MCP Server" && page !== "AI Agents"
                 ? "page"
@@ -1188,7 +1184,7 @@ function App() {
             Docs
           </a>
           <a
-            href="#ai-agents"
+            href="/docs/ai-agents/"
             aria-current={
               page === "MCP Server" || page === "AI Agents" ? "page" : undefined
             }
@@ -1234,7 +1230,7 @@ function App() {
       {(!home || open) && (
         <aside className={open ? "open" : ""}>
           <nav>
-            <a href="#components" onClick={() => menu(false)}>
+            <a href="/components/" onClick={() => menu(false)}>
               <LayoutGrid />
               All components
             </a>
@@ -1258,7 +1254,7 @@ function App() {
           <article>
             <div className="crumb">
               <a
-                href="#components"
+                href="/components/"
                 className="back-grid"
                 aria-label="All components"
               >
@@ -1291,11 +1287,12 @@ function App() {
             ) : page in catalog ? (
               <Example key={page} name={page as Name} />
             ) : (
-              <Extra key={page} name={page as keyof typeof examples} />
+              <Extra key={page} dark={dark} theme={theme} name={page as keyof typeof examples} />
             )}
           </article>
         </main>
       )}
+      </>}
       <dialog
         className="finder"
         aria-label="Search documentation"
@@ -1322,7 +1319,7 @@ function App() {
             onChange={(e) => search(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && results.length) {
-                location.hash = link(results[0]);
+                location.assign(link(results[0]));
                 modal.current?.close();
                 menu(false);
               }
@@ -1344,4 +1341,3 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);

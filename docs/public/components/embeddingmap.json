@@ -1,0 +1,65 @@
+{
+  "name": "EmbeddingMap",
+  "group": "AI Native",
+  "description": "Separate a projected point cloud into three selectable topic clusters.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "items": {
+        "type": "readonly [string, string, string]",
+        "required": true
+      },
+      "value": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: number) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { EmbeddingMap } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <EmbeddingMap\n      label=\"Cluster\"\n      items={[\"Ideas\", \"Facts\", \"Tasks\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "items": {
+        "type": "readonly [string, string, string]",
+        "required": true
+      },
+      "value": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: number) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { EmbeddingMap } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <EmbeddingMap\n      label=\"Cluster\"\n      items={[\"Ideas\", \"Facts\", \"Tasks\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+  }
+}

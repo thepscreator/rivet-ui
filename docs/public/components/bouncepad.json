@@ -1,0 +1,41 @@
+{
+  "name": "BouncePad",
+  "group": "Physics",
+  "description": "Compress a trampoline under a rebounding ball for replay.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { BouncePad } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <BouncePad label=\"Replay\" onPress={() => console.log(\"Bounce\")} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { BouncePad } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <BouncePad label=\"Replay\" onPress={() => console.log(\"Bounce\")} />;\n}\n"
+  }
+}

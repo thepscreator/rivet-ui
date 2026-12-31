@@ -1,0 +1,33 @@
+{
+  "name": "RocketStage",
+  "group": "Cinematic",
+  "description": "Follow a rocket above the clouds during a measured deployment.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { RocketStage } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <RocketStage label=\"Ascent\" value={35} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { RocketStage } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <RocketStage label=\"Ascent\" value={35} />;\n}\n"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "TideSwitch",
+  "group": "Liquid Glass",
+  "description": "Raise a glass tide to mute distractions during a focus session.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: boolean) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { TideSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TideSwitch label=\"Deep focus\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: boolean) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { TideSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TideSwitch label=\"Deep focus\" />;\n}\n"
+  }
+}

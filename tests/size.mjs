@@ -28,12 +28,20 @@ const one = await measure(
 const all = await measure(
   "Web",
   'export * from "@thepscreator/rivet-ui"',
-  11500,
+  26000,
 );
 assert.ok(one < all, "unused components must be removable");
-await measure("Styles", 'import "@thepscreator/rivet-ui/styles.css"', 3500);
-await measure("Native", 'export * from "@thepscreator/rivet-ui/native"', 14000);
+await measure("Styles", 'import "@thepscreator/rivet-ui/styles.css"', 5600);
+await measure("Native", 'export * from "@thepscreator/rivet-ui/native"', 28000);
 for (const [name, budget] of [
+  ["NeuralOrb", 3000],
+  ["MercuryDock", 3300],
+  ["SplitFlap", 3000],
+  ["TimeTravelSlider", 3300],
+  ["DuskSwitch", 2550],
+  ["HorizonDial", 650],
+  ["AgentBloom", 900],
+  ["PrismSwitch", 600],
   ["SendButton", 1200],
   ["OrbitCard", 1700],
   ["Checklist", 1800],

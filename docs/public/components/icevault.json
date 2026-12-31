@@ -1,0 +1,65 @@
+{
+  "name": "IceVault",
+  "group": "Liquid Glass",
+  "description": "Slide transparent frost panels apart to read a policy. Never use for secret storage.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "detail": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: boolean) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { IceVault } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <IceVault\n      label=\"Access policy\"\n      detail=\"Only invited editors can open this board.\"\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "detail": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: boolean) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { IceVault } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <IceVault\n      label=\"Access policy\"\n      detail=\"Only invited editors can open this board.\"\n    />\n  );\n}\n"
+  }
+}

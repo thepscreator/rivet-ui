@@ -1,0 +1,33 @@
+{
+  "name": "TokenGarden",
+  "group": "AI Native",
+  "description": "Grow leaves as the context window fills. Supply actual token usage as a percent.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { TokenGarden } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TokenGarden label=\"Context used\" value={63} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { TokenGarden } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TokenGarden label=\"Context used\" value={63} />;\n}\n"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "GravityType",
+  "group": "Typography",
+  "description": "Drop each letter onto a baseline at its own pace for a bold opening.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { GravityType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GravityType label=\"Title\" text=\"DROP\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { GravityType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GravityType label=\"Title\" text=\"DROP\" />;\n}\n"
+  }
+}

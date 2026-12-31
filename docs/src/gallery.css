@@ -243,6 +243,8 @@ header .icon {
   position: relative;
 }
 .choices {
+  max-height:min(52vh,360px);
+  overflow:auto;
   position: absolute;
   z-index: 2;
   top: 42px;

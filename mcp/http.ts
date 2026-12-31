@@ -8,6 +8,7 @@ const catalog = RIVET_CATALOG;
 const { createServer } = createRegistry(catalog, RIVET_MCP_VERSION);
 const origins = new Set([
   catalog.homepage,
+  "https://rivetui.pratham.si",
   "https://chatgpt.com",
   "https://claude.ai",
   "https://vscode.dev",

@@ -1,5 +1,5 @@
 <evaluation>
-  <qa_pair><question>In Rivet 0.3.0, find the basic action trigger and compare its Next and native examples. Which callback replaces onClick in native?</question><answer>onPress</answer></qa_pair>
+  <qa_pair><question>In Rivet 0.4.0, find the basic action trigger and compare its Next and native examples. Which callback replaces onClick in native?</question><answer>onPress</answer></qa_pair>
   <qa_pair><question>Find the numeric verification control in Forms and inspect its native example. What length is configured?</question><answer>6</answer></qa_pair>
   <qa_pair><question>Find the Forms control for lower and upper percentage bounds. Which upper bound is used in its Vite example?</question><answer>75</answer></qa_pair>
   <qa_pair><question>Find the basic numeric slider and the native list selector. Which callback does the selector use instead of the slider's onValueChange?</question><answer>onChange</answer></qa_pair>

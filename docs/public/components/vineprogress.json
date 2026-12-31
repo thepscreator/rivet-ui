@@ -1,0 +1,33 @@
+{
+  "name": "VineProgress",
+  "group": "Organic",
+  "description": "Uncurl a climbing vine with each percentage of completed work.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { VineProgress } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <VineProgress label=\"Growth\" value={60} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { VineProgress } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <VineProgress label=\"Growth\" value={60} />;\n}\n"
+  }
+}

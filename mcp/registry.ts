@@ -101,7 +101,7 @@ export function createRegistry(catalog: Catalog, version: string) {
       name: e.name,
       group: e.group,
       description: e.description,
-      docs: catalog.homepage + "/#" + e.name.toLowerCase(),
+      docs: catalog.homepage + "/components/" + e.name.toLowerCase()+"/",
       props: b.props,
       example: b.example,
     };
@@ -151,7 +151,7 @@ export function createRegistry(catalog: Catalog, version: string) {
         inputSchema: z.strictObject({
           query: z.string().trim().max(120).default(""),
           group: z.enum(groups).optional(),
-          limit: z.number().int().min(1).max(110).default(20),
+          limit: z.number().int().min(1).max(catalog.components.length).default(20),
           offset: z.number().int().min(0).default(0),
         }),
         outputSchema: {

@@ -1,0 +1,41 @@
+{
+  "name": "BubbleLaunch",
+  "group": "Liquid Glass",
+  "description": "Let buoyant glass beads escape a nozzle on a lightweight send action.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { BubbleLaunch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <BubbleLaunch label=\"Release\" onPress={() => console.log(\"Launch\")} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { BubbleLaunch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <BubbleLaunch label=\"Release\" onPress={() => console.log(\"Launch\")} />;\n}\n"
+  }
+}

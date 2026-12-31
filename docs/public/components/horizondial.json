@@ -1,0 +1,57 @@
+{
+  "name": "HorizonDial",
+  "group": "Optics",
+  "description": "Drag the sun through a glass horizon to set intensity from 0 to 100. Map to your model’s supported range before sending.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: number) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { HorizonDial } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HorizonDial label=\"Creativity\" defaultValue={68} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: number) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { HorizonDial } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HorizonDial label=\"Creativity\" defaultValue={68} />;\n}\n"
+  }
+}

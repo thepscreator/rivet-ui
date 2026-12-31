@@ -1,0 +1,41 @@
+{
+  "name": "DominoRun",
+  "group": "Physics",
+  "description": "Topple a line of colored dominoes to launch a sequence.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { DominoRun } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <DominoRun label=\"Run sequence\" onPress={() => console.log(\"Start\")} />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { DominoRun } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <DominoRun label=\"Run sequence\" onPress={() => console.log(\"Start\")} />\n  );\n}\n"
+  }
+}

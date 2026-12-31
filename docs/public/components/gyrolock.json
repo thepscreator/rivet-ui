@@ -1,0 +1,57 @@
+{
+  "name": "GyroLock",
+  "group": "Physics",
+  "description": "Align concentric gimbals to lock orientation in a viewer.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: boolean) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { GyroLock } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GyroLock label=\"Lock rotation\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: boolean) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { GyroLock } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GyroLock label=\"Lock rotation\" />;\n}\n"
+  }
+}

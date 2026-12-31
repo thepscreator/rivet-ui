@@ -1,0 +1,33 @@
+{
+  "name": "NeuralOrb",
+  "group": "AI Native",
+  "description": "Map live agent activity to a breathing mesh sphere. Use zero when idle.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { NeuralOrb } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <NeuralOrb label=\"Agent activity\" value={56} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { NeuralOrb } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <NeuralOrb label=\"Agent activity\" value={56} />;\n}\n"
+  }
+}

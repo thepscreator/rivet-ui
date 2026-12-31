@@ -1,0 +1,57 @@
+{
+  "name": "SeedCounter",
+  "group": "Organic",
+  "description": "Split a pod to count up to ten individual seeds.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: number) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { SeedCounter } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SeedCounter label=\"Seeds\" defaultValue={6} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: number) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { SeedCounter } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SeedCounter label=\"Seeds\" defaultValue={6} />;\n}\n"
+  }
+}

@@ -1,6 +1,6 @@
 # Rivet UI
 
-110 components for Next.js, Vite and React Native, with an [offline catalog](ui/catalog.json), [AI instructions](ui/llms.txt) and [usage guide](ui/README.md).
+200 components for Next.js, Vite and React Native, with an [offline catalog](ui/catalog.json), [AI instructions](ui/llms.txt) and [usage guide](ui/README.md).
 
 A dependency-free Rust component catalog, static HTML renderer, and build-time compiler for React. The web output uses standard DOM elements and native browser behavior. The separate React Native adapter uses the generated palette, size tokens and variant types.
 
@@ -10,7 +10,7 @@ Find [Rivet UI in the official MCP Registry](https://registry.modelcontextprotoc
 
 Connect to `https://thepscreator-rivet-ui.vercel.app/mcp` over Streamable HTTP. No local server or API key is needed. Hosted tools are read-only. Agents can run the suggested package command locally with permission.
 
-Use the [MCP setup guide](https://thepscreator-rivet-ui.vercel.app/#mcp-server) or [server README](mcp/README.md). Launch the local stdio server with `npx -y @thepscreator/rivet-ui-mcp@1.0.0`. It searches all 110 components, returns platform-specific props and TSX, and previews installation. Direct npm installation requires a trusted project path at startup and an explicit apply request.
+Use the [MCP setup guide](https://rivetui.pratham.si/docs/mcp-server/) or [server README](mcp/README.md). Launch the local stdio server with `npx -y @thepscreator/rivet-ui-mcp@1.1.0`. It searches all 200 components, returns platform-specific props and TSX, and previews installation. Direct npm installation requires a trusted project path at startup and an explicit apply request.
 
 ## Install from npm
 
@@ -18,7 +18,7 @@ Use the [MCP setup guide](https://thepscreator-rivet-ui.vercel.app/#mcp-server) 
 npm install @thepscreator/rivet-ui
 ```
 
-[Package on npm](https://www.npmjs.com/package/@thepscreator/rivet-ui) · [Integration guide](ui/README.md) · [Live examples](https://thepscreator-rivet-ui.vercel.app/)
+[Package on npm](https://www.npmjs.com/package/@thepscreator/rivet-ui) · [Integration guide](ui/README.md) · [Live examples](https://rivetui.pratham.si/components/)
 
 ## Download the original 0.2.0 archive
 
@@ -27,7 +27,7 @@ curl -fLO https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.2.0.tgz
 npm install ./rivet-ui-0.2.0.tgz
 ```
 
-Use the [web and native examples](https://thepscreator-rivet-ui.vercel.app/#installation) or run `npx --no-install rivet-ui Rating native tsx` to print a complete example.
+Use the [web and native examples](https://rivetui.pratham.si/docs/installation/) or run `npx --no-install rivet-ui Rating native tsx` to print a complete example.
 
 ## Run the workspace
 
@@ -39,7 +39,7 @@ npm ci --prefix mcp --ignore-scripts
 npm run dev
 ```
 
-Open the Vite URL for the component explorer. Use Ctrl+K or Command+K to search. Run `npm run next` in a separate terminal for the Next.js form. Browse all 110 examples at /catalog in Next.js. Both project creation examples keep state only for the current page.
+Open the Vite URL for the landing page or visit /components/ for the component explorer. Use Ctrl+K or Command+K to search. Run `npm run next` in a separate terminal for the Next.js form. Browse all 200 examples at /catalog in Next.js. Both project creation examples keep state only for the current page.
 
 ## Use in another app
 
@@ -48,7 +48,7 @@ npm run generate
 npm pack ./ui
 ```
 
-Install the resulting tarball in your app. See the [integration guide](ui/README.md) for all components, Next.js, Vite and React Native setup. For the hosted release, see [the installation guide](https://thepscreator-rivet-ui.vercel.app/#installation). [App.tsx](native-demo/App.tsx) is a sample screen to use inside an existing React Native app.
+Install the resulting tarball in your app. See the [integration guide](ui/README.md) for all components, Next.js, Vite and React Native setup. For the hosted release, see [the installation guide](https://rivetui.pratham.si/docs/installation/). [App.tsx](native-demo/App.tsx) is a sample screen to use inside an existing React Native app.
 
 ## Agent lookup
 
@@ -88,7 +88,7 @@ fn main() {
 
 The renderer escapes plain text, labels and option strings. Set checked for toggle inputs, label for a summary or accessible name, and value for a percentage or selected index. Static tabs link to #tab-0, #tab-1 and so on. Supply the destination IDs and dialog behavior in the host page. The Rust renderer does not hydrate React trees.
 
-The Rust static renderer covers the original 14 elements. For these, edit src/lib.rs and src/main.rs for web and ui/native.tsx for mobile. Rust generates 74 additional controls from src/catalog.rs, src/components.tsx and src/advanced.tsx. The 22 illustrated controls use precomputed geometry in src/art.rs and platform renderers in ui/web-motion.tsx and ui/mobile-motion.tsx. Rust emits the state bindings and platform imports. Edit ui/web.tsx and ui/mobile.tsx for rendering primitives. Web styles live in src/styles.css.
+The Rust static renderer covers the original 14 elements. For these, edit src/lib.rs and src/main.rs for web and ui/native.tsx for mobile. Rust generates 78 additional controls from src/catalog.rs, src/components.tsx and src/advanced.tsx. The 22 illustrated controls use precomputed geometry in src/art.rs and platform renderers in ui/web-motion.tsx and ui/mobile-motion.tsx. Rust emits the state bindings and platform imports. Edit ui/web.tsx and ui/mobile.tsx for rendering primitives. The 86 illustrated instruments are defined in src/collection.tsv and compiled by src/collection.rs. Their drawing functions live in ui/illustrations.ts. Web styles live in src/styles.css, src/optics.css and src/prints.css.
 
 Run `npm run generate` after edits. scripts/catalog.mjs checks both public entry points against the same names and emits typed example applications, JSON metadata and agent instructions. Use `npm run check:package` to test the CLI and consumer TSX snippets from a packed install.
 
@@ -105,7 +105,9 @@ Run `npm run size` after generating to measure minified gzip sizes with React an
 
 ## Public releases
 
-The [production site](https://thepscreator-rivet-ui.vercel.app/) serves the versioned archive, /llms.txt, /catalog.json and one JSON file per component under /components/. Use lowercase component names, for example /components/rating.json.
+The [production site](https://rivetui.pratham.si/) serves the versioned archive, /llms.txt, /catalog.json and one JSON file per component under /components/. Use lowercase component names, for example /components/rating.json.
+
+The docs build renders the homepage, gallery, guides and every component as HTML. It writes [sitemap.xml](https://rivetui.pratham.si/sitemap.xml) from the same routes. Legacy hash links remain supported.
 
 Run `npm run build` to create the production site in docs/dist and the scoped npm archive in the workspace root. The staging script copies the same bytes to docs/dist. Deploy only docs/dist to the `thepscreator-rivet-ui` project.
 

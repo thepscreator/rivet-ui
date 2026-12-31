@@ -199,6 +199,9 @@ for (const target of platforms) {
       { parser: "typescript" },
     );
     records[i][target] = { import: entry, props, example: snippet };
+    const interactive = !native && specs[i].group !== 'Components' &&
+      / (value|completed)=\{[0-9]+\}/.test(s.web) && !s.state;
+    const preview = interactive ? body.replace(/ (value|completed)=\{([0-9]+)\}/, " $1={sample ?? $2}") : body;
     examples.push(
       s.name +
         ":function " +
@@ -206,10 +209,10 @@ for (const target of platforms) {
         "Demo" +
         (native
           ? body
-          : body
+          : preview
               .replace(
                 "(){",
-                "({onAction=console.log}:{onAction?:(message:string|number)=>void}={}){",
+                "({sample,onAction=console.log}:{sample?:number;onAction?:(message:string|number)=>void}={}){",
               )
               .replaceAll("console.log(", "onAction(")),
     );
@@ -250,6 +253,7 @@ const instructions =
 - For Next.js or Vite import ${pkg.name}/styles.css once in the app entry. Keep event handlers in client components. Import individual named components from ${pkg.name}.
 - For iOS and Android use ${pkg.name}/native and skip CSS. Use the native example for callback names.
 - Consult dist/index.d.ts and dist/native.d.ts for inherited DOM or React Native props. Do not invent component names or import internal modules.
+- For illustrated controls, choose one main visual interaction per task. Use 0–100 for meters and sliders, 0–10 for counters, 0–2 for three choices and 0–3 for completed workflow steps. Connect AI Native to measured data. Never substitute a demo number for telemetry. Typography is for short titles up to 16 characters.
 - Prefer value with onValueChange for controlled fields when declared. Keep labels accessible. Replace example console callbacks with application handlers.
 
 ` +
@@ -260,8 +264,12 @@ const instructions =
 for (const dir of ["ui", "docs/public"]) {
   write(dir + "/catalog.json", json);
   const mcp = "- [Official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.thepscreator%2Frivet-ui/versions/latest) — search for io.github.thepscreator/rivet-ui and use the streamable-http entry in server.remotes.\n" +
-    "- [MCP server setup]("+pkg.homepage+"/#mcp-server) — connect over Streamable HTTP at "+pkg.homepage+"/mcp without installation or authentication. Hosted requests are read-only and return install commands for the agent to run with consent. For local mode launch npx -y @thepscreator/rivet-ui-mcp@1.0.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.\n";
-  write(dir + "/llms.txt", dir === "docs/public" ? instructions.replace("- [GitHub]", mcp + "- [GitHub]") : instructions);
+    "- [MCP server setup]("+pkg.homepage+"/#mcp-server) — connect over Streamable HTTP at "+pkg.homepage+"/mcp without installation or authentication. Hosted requests are read-only and return install commands for the agent to run with consent. For local mode launch npx -y @thepscreator/rivet-ui-mcp@1.1.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.\n";
+  write(dir + "/llms.txt", dir === "docs/public" ? instructions.replace("- [GitHub]", mcp + "- [GitHub]")
+    .replaceAll(pkg.homepage + "/", "https://rivetui.pratham.si/")
+    .replace("/#mcp-server", "/docs/mcp-server/")
+    .replace("# Rivet UI " + pkg.version, "# Rivet UI " + pkg.version + "\n\nRivet UI provides " + records.length + " typed React components for Next.js, Vite and React Native.\n\n- [Installation](https://rivetui.pratham.si/docs/installation/)\n- [React Native](https://rivetui.pratham.si/docs/react-native/)\n- [Live component library](https://rivetui.pratham.si/components/)")
+    .replace(/^- (\w+) \(/gm, (_, name) => "- [" + name + "](https://rivetui.pratham.si/components/" + name.toLowerCase() + "/) (") : instructions);
 }
 console.log("Generated", records.length, "components for both platforms");
 

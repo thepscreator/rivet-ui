@@ -1,14 +1,16 @@
 // Stage only public assets and the exact package for npm publication.
 import { execFileSync } from "node:child_process";
-import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
+import { renameSync, mkdirSync, copyFileSync, readFileSync, writeFileSync } from "node:fs";
+mkdirSync("docs/dist/api", { recursive: true });
+copyFileSync("docs/api/downloads.mjs", "docs/dist/api/downloads.mjs");
 const pkg = JSON.parse(readFileSync("ui/package.json", "utf8"));
-const archive = execFileSync("npm", ["pack", "./ui", "--silent"], {
+const archive = execFileSync("npm", ["pack", "./ui", "--silent", "--pack-destination", "docs/dist"], {
   encoding: "utf8",
 })
   .trim()
   .split("\n")
   .pop();
-copyFileSync(archive, "docs/dist/rivet-ui-" + pkg.version + ".tgz");
+renameSync("docs/dist/" + archive, "docs/dist/rivet-ui-" + pkg.version + ".tgz");
 copyFileSync("docs/vercel.json", "docs/dist/vercel.json");
 console.log("Release archive:", archive);
 

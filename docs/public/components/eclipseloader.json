@@ -1,0 +1,33 @@
+{
+  "name": "EclipseLoader",
+  "group": "Cinematic",
+  "description": "A dark disc crosses a glowing corona. Supply measured render progress.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { EclipseLoader } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <EclipseLoader label=\"Rendering\" value={68} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { EclipseLoader } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <EclipseLoader label=\"Rendering\" value={68} />;\n}\n"
+  }
+}

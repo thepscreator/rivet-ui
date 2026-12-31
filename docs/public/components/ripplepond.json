@@ -1,0 +1,41 @@
+{
+  "name": "RipplePond",
+  "group": "Organic",
+  "description": "Drop a pebble and watch widening ripples for a quiet acknowledgement.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { RipplePond } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <RipplePond label=\"Send ripple\" onPress={() => console.log(\"Tap\")} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { RipplePond } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <RipplePond label=\"Send ripple\" onPress={() => console.log(\"Tap\")} />;\n}\n"
+  }
+}

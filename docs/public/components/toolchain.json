@@ -1,0 +1,41 @@
+{
+  "name": "ToolChain",
+  "group": "AI Native",
+  "description": "Join links as tools finish. Only report public completed calls.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "items": {
+        "type": "readonly [string, string, string]",
+        "required": true
+      },
+      "completed": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ToolChain } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ToolChain\n      label=\"Tools\"\n      items={[\"Fetch\", \"Parse\", \"Index\"]}\n      completed={2}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "items": {
+        "type": "readonly [string, string, string]",
+        "required": true
+      },
+      "completed": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { ToolChain } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ToolChain\n      label=\"Tools\"\n      items={[\"Fetch\", \"Parse\", \"Index\"]}\n      completed={2}\n    />\n  );\n}\n"
+  }
+}

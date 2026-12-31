@@ -596,3 +596,10 @@ pre {
     margin-left: auto;
   }
 }
+
+.usage-intro {
+  line-height: 1.6;
+  color: var(--mid);
+  overflow-wrap: anywhere;
+}
+.usage-intro a { color: var(--orange); text-decoration: underline; }

@@ -1,6 +1,7 @@
 //! Compile the Rust component catalog to tree-shakeable React bindings.
 mod art;
 mod catalog;
+mod collection;
 use rivet_ui::*;
 use std::{fmt::Write, fs};
 

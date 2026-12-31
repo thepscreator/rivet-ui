@@ -1,0 +1,41 @@
+{
+  "name": "TidalType",
+  "group": "Typography",
+  "description": "Replay a traveling wave across a short title for a water themed introduction.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { TidalType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TidalType label=\"Tidal title\" text=\"TIDAL\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { TidalType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TidalType label=\"Tidal title\" text=\"TIDAL\" />;\n}\n"
+  }
+}

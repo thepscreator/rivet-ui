@@ -1,0 +1,14 @@
+<svg
+            width="32"
+            height="32"
+            viewBox="0 0 32 32"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill="#ff6226"
+              d="M2 3h18c12 0 13 16 2 18l8 8H19L8 16h11a3 3 0 0 0 0-6H2Z"
+            />
+            <path fill="#ed4204" d="M2 13l8 9v7H2Z" />
+            <path fill="#ce3500" d="M22 21l-8 2-6-7h11Z" />
+          </svg>

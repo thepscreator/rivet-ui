@@ -1,0 +1,41 @@
+{
+  "name": "CometSend",
+  "group": "Cinematic",
+  "description": "Accelerate a comet and its particle tail for a short transmission.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { CometSend } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <CometSend label=\"Transmit\" onPress={() => console.log(\"Send\")} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { CometSend } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <CometSend label=\"Transmit\" onPress={() => console.log(\"Send\")} />;\n}\n"
+  }
+}

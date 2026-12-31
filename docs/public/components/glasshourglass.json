@@ -1,0 +1,33 @@
+{
+  "name": "GlassHourglass",
+  "group": "Liquid Glass",
+  "description": "Drain luminous sand between two vessels for measured time progress.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { GlassHourglass } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GlassHourglass label=\"Time elapsed\" value={57} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { GlassHourglass } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GlassHourglass label=\"Time elapsed\" value={57} />;\n}\n"
+  }
+}

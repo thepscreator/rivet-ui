@@ -1,0 +1,33 @@
+{
+  "name": "BottleGauge",
+  "group": "Liquid Glass",
+  "description": "Fill a corked glass vessel to show remaining capacity.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { BottleGauge } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <BottleGauge label=\"Reservoir\" value={72} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { BottleGauge } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <BottleGauge label=\"Reservoir\" value={72} />;\n}\n"
+  }
+}

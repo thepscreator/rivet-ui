@@ -1,0 +1,57 @@
+{
+  "name": "DuskSwitch",
+  "group": "Optics",
+  "description": "Drag or tap a lenticular landscape to toggle dark mode. Bind value to the app theme and onValueChange to its setter. True means night.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: boolean) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { DuskSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <DuskSwitch\n      label=\"Dark mode\"\n      onValueChange={(dark) => console.log(dark ? \"Night\" : \"Day\")}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: boolean) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { DuskSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <DuskSwitch\n      label=\"Dark mode\"\n      onValueChange={(dark) => console.log(dark ? \"Night\" : \"Day\")}\n    />\n  );\n}\n"
+  }
+}

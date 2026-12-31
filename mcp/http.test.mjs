@@ -34,7 +34,7 @@ test("Streamable HTTP accepts independent clients and serves the full public cat
     return r.structuredContent;
   };
   const [list, record, examples, plan] = await Promise.all([
-    call(a, "search_components", { limit: 110 }),
+    call(a, "search_components", { limit: catalog.components.length }),
     call(b, "get_component", { name: "Slider", platform: "native" }),
     call(a, "get_examples", {
       platform: "next",
@@ -61,7 +61,7 @@ test("Streamable HTTP accepts independent clients and serves the full public cat
       })
     ).isError,
   );
-  assert.equal((await b.listResources()).resources.length, 111);
+  assert.equal((await b.listResources()).resources.length, catalog.components.length + 1);
   const data = await b.readResource({ uri: "rivet://ui/catalog" });
   assert.deepEqual(JSON.parse(data.contents[0].text), catalog);
   const prompt = await a.getPrompt({

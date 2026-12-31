@@ -1,0 +1,41 @@
+{
+  "name": "OrbitType",
+  "group": "Typography",
+  "description": "Rotate characters around a seal for a compact maker mark.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { OrbitType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <OrbitType label=\"Seal\" text=\"ORBIT\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { OrbitType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <OrbitType label=\"Seal\" text=\"ORBIT\" />;\n}\n"
+  }
+}

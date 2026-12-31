@@ -1,0 +1,33 @@
+{
+  "name": "PressureGauge",
+  "group": "Physics",
+  "description": "Point a needle at a calibrated dial for measured pressure.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { PressureGauge } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PressureGauge label=\"Pressure\" value={58} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { PressureGauge } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PressureGauge label=\"Pressure\" value={58} />;\n}\n"
+  }
+}

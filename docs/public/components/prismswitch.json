@@ -1,0 +1,65 @@
+{
+  "name": "PrismSwitch",
+  "group": "Optics",
+  "description": "Slide a glass lens between exactly three short mode names. Bind the zero-based index to the active tool.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "items": {
+        "type": "readonly [string, string, string]",
+        "required": true
+      },
+      "value": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: number) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { PrismSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PrismSwitch\n      label=\"Work mode\"\n      items={[\"Ask\", \"Plan\", \"Build\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "items": {
+        "type": "readonly [string, string, string]",
+        "required": true
+      },
+      "value": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "number | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: number) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { PrismSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PrismSwitch\n      label=\"Work mode\"\n      items={[\"Ask\", \"Plan\", \"Build\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+  }
+}

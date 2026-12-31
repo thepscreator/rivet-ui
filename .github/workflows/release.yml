@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_mcp:
+        description: Publish the tested MCP package from main after the UI release
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -50,4 +56,28 @@ jobs:
       - run: git diff --exit-code -- ui
       - name: Publish using npm trusted publishing
         working-directory: ui
+        run: npm publish --access public --provenance
+
+  publish-mcp:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_mcp && github.ref == 'refs/heads/main' && github.repository == 'thepscreator/rivet-ui'
+    needs: verify
+    environment: npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - name: Check that the UI package is public
+        run: |
+          version=$(node -p "require('./ui/catalog.json').version")
+          test "$(npm view "@thepscreator/rivet-ui@$version" version)" = "$version"
+      - run: npm ci --prefix mcp --ignore-scripts
+      - name: Publish the MCP package using trusted publishing
+        working-directory: mcp
         run: npm publish --access public --provenance

@@ -1,0 +1,73 @@
+{
+  "name": "AgentBloom",
+  "group": "Optics",
+  "description": "Show actual agent status as a shifting flower. Press to inspect a public progress summary. Bind status to real task events and use value for expanded state.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "status": {
+        "type": "\"idle\" | \"working\" | \"waiting\" | \"complete\" | \"error\"",
+        "required": true
+      },
+      "detail": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: boolean) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { AgentBloom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <AgentBloom\n      label=\"Sketching\"\n      status=\"working\"\n      detail=\"Exploring three layouts for the cover.\"\n    />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "status": {
+        "type": "\"idle\" | \"working\" | \"waiting\" | \"complete\" | \"error\"",
+        "required": true
+      },
+      "detail": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "defaultValue": {
+        "type": "boolean | undefined",
+        "required": false
+      },
+      "onValueChange": {
+        "type": "((next: boolean) => void) | undefined",
+        "required": false
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { AgentBloom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <AgentBloom\n      label=\"Sketching\"\n      status=\"working\"\n      detail=\"Exploring three layouts for the cover.\"\n    />\n  );\n}\n"
+  }
+}

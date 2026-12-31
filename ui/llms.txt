@@ -1,16 +1,17 @@
-# Rivet UI 0.3.0
+# Rivet UI 0.4.0
 
 - [GitHub](https://github.com/thepscreator/rivet-ui)
 - [Documentation](https://thepscreator-rivet-ui.vercel.app/)
 - [Full component catalog](https://thepscreator-rivet-ui.vercel.app/catalog.json)
 - [Single component lookup](https://thepscreator-rivet-ui.vercel.app/components/button.json) — replace button with the lowercased component name.
 - Install from npm with npm install @thepscreator/rivet-ui.
-- Download https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.3.0.tgz and run npm install ./rivet-ui-0.3.0.tgz from the project directory.
+- Download https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.4.0.tgz and run npm install ./rivet-ui-0.4.0.tgz from the project directory.
 - Use the local rivet-ui CLI to look up one item, for example rivet-ui Rating native tsx or rivet-ui Button next. Run rivet-ui list to enumerate components.
 - Read catalog.json for import paths, component props and runnable TSX examples. Filter components by name or group.
 - For Next.js or Vite import @thepscreator/rivet-ui/styles.css once in the app entry. Keep event handlers in client components. Import individual named components from @thepscreator/rivet-ui.
 - For iOS and Android use @thepscreator/rivet-ui/native and skip CSS. Use the native example for callback names.
 - Consult dist/index.d.ts and dist/native.d.ts for inherited DOM or React Native props. Do not invent component names or import internal modules.
+- For illustrated controls, choose one main visual interaction per task. Use 0–100 for meters and sliders, 0–10 for counters, 0–2 for three choices and 0–3 for completed workflow steps. Connect AI Native to measured data. Never substitute a demo number for telemetry. Typography is for short titles up to 16 characters.
 - Prefer value with onValueChange for controlled fields when declared. Keep labels accessible. Replace example console callbacks with application handlers.
 
 - Accordion (Components): Expand a section.
@@ -27,6 +28,10 @@
 - Slider (Components): Choose a number in a range.
 - Switch (Components): Enable a setting.
 - Tabs (Components): Choose a view.
+- DuskSwitch (Optics): Drag or tap a lenticular landscape to toggle dark mode. Bind value to the app theme and onValueChange to its setter. True means night.
+- HorizonDial (Optics): Drag the sun through a glass horizon to set intensity from 0 to 100. Map to your model’s supported range before sending.
+- PrismSwitch (Optics): Slide a glass lens between exactly three short mode names. Bind the zero-based index to the active tool.
+- AgentBloom (Optics): Show actual agent status as a shifting flower. Press to inspect a public progress summary. Bind status to real task events and use value for expanded state.
 - TextArea (Forms): Write longer messages with a live character count.
 - PasswordInput (Forms): Reveal or hide a password without changing its value.
 - SearchInput (Forms): Search as you type and clear the query in one action.
@@ -123,3 +128,89 @@
 - SunButton (Icons): Expand the rays around a sun.
 - CodeButton (Icons): Separate brackets around a slash.
 - SearchButton (Icons): Magnify a search lens.
+- MercuryDock (Liquid Glass): A quicksilver bead bridges three destinations. Use short names in a playful workspace.
+- GravitySlider (Liquid Glass): A suspended droplet stretches as intensity rises. Use for a tactile percentage.
+- FluidTabs (Liquid Glass): Twin bubbles merge over a selected collection. Keep surrounding navigation quiet.
+- CrystalCard (Liquid Glass): Inspect a cut crystal by unfolding its hidden specimen note.
+- WaterLens (Liquid Glass): Sweep a magnifying droplet across a ruled field to tune zoom strength.
+- TideSwitch (Liquid Glass): Raise a glass tide to mute distractions during a focus session.
+- PrismMixer (Liquid Glass): Split white light into a moving spectrum for a color temperature mix.
+- GlassHourglass (Liquid Glass): Drain luminous sand between two vessels for measured time progress.
+- DewCheckbox (Liquid Glass): A bead of dew settles into a check mark. Use for an optional preference.
+- LavaLamp (Liquid Glass): Separate glowing wax into weightless pockets for an ambient mode.
+- IceVault (Liquid Glass): Slide transparent frost panels apart to read a policy. Never use for secret storage.
+- PearlStepper (Liquid Glass): Count individual units on a curved strand from zero to ten.
+- HaloPicker (Liquid Glass): Sample three iridescent gemstone finishes with a moving rim of light.
+- BottleGauge (Liquid Glass): Fill a corked glass vessel to show remaining capacity.
+- BubbleLaunch (Liquid Glass): Let buoyant glass beads escape a nozzle on a lightweight send action.
+- BlackHoleDelete (Cinematic): Collapse a star field into a singularity. Connect to an undoable discard or a confirmation.
+- PortalButton (Cinematic): Rush through nested luminous doorways to enter a new space.
+- EclipseLoader (Cinematic): A dark disc crosses a glowing corona. Supply measured render progress.
+- PaperUniverse (Cinematic): Unfold a miniature skyline from the pages of a travel journal.
+- TimeTravelSlider (Cinematic): Scrub a tree from snow through blossom and autumn across a year.
+- FilmReel (Cinematic): Advance a perforated film strip through eleven numbered frames.
+- AuroraCurtain (Cinematic): Sweep pleated aurora ribbons over a night ridge for a display mode.
+- StarlightTicket (Cinematic): Tear a star punched ticket to reveal seating details.
+- SunsetScrubber (Cinematic): Steer a sun along its arc above layered dunes to preview daylight.
+- CometSend (Cinematic): Accelerate a comet and its particle tail for a short transmission.
+- CinemaShutter (Cinematic): Close staggered shutter blades over a frame for a preview preference.
+- LighthouseBeacon (Cinematic): Swing a beam across coastal rocks to show a broadcast setting.
+- TrainWindow (Cinematic): Slide foreground poles past three distant horizons to choose a route.
+- HourOfRain (Cinematic): Control the density of a diagonal storm over a city skyline.
+- RocketStage (Cinematic): Follow a rocket above the clouds during a measured deployment.
+- NeuralOrb (AI Native): Map live agent activity to a breathing mesh sphere. Use zero when idle.
+- AgentSwarm (AI Native): Move a swarm between three specialist agents. Bind the index to the selected worker.
+- ContextGalaxy (AI Native): Orbit three source sets around the active reference. Connect selection to context inspection.
+- TokenGarden (AI Native): Grow leaves as the context window fills. Supply actual token usage as a percent.
+- ReasoningLoom (AI Native): Weave public task milestones into a fabric. Pass completed steps and omit private reasoning.
+- VoiceNebula (AI Native): Feed measured audio amplitude into a cloud of filaments. No microphone access is requested.
+- MemoryReef (AI Native): Branch coral when a user opts into memory. Connect to the actual retention setting.
+- ConfidenceHalo (AI Native): Light calibrated arcs around an estimate. Use only when confidence has been measured.
+- PromptForge (AI Native): Strike sparks from a prompt on submission. Wire the callback to your request handler.
+- GuardrailGate (AI Native): Slide a pair of gates to indicate explicit consent. Enforce permissions in the host.
+- ModelCarousel (AI Native): Cycle three interlocking model cores to balance speed and capability.
+- InferencePulse (AI Native): Map measured inference load to a pulse on a phosphor trace.
+- CostOrbit (AI Native): Track consumed budget with a coin orbit. Convert actual spend to percent first.
+- RetrievalRadar (AI Native): A scanning beam finds three retrieval scopes. Let users choose where to search.
+- CitationStack (AI Native): Fan a stack of references to reveal a short citation for a claim.
+- ToolChain (AI Native): Join links as tools finish. Only report public completed calls.
+- TemperatureFlame (AI Native): Sculpt a flame to adjust sampling intensity. Map 0–100 to the model range.
+- EmbeddingMap (AI Native): Separate a projected point cloud into three selectable topic clusters.
+- StreamRibbon (AI Native): Drive a braided stream from normalized output rate. Stop at zero when idle.
+- HumanHandoff (AI Native): Pass a bright baton from a machine to a hand for a review preference.
+- ElasticMenu (Physics): Stretch an elastic cord between three anchors to move through a small menu.
+- MagneticCheckbox (Physics): Collect scattered magnetic filings into a check when precision mode is enabled.
+- InkSwitch (Physics): Spread ink through a paper field for an expressive drawing preference.
+- OrigamiUpload (Physics): Fold a sheet into a plane to request file selection. Pass your platform picker as onPress.
+- GravityGrid (Physics): Repack nine weighted tiles to preview a layout selection.
+- NewtonCounter (Physics): Transfer momentum between pendulums to count up or down within ten.
+- SpringScale (Physics): Stretch a suspended coil and brass weight to set resistance.
+- DominoRun (Physics): Topple a line of colored dominoes to launch a sequence.
+- PendulumTempo (Physics): Shorten a metronome arm to increase relative tempo.
+- GyroLock (Physics): Align concentric gimbals to lock orientation in a viewer.
+- PressureGauge (Physics): Point a needle at a calibrated dial for measured pressure.
+- BouncePad (Physics): Compress a trampoline under a rebounding ball for replay.
+- PetalPicker (Organic): Grow petals in three distinct stages to select a bloom.
+- FireflyJar (Organic): Gather fireflies into a jar to switch on a gentle night light.
+- VineProgress (Organic): Uncurl a climbing vine with each percentage of completed work.
+- ButterflyFold (Organic): Open paired wings to reveal a single learning note.
+- RipplePond (Organic): Drop a pebble and watch widening ripples for a quiet acknowledgement.
+- WindGrass (Organic): Bend a field of grass to control wind strength.
+- SeedCounter (Organic): Split a pod to count up to ten individual seeds.
+- CoralFan (Organic): Vary the angle of a branching coral fan to set complexity.
+- JellyfishPulse (Organic): Map a live signal to trailing tentacles and a luminous bell.
+- FeatherSwitch (Organic): Fold a feather around its spine to select quiet mode.
+- TidalType (Typography): Replay a traveling wave across a short title for a water themed introduction.
+- SplitFlap (Typography): Flip mechanical letter tiles for a departure board or location name.
+- GravityType (Typography): Drop each letter onto a baseline at its own pace for a bold opening.
+- OrbitType (Typography): Rotate characters around a seal for a compact maker mark.
+- RibbonType (Typography): Weave letters into a twisting print ribbon for a welcome.
+- EchoType (Typography): Trail offset afterimages behind a short word for a sound related title.
+- StencilType (Typography): Stamp individual blocks of type onto an industrial label.
+- ConstellationType (Typography): Connect letter stars to form a small constellation for a chapter title.
+- HoloDeck (Spatial): Tilt a stack of projected planes to choose a viewing angle.
+- TunnelZoom (Spatial): Move a vanishing point through a corridor of wire frames to adjust depth.
+- ParallaxAtlas (Spatial): Shift contour layers at different speeds to inspect an atlas.
+- CubeNavigator (Spatial): Rotate a wire cube to choose one of three named faces.
+- StackElevator (Spatial): Raise a bright elevator through a ten story cutaway starting at ground level.
+- FoldSpace (Spatial): Unpack a cube into its flat net to reveal dimensions.

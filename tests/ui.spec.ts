@@ -39,23 +39,17 @@ test("phone navigation and search", async ({ page }) => {
   await page.getByLabel("Toggle theme").click();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  for (const hash of await page
+  for (const path of await page
     .locator("aside a")
-    .evaluateAll((links) => links.map((l) => l.getAttribute("href")))) {
-    if (hash === "#components") continue;
-    await page.goto("/" + hash);
-    await page.waitForFunction(
-      () =>
-        location.hash ===
-        "#" +
-          document
-            .querySelector("h1")
-            ?.textContent?.toLowerCase()
-            .replace(" ", "-"),
+    .evaluateAll((links) => links.map((l) => l.getAttribute("href")!))) {
+    if (path === "/components/") continue;
+    await page.goto(path);
+    await expect(page.locator("h1")).toHaveText(
+      new RegExp("^" + path.split("/")[2].replaceAll("-", " ") + "$", "i"),
     );
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
-      hash!,
+      path,
     ).toBeLessThanOrEqual(375);
   }
 });
@@ -73,13 +67,14 @@ test("Next SSR, hydration and catalog interactions", async ({
   page,
   request,
 }) => {
+  test.setTimeout(180000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
   });
   const { components } = await (await request.get("/catalog.json")).json();
-  expect(components.length).toBeGreaterThanOrEqual(110);
+  expect(components.length).toBe(200);
   const url = "http://127.0.0.1:3188/catalog";
   const html = await (await request.get(url)).text();
   for (const { name } of components)
@@ -97,6 +92,7 @@ test("Next SSR, hydration and catalog interactions", async ({
   expect(errors).toEqual([]);
 });
 test("Vite examples, docs and agent manifest", async ({ page, request }) => {
+  test.setTimeout(180000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const { components } = await (await request.get("/catalog.json")).json();
@@ -157,10 +153,11 @@ test("live gallery mounts every component and preserves bookmarks", async ({
 }) => {
   test.setTimeout(60000);
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  test.setTimeout(180000);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   const { components } = await (await request.get("/catalog.json")).json();
-  await page.goto("/");
+  await page.goto("/#components");
   await expect(page.locator(".tile")).toHaveCount(components.length);
   await page.getByRole("button", { name: "Copy install command" }).click();
   await expect
@@ -211,11 +208,13 @@ test("mobile gallery search, menu and touch", async ({ browser }) => {
     viewport: { width: 375, height: 812 },
     hasTouch: true,
   });
-  await page.goto("/");
+  await page.goto("/#components");
   await page.getByLabel("Menu", { exact: true }).tap();
   await page.locator("aside").getByText("AI Agents", { exact: true }).tap();
   await expect(page.locator("h1")).toHaveText("AI Agents");
-  await page.locator(".brand").tap();
+  await page.getByLabel("Menu", { exact: true }).tap();
+  await page.locator("aside").getByText("All components").tap();
+  await page.locator('[data-component="TiltCard"]').scrollIntoViewIfNeeded();
   await page.locator(".rv-tilt").tap();
   await expect(page.locator(".sample [role=status]").first()).toBeVisible();
   await page.getByLabel("Replay TiltCard").tap();
@@ -230,7 +229,7 @@ test("component records are discoverable without JavaScript", async ({
 }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   await page.goto("/");
-  await expect(page.locator("noscript li a")).toHaveCount(110);
+  await expect(page.locator("noscript li a")).toHaveCount(200);
   await expect(
     page.locator('noscript a[href="/components/tiltcard.json"]'),
   ).toHaveText("TiltCard");
@@ -269,7 +268,7 @@ test("MCP guide builds read-only and project-scoped client configurations", asyn
   await page.getByRole("button", { name: "Local server" }).click();
   await page.getByRole("button", { name: "Codex", exact: true }).click();
   await expect(config).toHaveText(
-    "codex mcp add rivet-ui -- npx -y @thepscreator/rivet-ui-mcp@1.0.0",
+    "codex mcp add rivet-ui -- npx -y @thepscreator/rivet-ui-mcp@1.1.0",
   );
   await page.getByRole("button", { name: "Claude Code", exact: true }).click();
   await expect(config).toContainText("claude mcp add --transport stdio");
@@ -281,7 +280,7 @@ test("MCP guide builds read-only and project-scoped client configurations", asyn
   const json = JSON.parse(await config.innerText());
   expect(json.mcpServers["rivet-ui"].args).toEqual([
     "-y",
-    "@thepscreator/rivet-ui-mcp@1.0.0",
+    "@thepscreator/rivet-ui-mcp@1.1.0",
     "--project",
     "/absolute/path/to/app",
   ]);
@@ -293,3 +292,71 @@ test("MCP guide builds read-only and project-scoped client configurations", asyn
     "rivet_get_component",
   );
 });
+
+test("landing page switches installers and opens the catalog", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "pnpm", exact: true }).click();
+  await expect(page.locator(".install-line code")).toHaveText("pnpm add @thepscreator/rivet-ui");
+  await page.getByLabel("Color illustration").click();
+  await expect(page.locator(".stack-demo")).toHaveAttribute("data-enabled", "false");
+  await page.getByText("Explore components").click();
+  await expect(page.locator(".tile")).toHaveCount(200);
+  await page.locator(".brand").click();
+  await expect(page.locator(".release-link")).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.getByLabel("Menu", { exact: true }).click();
+  await page.getByRole("button", { name: "FAQ" }).click();
+  await expect(page.locator("#questions h2")).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
+test("search crawlers receive complete HTML and canonical URLs", async ({request})=>{
+  const origin="https://rivetui.pratham.si";
+  const xml=await (await request.get("/sitemap.xml")).text();
+  const paths=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]));
+  expect(new Set(paths.map(p=>p.href)).size).toBe(208);
+  for(const url of paths){
+    expect(url.origin).toBe(origin);
+    expect(url.hash).toBe("");
+    const response=await request.get(url.pathname);
+    expect(response.status()).toBe(200);
+    const html=await response.text();
+    expect(html).toContain('<link rel="canonical" href="'+url.href+'"');
+    expect(html).toContain('application/ld+json');
+    expect(html.match(/<h1[ >]/g)).toHaveLength(1);
+    if(url.pathname.startsWith("/components/") && url.pathname!=="/components/"){
+      expect(html).toContain('class="usage"');
+    }
+  }
+});
+
+test("Optics supports scrubbing, keyboard control, theme binding and reduced motion", async ({page})=>{
+ await page.goto("/components/duskswitch/")
+ const toggle=page.getByRole("switch",{name:"Dark mode"})
+ await expect(toggle).toBeChecked()
+ const box=(await toggle.boundingBox())!
+ const at=(x:number)=>page.mouse.move(box.x+x*box.width,box.y+box.height/2,{steps:6})
+ await at(.81)
+ await page.mouse.down()
+ await at(.5)
+ await expect(toggle).toBeChecked()
+ await at(.24)
+ await page.mouse.up()
+ await expect(toggle).not.toBeChecked()
+ await expect(page.locator("html")).toHaveAttribute("data-theme","light")
+ await page.emulateMedia({reducedMotion:"reduce"})
+ await toggle.press("Space")
+ await expect(toggle).toBeChecked()
+ await expect(page.locator("html")).toHaveAttribute("data-theme","dark")
+ await page.goto("/components/")
+ await page.locator(".filters").getByText("Optics",{exact:true}).click()
+ await expect(page.locator(".tile")).toHaveCount(4)
+ const slider=page.getByRole("slider",{name:"Creativity"})
+ await slider.press("ArrowRight")
+ await expect(slider).toHaveValue("69")
+ await page.getByRole("button",{name:"Build",exact:true}).click()
+ await expect(page.getByRole("button",{name:"Build",exact:true})).toHaveAttribute("aria-pressed","true")
+ await page.locator(".rv-bloom").click()
+ await expect(page.getByText("Exploring three layouts for the cover.")).toBeVisible()
+ expect(await page.locator(".rv-bloom").evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0)
+})

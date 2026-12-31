@@ -753,3 +753,33 @@ export function AllocationSlider(p: AllocationSliderProps) {
     </Box>
   );
 }
+
+import { Sky, Prism, Bloom, Dusk } from "./@platform-optics.js";
+export function HorizonDial(p: HorizonDialProps) {
+  // state HorizonDial
+  return (
+    <Sky
+      {...p}
+      value={
+        Number.isFinite(value)
+          ? Math.min(100, Math.max(0, Math.round(value)))
+          : 0
+      }
+      set={set}
+    />
+  );
+}
+export function PrismSwitch(p: PrismSwitchProps) {
+  // state PrismSwitch
+  return (
+    <Prism {...p} value={value === 1 || value === 2 ? value : 0} set={set} />
+  );
+}
+export function AgentBloom(p: AgentBloomProps) {
+  // state AgentBloom
+  return <Bloom {...p} value={value} set={set} />;
+}
+export function DuskSwitch(p: DuskSwitchProps) {
+  // state DuskSwitch
+  return <Dusk {...p} value={value} set={set} />;
+}

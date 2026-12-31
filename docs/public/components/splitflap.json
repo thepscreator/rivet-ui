@@ -1,0 +1,41 @@
+{
+  "name": "SplitFlap",
+  "group": "Typography",
+  "description": "Flip mechanical letter tiles for a departure board or location name.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { SplitFlap } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SplitFlap label=\"Departure\" text=\"TOKYO\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { SplitFlap } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SplitFlap label=\"Departure\" text=\"TOKYO\" />;\n}\n"
+  }
+}

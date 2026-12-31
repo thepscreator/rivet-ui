@@ -18,7 +18,7 @@ type FolderWindow = Window & {
     mode: "readwrite";
   }) => Promise<FileSystemDirectoryHandle>;
 };
-export const canPick =
+export const canPick = typeof window !== "undefined" &&
   typeof (window as FolderWindow).showDirectoryPicker === "function" &&
   window.self === window.top;
 

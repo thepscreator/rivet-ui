@@ -1,0 +1,85 @@
+.rv-print {
+  font:
+    600 13px/1.25 system-ui,
+    sans-serif;
+  display: block;
+  position: relative;
+  width: min(280px, 100%);
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  border-radius: 20px;
+  background: #11131b;
+  color: #fff;
+  box-shadow: 0 12px 23px -14px #0a0b27bb;
+  letter-spacing: -0.01em;
+  text-align: left;
+  box-sizing: border-box;
+}
+.rv-print canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rv-print .rv-leg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 6px;
+  padding: 0 12px;
+}
+.rv-print b {
+  font: 12px monospace;
+  color: #d5e7ff;
+}
+button.rv-print,
+.rv-print button {
+  cursor: pointer;
+}
+.rv-print button {
+  font: inherit;
+  color: inherit;
+  flex: 1;
+  min-width: 36px;
+  min-height: 38px;
+  border: none;
+  background: none;
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+}
+.rv-print button[aria-pressed="true"] {
+  background: linear-gradient(#ffffff36, #ffffff12);
+  box-shadow:
+    inset 0 1px 1px #fff7,
+    inset 0 -1px 1px #fff5;
+}
+.rv-print :disabled,
+.rv-print:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.rv-print input[type="range"] {
+  display: block;
+  width: calc(100% - 28px);
+  margin: 0 14px 10px;
+  cursor: ew-resize;
+  accent-color: #f8d68f;
+}
+.rv-print:focus-visible,
+.rv-print :focus-visible {
+  outline: 2px solid #79bdff;
+  outline-offset: -3px;
+}
+.rv-print .rv-fill {
+  display: block;
+  background: #acfcdb;
+  height: 3px;
+}
+.rv-print .rv-note {
+  display: block;
+  padding: 0 13px 13px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}

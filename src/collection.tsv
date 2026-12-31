@@ -1,0 +1,93 @@
+Liquid Glass
+MercuryDock	pick	Workspace	Mail|Files|Notes	A quicksilver bead bridges three destinations. Use short names in a playful workspace.
+GravitySlider	slide	Pull	46	A suspended droplet stretches as intensity rises. Use for a tactile percentage.
+FluidTabs	pick	Library	All|Saved|New	Twin bubbles merge over a selected collection. Keep surrounding navigation quiet.
+CrystalCard	reveal	Obsidian	Volcanic glass · specimen 07	Inspect a cut crystal by unfolding its hidden specimen note.
+WaterLens	slide	Magnification	62	Sweep a magnifying droplet across a ruled field to tune zoom strength.
+TideSwitch	toggle	Deep focus	0	Raise a glass tide to mute distractions during a focus session.
+PrismMixer	slide	Warmth	38	Split white light into a moving spectrum for a color temperature mix.
+GlassHourglass	meter	Time elapsed	57	Drain luminous sand between two vessels for measured time progress.
+DewCheckbox	check	Keep a copy	1	A bead of dew settles into a check mark. Use for an optional preference.
+LavaLamp	toggle	Ambient light	1	Separate glowing wax into weightless pockets for an ambient mode.
+IceVault	reveal	Access policy	Only invited editors can open this board.	Slide transparent frost panels apart to read a policy. Never use for secret storage.
+PearlStepper	step	Pearls	4	Count individual units on a curved strand from zero to ten.
+HaloPicker	pick	Finish	Opal|Amber|Jade	Sample three iridescent gemstone finishes with a moving rim of light.
+BottleGauge	meter	Reservoir	72	Fill a corked glass vessel to show remaining capacity.
+BubbleLaunch	action	Release	Launch	Let buoyant glass beads escape a nozzle on a lightweight send action.
+Cinematic
+BlackHoleDelete	action	Discard draft	Discard	Collapse a star field into a singularity. Connect to an undoable discard or a confirmation.
+PortalButton	action	Enter studio	Enter	Rush through nested luminous doorways to enter a new space.
+EclipseLoader	meter	Rendering	68	A dark disc crosses a glowing corona. Supply measured render progress.
+PaperUniverse	reveal	Field notes	A paper city rises along the river.	Unfold a miniature skyline from the pages of a travel journal.
+TimeTravelSlider	slide	Season	42	Scrub a tree from snow through blossom and autumn across a year.
+FilmReel	step	Frame	3	Advance a perforated film strip through eleven numbered frames.
+AuroraCurtain	toggle	Polar lights	1	Sweep pleated aurora ribbons over a night ridge for a display mode.
+StarlightTicket	reveal	Admit one	Row G · Seat 14 · Screen 3	Tear a star punched ticket to reveal seating details.
+SunsetScrubber	slide	Daylight	74	Steer a sun along its arc above layered dunes to preview daylight.
+CometSend	action	Transmit	Send	Accelerate a comet and its particle tail for a short transmission.
+CinemaShutter	toggle	Blind preview	0	Close staggered shutter blades over a frame for a preview preference.
+LighthouseBeacon	toggle	Broadcast	1	Swing a beam across coastal rocks to show a broadcast setting.
+TrainWindow	pick	Route	Coast|Valley|City	Slide foreground poles past three distant horizons to choose a route.
+HourOfRain	slide	Rainfall	58	Control the density of a diagonal storm over a city skyline.
+RocketStage	meter	Ascent	35	Follow a rocket above the clouds during a measured deployment.
+AI Native
+NeuralOrb	level	Agent activity	56	Map live agent activity to a breathing mesh sphere. Use zero when idle.
+AgentSwarm	pick	Active agent	Plan|Code|Test	Move a swarm between three specialist agents. Bind the index to the selected worker.
+ContextGalaxy	pick	Source	Brief|Docs|Code	Orbit three source sets around the active reference. Connect selection to context inspection.
+TokenGarden	meter	Context used	63	Grow leaves as the context window fills. Supply actual token usage as a percent.
+ReasoningLoom	flow	Workflow	Outline|Draft|Review	Weave public task milestones into a fabric. Pass completed steps and omit private reasoning.
+VoiceNebula	level	Microphone level	73	Feed measured audio amplitude into a cloud of filaments. No microphone access is requested.
+MemoryReef	toggle	Remember preferences	0	Branch coral when a user opts into memory. Connect to the actual retention setting.
+ConfidenceHalo	meter	Confidence	81	Light calibrated arcs around an estimate. Use only when confidence has been measured.
+PromptForge	action	Generate	Forge	Strike sparks from a prompt on submission. Wire the callback to your request handler.
+GuardrailGate	check	Allow tool access	0	Slide a pair of gates to indicate explicit consent. Enforce permissions in the host.
+ModelCarousel	pick	Model	Fast|Pro|Local	Cycle three interlocking model cores to balance speed and capability.
+InferencePulse	level	Load	46	Map measured inference load to a pulse on a phosphor trace.
+CostOrbit	meter	Budget spent	39	Track consumed budget with a coin orbit. Convert actual spend to percent first.
+RetrievalRadar	pick	Search scope	Local|Team|Web	A scanning beam finds three retrieval scopes. Let users choose where to search.
+CitationStack	reveal	Source 03	Field report · Page 16	Fan a stack of references to reveal a short citation for a claim.
+ToolChain	flow	Tools	Fetch|Parse|Index	Join links as tools finish. Only report public completed calls.
+TemperatureFlame	slide	Temperature	64	Sculpt a flame to adjust sampling intensity. Map 0–100 to the model range.
+EmbeddingMap	pick	Cluster	Ideas|Facts|Tasks	Separate a projected point cloud into three selectable topic clusters.
+StreamRibbon	level	Throughput	67	Drive a braided stream from normalized output rate. Stop at zero when idle.
+HumanHandoff	toggle	Human review	1	Pass a bright baton from a machine to a hand for a review preference.
+Physics
+ElasticMenu	pick	Destination	Home|Lab|Me	Stretch an elastic cord between three anchors to move through a small menu.
+MagneticCheckbox	check	Snap to grid	0	Collect scattered magnetic filings into a check when precision mode is enabled.
+InkSwitch	toggle	Ink mode	1	Spread ink through a paper field for an expressive drawing preference.
+OrigamiUpload	action	Choose file	Choose	Fold a sheet into a plane to request file selection. Pass your platform picker as onPress.
+GravityGrid	pick	Layout	List|Grid|Stack	Repack nine weighted tiles to preview a layout selection.
+NewtonCounter	step	Impacts	5	Transfer momentum between pendulums to count up or down within ten.
+SpringScale	slide	Tension	36	Stretch a suspended coil and brass weight to set resistance.
+DominoRun	action	Run sequence	Start	Topple a line of colored dominoes to launch a sequence.
+PendulumTempo	slide	Tempo	69	Shorten a metronome arm to increase relative tempo.
+GyroLock	toggle	Lock rotation	0	Align concentric gimbals to lock orientation in a viewer.
+PressureGauge	meter	Pressure	58	Point a needle at a calibrated dial for measured pressure.
+BouncePad	action	Replay	Bounce	Compress a trampoline under a rebounding ball for replay.
+Organic
+PetalPicker	pick	Bloom	Bud|Open|Full	Grow petals in three distinct stages to select a bloom.
+FireflyJar	toggle	Night light	1	Gather fireflies into a jar to switch on a gentle night light.
+VineProgress	meter	Growth	60	Uncurl a climbing vine with each percentage of completed work.
+ButterflyFold	reveal	Metamorphosis	Wings expand after emergence.	Open paired wings to reveal a single learning note.
+RipplePond	action	Send ripple	Tap	Drop a pebble and watch widening ripples for a quiet acknowledgement.
+WindGrass	slide	Wind	56	Bend a field of grass to control wind strength.
+SeedCounter	step	Seeds	6	Split a pod to count up to ten individual seeds.
+CoralFan	slide	Branching	68	Vary the angle of a branching coral fan to set complexity.
+JellyfishPulse	level	Pulse strength	48	Map a live signal to trailing tentacles and a luminous bell.
+FeatherSwitch	toggle	Quiet mode	0	Fold a feather around its spine to select quiet mode.
+Typography
+TidalType	type	Tidal title	TIDAL	Replay a traveling wave across a short title for a water themed introduction.
+SplitFlap	type	Departure	TOKYO	Flip mechanical letter tiles for a departure board or location name.
+GravityType	type	Title	DROP	Drop each letter onto a baseline at its own pace for a bold opening.
+OrbitType	type	Seal	ORBIT	Rotate characters around a seal for a compact maker mark.
+RibbonType	type	Banner	HELLO	Weave letters into a twisting print ribbon for a welcome.
+EchoType	type	Echo	ECHO	Trail offset afterimages behind a short word for a sound related title.
+StencilType	type	Stamp	PRESS	Stamp individual blocks of type onto an industrial label.
+ConstellationType	type	Signal	NOVA	Connect letter stars to form a small constellation for a chapter title.
+Spatial
+HoloDeck	pick	View	Top|Side|Iso	Tilt a stack of projected planes to choose a viewing angle.
+TunnelZoom	slide	Depth	52	Move a vanishing point through a corridor of wire frames to adjust depth.
+ParallaxAtlas	pick	Layer	Sea|Land|Sky	Shift contour layers at different speeds to inspect an atlas.
+CubeNavigator	pick	Face	Front|Side|Top	Rotate a wire cube to choose one of three named faces.
+StackElevator	step	Floor	4	Raise a bright elevator through a ten story cutaway starting at ground level.
+FoldSpace	reveal	Dimensions	24 × 18 × 12 cm	Unpack a cube into its flat net to reveal dimensions.

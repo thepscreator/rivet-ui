@@ -1,0 +1,41 @@
+{
+  "name": "OrigamiUpload",
+  "group": "Physics",
+  "description": "Fold a sheet into a plane to request file selection. Pass your platform picker as onPress.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { OrigamiUpload } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <OrigamiUpload label=\"Choose file\" onPress={() => console.log(\"Choose\")} />\n  );\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "onPress": {
+        "type": "() => void",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { OrigamiUpload } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <OrigamiUpload label=\"Choose file\" onPress={() => console.log(\"Choose\")} />\n  );\n}\n"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "JellyfishPulse",
+  "group": "Organic",
+  "description": "Map a live signal to trailing tentacles and a luminous bell.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { JellyfishPulse } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <JellyfishPulse label=\"Pulse strength\" value={48} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { JellyfishPulse } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <JellyfishPulse label=\"Pulse strength\" value={48} />;\n}\n"
+  }
+}

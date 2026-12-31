@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://rivetui.pratham.si/sitemap.xml

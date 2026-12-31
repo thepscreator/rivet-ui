@@ -181,7 +181,7 @@ pub fn stylesheet() -> String {
         )
         .unwrap();
     }
-    css + include_str!("styles.css")
+    css + include_str!("styles.css") + include_str!("optics.css") + include_str!("prints.css")
 }
 #[cfg(test)]
 mod tests {

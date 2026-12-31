@@ -1,0 +1,33 @@
+{
+  "name": "InferencePulse",
+  "group": "AI Native",
+  "description": "Map measured inference load to a pulse on a phosphor trace.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { InferencePulse } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <InferencePulse label=\"Load\" value={46} />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "value": {
+        "type": "number",
+        "required": true
+      }
+    },
+    "example": "import React from \"react\";\nimport { InferencePulse } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <InferencePulse label=\"Load\" value={46} />;\n}\n"
+  }
+}

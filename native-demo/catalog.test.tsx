@@ -135,3 +135,65 @@ test("deck transitions", () => {
   fireEvent.press(screen.getByText("Next card"));
   expect(screen.getByText("Capital of France?")).toBeTruthy();
 });
+test("Optics responds to presses and accessibility increments", () => {
+  const change = jest.fn();
+  render(
+    <>
+      <library.DuskSwitch label="Dark mode" onValueChange={change} />
+      <library.HorizonDial
+        label="Level"
+        defaultValue={67}
+        onValueChange={change}
+      />
+      <library.PrismSwitch
+        label="Mode"
+        items={["Ask", "Plan", "Build"]}
+        onValueChange={change}
+      />
+      <library.AgentBloom
+        label="Task"
+        status="waiting"
+        detail="Choose an option"
+      />
+    </>,
+  );
+  fireEvent.press(screen.getByRole("switch"));
+  expect(change).toHaveBeenLastCalledWith(true);
+  fireEvent(screen.getByRole("adjustable"), "accessibilityAction", {
+    nativeEvent: { actionName: "increment" },
+  });
+  expect(change).toHaveBeenLastCalledWith(68);
+  fireEvent.press(screen.getByText("Build"));
+  expect(change).toHaveBeenLastCalledWith(2);
+  fireEvent.press(screen.getByText(/Task/));
+  expect(screen.getByText("Choose an option")).toBeTruthy();
+});
+test("illustrated controls report choice, step, consent, detail and telemetry", () => {
+  const onChange = jest.fn();
+  render(
+    <>
+      <library.MercuryDock
+        label="Workspace"
+        items={["Inbox", "Files", "Tasks"]}
+        onValueChange={onChange}
+      />
+      <library.PearlStepper
+        label="Pearls"
+        defaultValue={5}
+        onValueChange={onChange}
+      />
+      <library.GuardrailGate label="Consent" onValueChange={onChange} />
+      <library.CitationStack label="Source" detail="Page 18" />
+      <library.TokenGarden label="Budget" value={130} />
+    </>,
+  );
+  fireEvent.press(screen.getByLabelText("Workspace Tasks"));
+  fireEvent.press(screen.getByLabelText("Increase Pearls"));
+  fireEvent.press(screen.getByLabelText("Consent"));
+  expect(onChange.mock.calls).toEqual([[2], [6], [true]]);
+  fireEvent.press(screen.getByLabelText("Source"));
+  expect(screen.getByText("Page 18")).toBeTruthy();
+  expect(screen.getByRole("progressbar").props.accessibilityValue.now).toBe(
+    100,
+  );
+});

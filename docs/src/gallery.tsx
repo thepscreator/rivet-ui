@@ -18,7 +18,9 @@ import "./gallery.css";
 
 type Item = (typeof catalog.components)[number];
 const lead = [
+  "DuskSwitch", "AgentBloom", "HorizonDial", "PrismSwitch",
   "TiltCard",
+  "MercuryDock","TimeTravelSlider","NeuralOrb","DominoRun","FireflyJar","SplitFlap","CubeNavigator",
   "MagneticButton",
   "Waveform",
   "OrbitCard",
@@ -39,7 +41,8 @@ const rank = (c: Item) =>
 const ordered = [...catalog.components].sort((a, b) => rank(a) - rank(b));
 const groups = [
   "All",
-  "Motion",
+  "Optics",
+  "AI Native",
   "Scenes",
   "Icons",
   "Kinetic",
@@ -48,6 +51,13 @@ const groups = [
   "Navigation",
   "Feedback",
   "Layout",
+  "Liquid Glass",
+  "Cinematic",
+  "Motion",
+  "Physics",
+  "Organic",
+  "Typography",
+  "Spatial",
   "Components",
 ];
 const label = (group: string) => (group === "Components" ? "Basics" : group);
@@ -270,7 +280,7 @@ function Tile({
       return () => clearTimeout(id);
     }
   }, [notice]);
-  const href = "#" + name.toLowerCase();
+  const href = "/components/" + name.toLowerCase() + "/";
   return (
     <section className="tile" data-component={name}>
       <div className="sample" ref={tile}>
@@ -322,9 +332,10 @@ function Tile({
 }
 export function Gallery({ find }: { find: () => void }) {
   const [group, filter] = useState<string>(
-      () => history.state?.rivetGroup ?? "All",
+      () => typeof history === "undefined" ? "All" : history.state?.rivetGroup ?? "All",
     ),
     [saved, save] = useState<string[]>(() => {
+      if (typeof window === "undefined") return [];
       try {
         return JSON.parse(localStorage.rivetSaved || "[]");
       } catch {
@@ -455,8 +466,8 @@ export function Gallery({ find }: { find: () => void }) {
       <footer>
         Rivet UI v{catalog.version} <a href="/llms.txt">llms.txt</a>
         <a href="/catalog.json">catalog.json</a>
-        <a href="#mcp-server">MCP Server</a>
-        <a href="#installation">Installation</a>
+        <a href="/docs/mcp-server/">MCP Server</a>
+        <a href="/docs/installation/">Installation</a>
       </footer>
     </main>
   );

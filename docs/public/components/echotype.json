@@ -1,0 +1,41 @@
+{
+  "name": "EchoType",
+  "group": "Typography",
+  "description": "Trail offset afterimages behind a short word for a sound related title.",
+  "web": {
+    "import": "@thepscreator/rivet-ui",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "\"use client\";\nimport React from \"react\";\nimport { EchoType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <EchoType label=\"Echo\" text=\"ECHO\" />;\n}\n"
+  },
+  "native": {
+    "import": "@thepscreator/rivet-ui/native",
+    "props": {
+      "label": {
+        "type": "string",
+        "required": true
+      },
+      "text": {
+        "type": "string",
+        "required": true
+      },
+      "disabled": {
+        "type": "boolean | undefined",
+        "required": false
+      }
+    },
+    "example": "import React from \"react\";\nimport { EchoType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <EchoType label=\"Echo\" text=\"ECHO\" />;\n}\n"
+  }
+}

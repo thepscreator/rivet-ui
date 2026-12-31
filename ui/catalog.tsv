@@ -1,3 +1,7 @@
+DuskSwitch	Optics	Drag or tap a lenticular landscape to toggle dark mode. Bind value to the app theme and onValueChange to its setter. True means night.	label='Dark mode' onValueChange={dark=>console.log(dark?'Night':'Day')}
+HorizonDial	Optics	Drag the sun through a glass horizon to set intensity from 0 to 100. Map to your model’s supported range before sending.	label='Creativity' defaultValue={68}
+PrismSwitch	Optics	Slide a glass lens between exactly three short mode names. Bind the zero-based index to the active tool.	label='Work mode' items={['Ask','Plan','Build']} defaultValue={1}
+AgentBloom	Optics	Show actual agent status as a shifting flower. Press to inspect a public progress summary. Bind status to real task events and use value for expanded state.	label='Sketching' status='working' detail='Exploring three layouts for the cover.'
 TextArea	Forms	Write longer messages with a live character count.	label='Notes' limit={240}
 PasswordInput	Forms	Reveal or hide a password without changing its value.	label='Password'
 SearchInput	Forms	Search as you type and clear the query in one action.	label='Search projects'
@@ -94,3 +98,89 @@ ChartButton	Icons	Raise columns in sequence.	label='Analytics' onPress={()=>cons
 SunButton	Icons	Expand the rays around a sun.	label='Light mode' onPress={()=>console.log('Light mode')}
 CodeButton	Icons	Separate brackets around a slash.	label='Source' onPress={()=>console.log('Source')}
 SearchButton	Icons	Magnify a search lens.	label='Search' onPress={()=>console.log('Search')}
+MercuryDock	Liquid Glass	A quicksilver bead bridges three destinations. Use short names in a playful workspace.	label="Workspace" items={["Mail", "Files", "Notes"]} defaultValue={1}
+GravitySlider	Liquid Glass	A suspended droplet stretches as intensity rises. Use for a tactile percentage.	label="Pull" defaultValue={46}
+FluidTabs	Liquid Glass	Twin bubbles merge over a selected collection. Keep surrounding navigation quiet.	label="Library" items={["All", "Saved", "New"]} defaultValue={1}
+CrystalCard	Liquid Glass	Inspect a cut crystal by unfolding its hidden specimen note.	label="Obsidian" detail="Volcanic glass · specimen 07"
+WaterLens	Liquid Glass	Sweep a magnifying droplet across a ruled field to tune zoom strength.	label="Magnification" defaultValue={62}
+TideSwitch	Liquid Glass	Raise a glass tide to mute distractions during a focus session.	label="Deep focus"
+PrismMixer	Liquid Glass	Split white light into a moving spectrum for a color temperature mix.	label="Warmth" defaultValue={38}
+GlassHourglass	Liquid Glass	Drain luminous sand between two vessels for measured time progress.	label="Time elapsed" value={57}
+DewCheckbox	Liquid Glass	A bead of dew settles into a check mark. Use for an optional preference.	label="Keep a copy" defaultValue
+LavaLamp	Liquid Glass	Separate glowing wax into weightless pockets for an ambient mode.	label="Ambient light" defaultValue
+IceVault	Liquid Glass	Slide transparent frost panels apart to read a policy. Never use for secret storage.	label="Access policy" detail="Only invited editors can open this board."
+PearlStepper	Liquid Glass	Count individual units on a curved strand from zero to ten.	label="Pearls" defaultValue={4}
+HaloPicker	Liquid Glass	Sample three iridescent gemstone finishes with a moving rim of light.	label="Finish" items={["Opal", "Amber", "Jade"]} defaultValue={1}
+BottleGauge	Liquid Glass	Fill a corked glass vessel to show remaining capacity.	label="Reservoir" value={72}
+BubbleLaunch	Liquid Glass	Let buoyant glass beads escape a nozzle on a lightweight send action.	label="Release" onPress={()=>console.log("Launch")}
+BlackHoleDelete	Cinematic	Collapse a star field into a singularity. Connect to an undoable discard or a confirmation.	label="Discard draft" onPress={()=>console.log("Discard")}
+PortalButton	Cinematic	Rush through nested luminous doorways to enter a new space.	label="Enter studio" onPress={()=>console.log("Enter")}
+EclipseLoader	Cinematic	A dark disc crosses a glowing corona. Supply measured render progress.	label="Rendering" value={68}
+PaperUniverse	Cinematic	Unfold a miniature skyline from the pages of a travel journal.	label="Field notes" detail="A paper city rises along the river."
+TimeTravelSlider	Cinematic	Scrub a tree from snow through blossom and autumn across a year.	label="Season" defaultValue={42}
+FilmReel	Cinematic	Advance a perforated film strip through eleven numbered frames.	label="Frame" defaultValue={3}
+AuroraCurtain	Cinematic	Sweep pleated aurora ribbons over a night ridge for a display mode.	label="Polar lights" defaultValue
+StarlightTicket	Cinematic	Tear a star punched ticket to reveal seating details.	label="Admit one" detail="Row G · Seat 14 · Screen 3"
+SunsetScrubber	Cinematic	Steer a sun along its arc above layered dunes to preview daylight.	label="Daylight" defaultValue={74}
+CometSend	Cinematic	Accelerate a comet and its particle tail for a short transmission.	label="Transmit" onPress={()=>console.log("Send")}
+CinemaShutter	Cinematic	Close staggered shutter blades over a frame for a preview preference.	label="Blind preview"
+LighthouseBeacon	Cinematic	Swing a beam across coastal rocks to show a broadcast setting.	label="Broadcast" defaultValue
+TrainWindow	Cinematic	Slide foreground poles past three distant horizons to choose a route.	label="Route" items={["Coast", "Valley", "City"]} defaultValue={1}
+HourOfRain	Cinematic	Control the density of a diagonal storm over a city skyline.	label="Rainfall" defaultValue={58}
+RocketStage	Cinematic	Follow a rocket above the clouds during a measured deployment.	label="Ascent" value={35}
+NeuralOrb	AI Native	Map live agent activity to a breathing mesh sphere. Use zero when idle.	label="Agent activity" value={56}
+AgentSwarm	AI Native	Move a swarm between three specialist agents. Bind the index to the selected worker.	label="Active agent" items={["Plan", "Code", "Test"]} defaultValue={1}
+ContextGalaxy	AI Native	Orbit three source sets around the active reference. Connect selection to context inspection.	label="Source" items={["Brief", "Docs", "Code"]} defaultValue={1}
+TokenGarden	AI Native	Grow leaves as the context window fills. Supply actual token usage as a percent.	label="Context used" value={63}
+ReasoningLoom	AI Native	Weave public task milestones into a fabric. Pass completed steps and omit private reasoning.	label="Workflow" items={["Outline", "Draft", "Review"]} completed={2}
+VoiceNebula	AI Native	Feed measured audio amplitude into a cloud of filaments. No microphone access is requested.	label="Microphone level" value={73}
+MemoryReef	AI Native	Branch coral when a user opts into memory. Connect to the actual retention setting.	label="Remember preferences"
+ConfidenceHalo	AI Native	Light calibrated arcs around an estimate. Use only when confidence has been measured.	label="Confidence" value={81}
+PromptForge	AI Native	Strike sparks from a prompt on submission. Wire the callback to your request handler.	label="Generate" onPress={()=>console.log("Forge")}
+GuardrailGate	AI Native	Slide a pair of gates to indicate explicit consent. Enforce permissions in the host.	label="Allow tool access"
+ModelCarousel	AI Native	Cycle three interlocking model cores to balance speed and capability.	label="Model" items={["Fast", "Pro", "Local"]} defaultValue={1}
+InferencePulse	AI Native	Map measured inference load to a pulse on a phosphor trace.	label="Load" value={46}
+CostOrbit	AI Native	Track consumed budget with a coin orbit. Convert actual spend to percent first.	label="Budget spent" value={39}
+RetrievalRadar	AI Native	A scanning beam finds three retrieval scopes. Let users choose where to search.	label="Search scope" items={["Local", "Team", "Web"]} defaultValue={1}
+CitationStack	AI Native	Fan a stack of references to reveal a short citation for a claim.	label="Source 03" detail="Field report · Page 16"
+ToolChain	AI Native	Join links as tools finish. Only report public completed calls.	label="Tools" items={["Fetch", "Parse", "Index"]} completed={2}
+TemperatureFlame	AI Native	Sculpt a flame to adjust sampling intensity. Map 0–100 to the model range.	label="Temperature" defaultValue={64}
+EmbeddingMap	AI Native	Separate a projected point cloud into three selectable topic clusters.	label="Cluster" items={["Ideas", "Facts", "Tasks"]} defaultValue={1}
+StreamRibbon	AI Native	Drive a braided stream from normalized output rate. Stop at zero when idle.	label="Throughput" value={67}
+HumanHandoff	AI Native	Pass a bright baton from a machine to a hand for a review preference.	label="Human review" defaultValue
+ElasticMenu	Physics	Stretch an elastic cord between three anchors to move through a small menu.	label="Destination" items={["Home", "Lab", "Me"]} defaultValue={1}
+MagneticCheckbox	Physics	Collect scattered magnetic filings into a check when precision mode is enabled.	label="Snap to grid"
+InkSwitch	Physics	Spread ink through a paper field for an expressive drawing preference.	label="Ink mode" defaultValue
+OrigamiUpload	Physics	Fold a sheet into a plane to request file selection. Pass your platform picker as onPress.	label="Choose file" onPress={()=>console.log("Choose")}
+GravityGrid	Physics	Repack nine weighted tiles to preview a layout selection.	label="Layout" items={["List", "Grid", "Stack"]} defaultValue={1}
+NewtonCounter	Physics	Transfer momentum between pendulums to count up or down within ten.	label="Impacts" defaultValue={5}
+SpringScale	Physics	Stretch a suspended coil and brass weight to set resistance.	label="Tension" defaultValue={36}
+DominoRun	Physics	Topple a line of colored dominoes to launch a sequence.	label="Run sequence" onPress={()=>console.log("Start")}
+PendulumTempo	Physics	Shorten a metronome arm to increase relative tempo.	label="Tempo" defaultValue={69}
+GyroLock	Physics	Align concentric gimbals to lock orientation in a viewer.	label="Lock rotation"
+PressureGauge	Physics	Point a needle at a calibrated dial for measured pressure.	label="Pressure" value={58}
+BouncePad	Physics	Compress a trampoline under a rebounding ball for replay.	label="Replay" onPress={()=>console.log("Bounce")}
+PetalPicker	Organic	Grow petals in three distinct stages to select a bloom.	label="Bloom" items={["Bud", "Open", "Full"]} defaultValue={1}
+FireflyJar	Organic	Gather fireflies into a jar to switch on a gentle night light.	label="Night light" defaultValue
+VineProgress	Organic	Uncurl a climbing vine with each percentage of completed work.	label="Growth" value={60}
+ButterflyFold	Organic	Open paired wings to reveal a single learning note.	label="Metamorphosis" detail="Wings expand after emergence."
+RipplePond	Organic	Drop a pebble and watch widening ripples for a quiet acknowledgement.	label="Send ripple" onPress={()=>console.log("Tap")}
+WindGrass	Organic	Bend a field of grass to control wind strength.	label="Wind" defaultValue={56}
+SeedCounter	Organic	Split a pod to count up to ten individual seeds.	label="Seeds" defaultValue={6}
+CoralFan	Organic	Vary the angle of a branching coral fan to set complexity.	label="Branching" defaultValue={68}
+JellyfishPulse	Organic	Map a live signal to trailing tentacles and a luminous bell.	label="Pulse strength" value={48}
+FeatherSwitch	Organic	Fold a feather around its spine to select quiet mode.	label="Quiet mode"
+TidalType	Typography	Replay a traveling wave across a short title for a water themed introduction.	label="Tidal title" text="TIDAL"
+SplitFlap	Typography	Flip mechanical letter tiles for a departure board or location name.	label="Departure" text="TOKYO"
+GravityType	Typography	Drop each letter onto a baseline at its own pace for a bold opening.	label="Title" text="DROP"
+OrbitType	Typography	Rotate characters around a seal for a compact maker mark.	label="Seal" text="ORBIT"
+RibbonType	Typography	Weave letters into a twisting print ribbon for a welcome.	label="Banner" text="HELLO"
+EchoType	Typography	Trail offset afterimages behind a short word for a sound related title.	label="Echo" text="ECHO"
+StencilType	Typography	Stamp individual blocks of type onto an industrial label.	label="Stamp" text="PRESS"
+ConstellationType	Typography	Connect letter stars to form a small constellation for a chapter title.	label="Signal" text="NOVA"
+HoloDeck	Spatial	Tilt a stack of projected planes to choose a viewing angle.	label="View" items={["Top", "Side", "Iso"]} defaultValue={1}
+TunnelZoom	Spatial	Move a vanishing point through a corridor of wire frames to adjust depth.	label="Depth" defaultValue={52}
+ParallaxAtlas	Spatial	Shift contour layers at different speeds to inspect an atlas.	label="Layer" items={["Sea", "Land", "Sky"]} defaultValue={1}
+CubeNavigator	Spatial	Rotate a wire cube to choose one of three named faces.	label="Face" items={["Front", "Side", "Top"]} defaultValue={1}
+StackElevator	Spatial	Raise a bright elevator through a ten story cutaway starting at ground level.	label="Floor" defaultValue={4}
+FoldSpace	Spatial	Unpack a cube into its flat net to reveal dimensions.	label="Dimensions" detail="24 × 18 × 12 cm"

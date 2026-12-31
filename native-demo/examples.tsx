@@ -15,6 +15,10 @@ import {
   Slider,
   Switch,
   Tabs,
+  DuskSwitch,
+  HorizonDial,
+  PrismSwitch,
+  AgentBloom,
   TextArea,
   PasswordInput,
   SearchInput,
@@ -111,6 +115,92 @@ import {
   SunButton,
   CodeButton,
   SearchButton,
+  MercuryDock,
+  GravitySlider,
+  FluidTabs,
+  CrystalCard,
+  WaterLens,
+  TideSwitch,
+  PrismMixer,
+  GlassHourglass,
+  DewCheckbox,
+  LavaLamp,
+  IceVault,
+  PearlStepper,
+  HaloPicker,
+  BottleGauge,
+  BubbleLaunch,
+  BlackHoleDelete,
+  PortalButton,
+  EclipseLoader,
+  PaperUniverse,
+  TimeTravelSlider,
+  FilmReel,
+  AuroraCurtain,
+  StarlightTicket,
+  SunsetScrubber,
+  CometSend,
+  CinemaShutter,
+  LighthouseBeacon,
+  TrainWindow,
+  HourOfRain,
+  RocketStage,
+  NeuralOrb,
+  AgentSwarm,
+  ContextGalaxy,
+  TokenGarden,
+  ReasoningLoom,
+  VoiceNebula,
+  MemoryReef,
+  ConfidenceHalo,
+  PromptForge,
+  GuardrailGate,
+  ModelCarousel,
+  InferencePulse,
+  CostOrbit,
+  RetrievalRadar,
+  CitationStack,
+  ToolChain,
+  TemperatureFlame,
+  EmbeddingMap,
+  StreamRibbon,
+  HumanHandoff,
+  ElasticMenu,
+  MagneticCheckbox,
+  InkSwitch,
+  OrigamiUpload,
+  GravityGrid,
+  NewtonCounter,
+  SpringScale,
+  DominoRun,
+  PendulumTempo,
+  GyroLock,
+  PressureGauge,
+  BouncePad,
+  PetalPicker,
+  FireflyJar,
+  VineProgress,
+  ButterflyFold,
+  RipplePond,
+  WindGrass,
+  SeedCounter,
+  CoralFan,
+  JellyfishPulse,
+  FeatherSwitch,
+  TidalType,
+  SplitFlap,
+  GravityType,
+  OrbitType,
+  RibbonType,
+  EchoType,
+  StencilType,
+  ConstellationType,
+  HoloDeck,
+  TunnelZoom,
+  ParallaxAtlas,
+  CubeNavigator,
+  StackElevator,
+  FoldSpace,
 } from "@thepscreator/rivet-ui/native";
 export const examples = {
   Accordion: function AccordionDemo() {
@@ -179,6 +269,35 @@ export const examples = {
     const [value, set] = React.useState(0);
     return (
       <Tabs items={["Activity", "Settings"]} value={value} onChange={set} />
+    );
+  },
+  DuskSwitch: function DuskSwitchDemo() {
+    return (
+      <DuskSwitch
+        label="Dark mode"
+        onValueChange={(dark) => console.log(dark ? "Night" : "Day")}
+      />
+    );
+  },
+  HorizonDial: function HorizonDialDemo() {
+    return <HorizonDial label="Creativity" defaultValue={68} />;
+  },
+  PrismSwitch: function PrismSwitchDemo() {
+    return (
+      <PrismSwitch
+        label="Work mode"
+        items={["Ask", "Plan", "Build"]}
+        defaultValue={1}
+      />
+    );
+  },
+  AgentBloom: function AgentBloomDemo() {
+    return (
+      <AgentBloom
+        label="Sketching"
+        status="working"
+        detail="Exploring three layouts for the cover."
+      />
     );
   },
   TextArea: function TextAreaDemo() {
@@ -707,5 +826,400 @@ export const examples = {
     return (
       <SearchButton label="Search" onPress={() => console.log("Search")} />
     );
+  },
+  MercuryDock: function MercuryDockDemo() {
+    return (
+      <MercuryDock
+        label="Workspace"
+        items={["Mail", "Files", "Notes"]}
+        defaultValue={1}
+      />
+    );
+  },
+  GravitySlider: function GravitySliderDemo() {
+    return <GravitySlider label="Pull" defaultValue={46} />;
+  },
+  FluidTabs: function FluidTabsDemo() {
+    return (
+      <FluidTabs
+        label="Library"
+        items={["All", "Saved", "New"]}
+        defaultValue={1}
+      />
+    );
+  },
+  CrystalCard: function CrystalCardDemo() {
+    return (
+      <CrystalCard label="Obsidian" detail="Volcanic glass · specimen 07" />
+    );
+  },
+  WaterLens: function WaterLensDemo() {
+    return <WaterLens label="Magnification" defaultValue={62} />;
+  },
+  TideSwitch: function TideSwitchDemo() {
+    return <TideSwitch label="Deep focus" />;
+  },
+  PrismMixer: function PrismMixerDemo() {
+    return <PrismMixer label="Warmth" defaultValue={38} />;
+  },
+  GlassHourglass: function GlassHourglassDemo() {
+    return <GlassHourglass label="Time elapsed" value={57} />;
+  },
+  DewCheckbox: function DewCheckboxDemo() {
+    return <DewCheckbox label="Keep a copy" defaultValue />;
+  },
+  LavaLamp: function LavaLampDemo() {
+    return <LavaLamp label="Ambient light" defaultValue />;
+  },
+  IceVault: function IceVaultDemo() {
+    return (
+      <IceVault
+        label="Access policy"
+        detail="Only invited editors can open this board."
+      />
+    );
+  },
+  PearlStepper: function PearlStepperDemo() {
+    return <PearlStepper label="Pearls" defaultValue={4} />;
+  },
+  HaloPicker: function HaloPickerDemo() {
+    return (
+      <HaloPicker
+        label="Finish"
+        items={["Opal", "Amber", "Jade"]}
+        defaultValue={1}
+      />
+    );
+  },
+  BottleGauge: function BottleGaugeDemo() {
+    return <BottleGauge label="Reservoir" value={72} />;
+  },
+  BubbleLaunch: function BubbleLaunchDemo() {
+    return (
+      <BubbleLaunch label="Release" onPress={() => console.log("Launch")} />
+    );
+  },
+  BlackHoleDelete: function BlackHoleDeleteDemo() {
+    return (
+      <BlackHoleDelete
+        label="Discard draft"
+        onPress={() => console.log("Discard")}
+      />
+    );
+  },
+  PortalButton: function PortalButtonDemo() {
+    return (
+      <PortalButton label="Enter studio" onPress={() => console.log("Enter")} />
+    );
+  },
+  EclipseLoader: function EclipseLoaderDemo() {
+    return <EclipseLoader label="Rendering" value={68} />;
+  },
+  PaperUniverse: function PaperUniverseDemo() {
+    return (
+      <PaperUniverse
+        label="Field notes"
+        detail="A paper city rises along the river."
+      />
+    );
+  },
+  TimeTravelSlider: function TimeTravelSliderDemo() {
+    return <TimeTravelSlider label="Season" defaultValue={42} />;
+  },
+  FilmReel: function FilmReelDemo() {
+    return <FilmReel label="Frame" defaultValue={3} />;
+  },
+  AuroraCurtain: function AuroraCurtainDemo() {
+    return <AuroraCurtain label="Polar lights" defaultValue />;
+  },
+  StarlightTicket: function StarlightTicketDemo() {
+    return (
+      <StarlightTicket label="Admit one" detail="Row G · Seat 14 · Screen 3" />
+    );
+  },
+  SunsetScrubber: function SunsetScrubberDemo() {
+    return <SunsetScrubber label="Daylight" defaultValue={74} />;
+  },
+  CometSend: function CometSendDemo() {
+    return <CometSend label="Transmit" onPress={() => console.log("Send")} />;
+  },
+  CinemaShutter: function CinemaShutterDemo() {
+    return <CinemaShutter label="Blind preview" />;
+  },
+  LighthouseBeacon: function LighthouseBeaconDemo() {
+    return <LighthouseBeacon label="Broadcast" defaultValue />;
+  },
+  TrainWindow: function TrainWindowDemo() {
+    return (
+      <TrainWindow
+        label="Route"
+        items={["Coast", "Valley", "City"]}
+        defaultValue={1}
+      />
+    );
+  },
+  HourOfRain: function HourOfRainDemo() {
+    return <HourOfRain label="Rainfall" defaultValue={58} />;
+  },
+  RocketStage: function RocketStageDemo() {
+    return <RocketStage label="Ascent" value={35} />;
+  },
+  NeuralOrb: function NeuralOrbDemo() {
+    return <NeuralOrb label="Agent activity" value={56} />;
+  },
+  AgentSwarm: function AgentSwarmDemo() {
+    return (
+      <AgentSwarm
+        label="Active agent"
+        items={["Plan", "Code", "Test"]}
+        defaultValue={1}
+      />
+    );
+  },
+  ContextGalaxy: function ContextGalaxyDemo() {
+    return (
+      <ContextGalaxy
+        label="Source"
+        items={["Brief", "Docs", "Code"]}
+        defaultValue={1}
+      />
+    );
+  },
+  TokenGarden: function TokenGardenDemo() {
+    return <TokenGarden label="Context used" value={63} />;
+  },
+  ReasoningLoom: function ReasoningLoomDemo() {
+    return (
+      <ReasoningLoom
+        label="Workflow"
+        items={["Outline", "Draft", "Review"]}
+        completed={2}
+      />
+    );
+  },
+  VoiceNebula: function VoiceNebulaDemo() {
+    return <VoiceNebula label="Microphone level" value={73} />;
+  },
+  MemoryReef: function MemoryReefDemo() {
+    return <MemoryReef label="Remember preferences" />;
+  },
+  ConfidenceHalo: function ConfidenceHaloDemo() {
+    return <ConfidenceHalo label="Confidence" value={81} />;
+  },
+  PromptForge: function PromptForgeDemo() {
+    return (
+      <PromptForge label="Generate" onPress={() => console.log("Forge")} />
+    );
+  },
+  GuardrailGate: function GuardrailGateDemo() {
+    return <GuardrailGate label="Allow tool access" />;
+  },
+  ModelCarousel: function ModelCarouselDemo() {
+    return (
+      <ModelCarousel
+        label="Model"
+        items={["Fast", "Pro", "Local"]}
+        defaultValue={1}
+      />
+    );
+  },
+  InferencePulse: function InferencePulseDemo() {
+    return <InferencePulse label="Load" value={46} />;
+  },
+  CostOrbit: function CostOrbitDemo() {
+    return <CostOrbit label="Budget spent" value={39} />;
+  },
+  RetrievalRadar: function RetrievalRadarDemo() {
+    return (
+      <RetrievalRadar
+        label="Search scope"
+        items={["Local", "Team", "Web"]}
+        defaultValue={1}
+      />
+    );
+  },
+  CitationStack: function CitationStackDemo() {
+    return <CitationStack label="Source 03" detail="Field report · Page 16" />;
+  },
+  ToolChain: function ToolChainDemo() {
+    return (
+      <ToolChain
+        label="Tools"
+        items={["Fetch", "Parse", "Index"]}
+        completed={2}
+      />
+    );
+  },
+  TemperatureFlame: function TemperatureFlameDemo() {
+    return <TemperatureFlame label="Temperature" defaultValue={64} />;
+  },
+  EmbeddingMap: function EmbeddingMapDemo() {
+    return (
+      <EmbeddingMap
+        label="Cluster"
+        items={["Ideas", "Facts", "Tasks"]}
+        defaultValue={1}
+      />
+    );
+  },
+  StreamRibbon: function StreamRibbonDemo() {
+    return <StreamRibbon label="Throughput" value={67} />;
+  },
+  HumanHandoff: function HumanHandoffDemo() {
+    return <HumanHandoff label="Human review" defaultValue />;
+  },
+  ElasticMenu: function ElasticMenuDemo() {
+    return (
+      <ElasticMenu
+        label="Destination"
+        items={["Home", "Lab", "Me"]}
+        defaultValue={1}
+      />
+    );
+  },
+  MagneticCheckbox: function MagneticCheckboxDemo() {
+    return <MagneticCheckbox label="Snap to grid" />;
+  },
+  InkSwitch: function InkSwitchDemo() {
+    return <InkSwitch label="Ink mode" defaultValue />;
+  },
+  OrigamiUpload: function OrigamiUploadDemo() {
+    return (
+      <OrigamiUpload
+        label="Choose file"
+        onPress={() => console.log("Choose")}
+      />
+    );
+  },
+  GravityGrid: function GravityGridDemo() {
+    return (
+      <GravityGrid
+        label="Layout"
+        items={["List", "Grid", "Stack"]}
+        defaultValue={1}
+      />
+    );
+  },
+  NewtonCounter: function NewtonCounterDemo() {
+    return <NewtonCounter label="Impacts" defaultValue={5} />;
+  },
+  SpringScale: function SpringScaleDemo() {
+    return <SpringScale label="Tension" defaultValue={36} />;
+  },
+  DominoRun: function DominoRunDemo() {
+    return (
+      <DominoRun label="Run sequence" onPress={() => console.log("Start")} />
+    );
+  },
+  PendulumTempo: function PendulumTempoDemo() {
+    return <PendulumTempo label="Tempo" defaultValue={69} />;
+  },
+  GyroLock: function GyroLockDemo() {
+    return <GyroLock label="Lock rotation" />;
+  },
+  PressureGauge: function PressureGaugeDemo() {
+    return <PressureGauge label="Pressure" value={58} />;
+  },
+  BouncePad: function BouncePadDemo() {
+    return <BouncePad label="Replay" onPress={() => console.log("Bounce")} />;
+  },
+  PetalPicker: function PetalPickerDemo() {
+    return (
+      <PetalPicker
+        label="Bloom"
+        items={["Bud", "Open", "Full"]}
+        defaultValue={1}
+      />
+    );
+  },
+  FireflyJar: function FireflyJarDemo() {
+    return <FireflyJar label="Night light" defaultValue />;
+  },
+  VineProgress: function VineProgressDemo() {
+    return <VineProgress label="Growth" value={60} />;
+  },
+  ButterflyFold: function ButterflyFoldDemo() {
+    return (
+      <ButterflyFold
+        label="Metamorphosis"
+        detail="Wings expand after emergence."
+      />
+    );
+  },
+  RipplePond: function RipplePondDemo() {
+    return (
+      <RipplePond label="Send ripple" onPress={() => console.log("Tap")} />
+    );
+  },
+  WindGrass: function WindGrassDemo() {
+    return <WindGrass label="Wind" defaultValue={56} />;
+  },
+  SeedCounter: function SeedCounterDemo() {
+    return <SeedCounter label="Seeds" defaultValue={6} />;
+  },
+  CoralFan: function CoralFanDemo() {
+    return <CoralFan label="Branching" defaultValue={68} />;
+  },
+  JellyfishPulse: function JellyfishPulseDemo() {
+    return <JellyfishPulse label="Pulse strength" value={48} />;
+  },
+  FeatherSwitch: function FeatherSwitchDemo() {
+    return <FeatherSwitch label="Quiet mode" />;
+  },
+  TidalType: function TidalTypeDemo() {
+    return <TidalType label="Tidal title" text="TIDAL" />;
+  },
+  SplitFlap: function SplitFlapDemo() {
+    return <SplitFlap label="Departure" text="TOKYO" />;
+  },
+  GravityType: function GravityTypeDemo() {
+    return <GravityType label="Title" text="DROP" />;
+  },
+  OrbitType: function OrbitTypeDemo() {
+    return <OrbitType label="Seal" text="ORBIT" />;
+  },
+  RibbonType: function RibbonTypeDemo() {
+    return <RibbonType label="Banner" text="HELLO" />;
+  },
+  EchoType: function EchoTypeDemo() {
+    return <EchoType label="Echo" text="ECHO" />;
+  },
+  StencilType: function StencilTypeDemo() {
+    return <StencilType label="Stamp" text="PRESS" />;
+  },
+  ConstellationType: function ConstellationTypeDemo() {
+    return <ConstellationType label="Signal" text="NOVA" />;
+  },
+  HoloDeck: function HoloDeckDemo() {
+    return (
+      <HoloDeck label="View" items={["Top", "Side", "Iso"]} defaultValue={1} />
+    );
+  },
+  TunnelZoom: function TunnelZoomDemo() {
+    return <TunnelZoom label="Depth" defaultValue={52} />;
+  },
+  ParallaxAtlas: function ParallaxAtlasDemo() {
+    return (
+      <ParallaxAtlas
+        label="Layer"
+        items={["Sea", "Land", "Sky"]}
+        defaultValue={1}
+      />
+    );
+  },
+  CubeNavigator: function CubeNavigatorDemo() {
+    return (
+      <CubeNavigator
+        label="Face"
+        items={["Front", "Side", "Top"]}
+        defaultValue={1}
+      />
+    );
+  },
+  StackElevator: function StackElevatorDemo() {
+    return <StackElevator label="Floor" defaultValue={4} />;
+  },
+  FoldSpace: function FoldSpaceDemo() {
+    return <FoldSpace label="Dimensions" detail="24 × 18 × 12 cm" />;
   },
 };

@@ -101,7 +101,7 @@ Omit the final tsx argument for JSON with the import, stylesheet, props and exam
 
 ## Shared catalog
 
-All 110 components are available in both entry points. The original 14 controls in the table above follow platform conventions. The following 96 additions share their prop contracts across targets.
+All 200 components are available in both entry points. The original 14 controls in the table above follow platform conventions. The following 186 additions share their prop contracts across targets.
 
 | Group | Components |
 | --- | --- |
@@ -112,6 +112,14 @@ All 110 components are available in both entry points. The original 14 controls 
 | Data | AvatarGroup, Stat, ListItem, Timeline, DataTable, CodeBlock, Shortcut, Quote, BarChart, FilterList, Poll, FlashcardDeck, SortableTable, PagedList, Stopwatch, ReorderList |
 | Motion | LikeButton, BookmarkButton, NotificationBell, FlipCard, RevealText, PulseButton, TiltCard, SpotlightCard, MagneticButton, ReactionBar |
 | Kinetic | Typewriter, ScrambleText, NumberTicker, StaggerText, RotatingText |
+| Liquid Glass | MercuryDock, GravitySlider, FluidTabs, CrystalCard, WaterLens, TideSwitch, PrismMixer, GlassHourglass, DewCheckbox, LavaLamp, IceVault, PearlStepper, HaloPicker, BottleGauge, BubbleLaunch |
+| Cinematic | BlackHoleDelete, PortalButton, EclipseLoader, PaperUniverse, TimeTravelSlider, FilmReel, AuroraCurtain, StarlightTicket, SunsetScrubber, CometSend, CinemaShutter, LighthouseBeacon, TrainWindow, HourOfRain, RocketStage |
+| AI Native | NeuralOrb, AgentSwarm, ContextGalaxy, TokenGarden, ReasoningLoom, VoiceNebula, MemoryReef, ConfidenceHalo, PromptForge, GuardrailGate, ModelCarousel, InferencePulse, CostOrbit, RetrievalRadar, CitationStack, ToolChain, TemperatureFlame, EmbeddingMap, StreamRibbon, HumanHandoff |
+| Physics | ElasticMenu, MagneticCheckbox, InkSwitch, OrigamiUpload, GravityGrid, NewtonCounter, SpringScale, DominoRun, PendulumTempo, GyroLock, PressureGauge, BouncePad |
+| Organic | PetalPicker, FireflyJar, VineProgress, ButterflyFold, RipplePond, WindGrass, SeedCounter, CoralFan, JellyfishPulse, FeatherSwitch |
+| Typography | TidalType, SplitFlap, GravityType, OrbitType, RibbonType, EchoType, StencilType, ConstellationType |
+| Spatial | HoloDeck, TunnelZoom, ParallaxAtlas, CubeNavigator, StackElevator, FoldSpace |
+| Optics | DuskSwitch, HorizonDial, PrismSwitch, AgentBloom |
 | Scenes | OrbitCard, Waveform, ConfettiBurst, RadarSweep, HelixCard, RippleField, CardFan, MeteorShower, PixelGrid, Aperture |
 | Icons | DownloadButton, UploadButton, SendButton, RefreshButton, TrashButton, CartButton, SparkButton, MailButton, ChartButton, SunButton, CodeButton, SearchButton |
 
@@ -145,3 +153,20 @@ export default function Review() {
 ```
 
 For native Checkbox, Switch and Slider, pass value and onValueChange. Native Select and Tabs take items, value and onChange. Native Dialog takes title, visible and onClose. Native Progress needs a label and value. See the CLI for per-component examples.
+
+### Optics
+
+Use DuskSwitch as a controlled theme selector. Pass the current dark-mode boolean as `value` and the app's theme setter as `onValueChange`. Tap or drag the sky. The web switch supports Space and Enter. A drag previews the change until release.
+
+HorizonDial emits whole numbers from 0 to 100. Convert the result to your model's supported range. PrismSwitch takes three short labels and returns their zero-based index. Drive AgentBloom with actual `idle`, `working`, `waiting`, `complete` or `error` events. Its boolean value controls whether the public summary is expanded. Keep private reasoning and credentials out of that summary.
+
+Web uses canvas, SVG and CSS. React Native uses layered views and Animated with simplified scenery. Motion follows the device's reduced-motion setting.
+
+### Illustrated controls in 0.4.0
+
+Use one expressive control for the most important interaction on a screen. Pair it with simple text and standard controls. The seven collections share motion preferences and typed props on both platforms. Web draws the artwork on canvas while native renders it with views and text. Native gradients and curves are simplified. Each scene rests between interactions and respects reduced motion.
+
+- Use a zero-based index for three choices. Supply three short labels via `items`. Step counters cover 0–10. Sliders and read-only meters cover 0–100.
+- Set `completed` to the count of finished steps, from 0 to 3. Use real measurements for the AI Native signals. For example, pass `Math.round(100 * used / capacity)` to TokenGarden when capacity is positive.
+- Connect `onPress` to your actual action. OrigamiUpload requests your file picker. BlackHoleDelete needs your confirmation or undo logic. Neither performs file operations by itself.
+- For illustrated typography, use short display copy up to 16 characters. Press to replay the animation. Keep longer text in a selectable heading nearby.

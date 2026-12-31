@@ -4,7 +4,7 @@ const catalog = JSON.parse(readFileSync("../ui/catalog.json", "utf8"));
 if (
   catalog.package !== "@thepscreator/rivet-ui" ||
   !/^\d+\.\d+\.\d+$/.test(catalog.version) ||
-  catalog.components.length < 110
+  catalog.components.length < 200
 )
   throw Error("Generate Rivet UI before packing");
 copyFileSync("../ui/catalog.json", "dist/catalog.json");
