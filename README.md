@@ -20,11 +20,11 @@ npm install @thepscreator/rivet-ui
 
 [Package on npm](https://www.npmjs.com/package/@thepscreator/rivet-ui) · [Integration guide](ui/README.md) · [Live examples](https://rivetui.pratham.si/components/)
 
-## Download the original 0.2.0 archive
+## Download the 0.4.0 archive
 
 ```sh
-curl -fLO https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.2.0.tgz
-npm install ./rivet-ui-0.2.0.tgz
+curl -fLO https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.4.0.tgz
+npm install ./rivet-ui-0.4.0.tgz
 ```
 
 Use the [web and native examples](https://rivetui.pratham.si/docs/installation/) or run `npx --no-install rivet-ui Rating native tsx` to print a complete example.
@@ -109,10 +109,14 @@ The [production site](https://rivetui.pratham.si/) serves the versioned archive,
 
 The docs build renders the homepage, gallery, guides and every component as HTML. It writes [sitemap.xml](https://rivetui.pratham.si/sitemap.xml) from the same routes. Legacy hash links remain supported.
 
-Run `npm run build` to create the production site in docs/dist and the scoped npm archive in the workspace root. The staging script copies the same bytes to docs/dist. Deploy only docs/dist to the `thepscreator-rivet-ui` project.
+Run `npm run build` to create the production site and the versioned UI archive in docs/dist. Deploy only docs/dist to the `thepscreator-rivet-ui` project.
 
-The [release workflow](.github/workflows/release.yml) tests pushes to main, pull requests, and version tags. Publishing runs only on a tag matching the package version. npm trusted publishing is configured for the GitHub repository `thepscreator/rivet-ui`, workflow `release.yml`, environment `npm`. No npm token is stored in GitHub.
+The [release workflow](.github/workflows/release.yml) tests pushes to main, pull requests, and version tags. UI publication runs only on a tag matching the package version. npm trusted publishing is configured for the GitHub repository `thepscreator/rivet-ui`, workflow `release.yml`, environment `npm`. No npm token is stored in GitHub.
 
+
+### Local MCP package release
+
+The UI package and the local MCP package have separate npm permissions. For the local MCP package, first verify the UI version is downloadable. From the repository root run `npm run generate`, then from mcp run `RIVET_INSTALL_TEST=1 npm test` and `npm pack`. Check the archive version and contents before publishing that archive with npm and completing the browser approval. Verify a clean install from npm before announcing the version. The [registry workflow](.github/workflows/publish-mcp.yml) updates the hosted listing separately.
 
 ### Hosted MCP deployment
 
