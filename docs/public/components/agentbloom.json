@@ -1,7 +1,7 @@
 {
   "name": "AgentBloom",
   "group": "Optics",
-  "description": "Show actual agent status as a shifting flower. Press to inspect a public progress summary. Bind status to real task events and use value for expanded state.",
+  "description": "Show actual agent status as a shifting flower. Press to inspect a public progress summary. Bind status to real task events, progress to measured completion from 0 to 100 and value to expanded state.",
   "web": {
     "import": "@thepscreator/rivet-ui",
     "props": {
@@ -9,6 +9,10 @@
         "type": "string",
         "required": true
       },
+      "progress": {
+        "type": "number | undefined",
+        "required": false
+      },
       "status": {
         "type": "\"idle\" | \"working\" | \"waiting\" | \"complete\" | \"error\"",
         "required": true
@@ -34,8 +38,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { AgentBloom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <AgentBloom\n      label=\"Sketching\"\n      status=\"working\"\n      detail=\"Exploring three layouts for the cover.\"\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { AgentBloom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <AgentBloom\n      label=\"Sketching\"\n      status=\"working\"\n      detail=\"Exploring three layouts for the cover.\"\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, AgentBloom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <AgentBloom\n        status={v === 3 ? \"complete\" : v ? \"working\" : \"idle\"}\n        label=\"Review\"\n        progress={(100 * v) / 3}\n        detail={v + \" of 3 checks\"}\n      />\n      <Button\n        disabled={false}\n        onClick={() => {\n          set((v + 1) % 4);\n        }}\n      >\n        {[\"Check spelling\", \"Check links\", \"Check credits\", \"Reset\"][v]}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { AgentBloomTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Inspect a three step review",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -43,6 +50,10 @@
         "type": "string",
         "required": true
       },
+      "progress": {
+        "type": "number | undefined",
+        "required": false
+      },
       "status": {
         "type": "\"idle\" | \"working\" | \"waiting\" | \"complete\" | \"error\"",
         "required": true
@@ -68,6 +79,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { AgentBloom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <AgentBloom\n      label=\"Sketching\"\n      status=\"working\"\n      detail=\"Exploring three layouts for the cover.\"\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { AgentBloom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <AgentBloom\n      label=\"Sketching\"\n      status=\"working\"\n      detail=\"Exploring three layouts for the cover.\"\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, AgentBloom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <AgentBloom\n        status={v === 3 ? \"complete\" : v ? \"working\" : \"idle\"}\n        label=\"Review\"\n        progress={(100 * v) / 3}\n        detail={v + \" of 3 checks\"}\n      />\n      <Button\n        disabled={false}\n        onPress={() => {\n          set((v + 1) % 4);\n        }}\n      >\n        {[\"Check spelling\", \"Check links\", \"Check credits\", \"Reset\"][v]}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { AgentBloomTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

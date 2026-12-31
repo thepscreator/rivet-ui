@@ -22,8 +22,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { ChartButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ChartButton label=\"Analytics\" onPress={() => console.log(\"Analytics\")} />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ChartButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ChartButton label=\"Analytics\" onPress={() => console.log(\"Analytics\")} />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { BarChart, ChartButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <ChartButton\n        label=\"Toggle metric\"\n        onPress={() => {\n          set(!v);\n        }}\n      />\n      <BarChart\n        data={[3, 6, 5].map((n, i) => ({\n          label: [\"Mon\", \"Tue\", \"Wed\"][i],\n          amount: n * (v ? 18 : 1),\n        }))}\n      />\n      <span>{v ? \"Revenue in USD\" : \"Orders\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { ChartButtonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Switch analytics between orders and revenue",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { ChartButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ChartButton label=\"Analytics\" onPress={() => console.log(\"Analytics\")} />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { ChartButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ChartButton label=\"Analytics\" onPress={() => console.log(\"Analytics\")} />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { BarChart, ChartButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <ChartButton\n        label=\"Toggle metric\"\n        onPress={() => {\n          set(!v);\n        }}\n      />\n      <BarChart\n        data={[3, 6, 5].map((n, i) => ({\n          label: [\"Mon\", \"Tue\", \"Wed\"][i],\n          amount: n * (v ? 18 : 1),\n        }))}\n      />\n      <Text>{v ? \"Revenue in USD\" : \"Orders\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { ChartButtonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

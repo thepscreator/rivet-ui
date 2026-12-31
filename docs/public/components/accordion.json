@@ -42,8 +42,11 @@
         "required": true
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Accordion } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Accordion summary=\"Getting started\">Install Rivet UI.</Accordion>;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Accordion } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Accordion summary=\"Getting started\">Install Rivet UI.</Accordion>;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Accordion, Toggle } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Toggle label=\"Express delivery\" value={v} onValueChange={set} />\n      <Accordion summary=\"Delivery window\">\n        {v ? \"Express · 1 day · $12\" : \"Standard · 5 days · Free\"}\n      </Accordion>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { AccordionTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Check shipping terms before choosing delivery",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -60,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Accordion } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Accordion summary=\"Getting started\">Install Rivet UI.</Accordion>;\n}\n"
+    "example": "import React from \"react\";\nimport { Accordion } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Accordion summary=\"Getting started\">Install Rivet UI.</Accordion>;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Accordion, Toggle } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Toggle label=\"Express delivery\" value={v} onValueChange={set} />\n      <Accordion summary=\"Delivery window\">\n        {v ? \"Express · 1 day · $12\" : \"Standard · 5 days · Free\"}\n      </Accordion>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { AccordionTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -22,8 +22,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { ConfettiBurst } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ConfettiBurst label=\"Celebrate\" onPress={() => console.log(\"Celebrate\")} />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ConfettiBurst } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ConfettiBurst label=\"Celebrate\" onPress={() => console.log(\"Celebrate\")} />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Badge, ConfettiBurst } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <ConfettiBurst\n        label=\"Claim medal\"\n        onPress={() => {\n          set(Math.min(3, v + 1));\n        }}\n      />\n      <Badge>{[\"Beginner\", \"Bronze\", \"Silver\", \"Gold\"][v]}</Badge>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { ConfettiBurstTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Award a milestone badge",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { ConfettiBurst } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ConfettiBurst label=\"Celebrate\" onPress={() => console.log(\"Celebrate\")} />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { ConfettiBurst } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ConfettiBurst label=\"Celebrate\" onPress={() => console.log(\"Celebrate\")} />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Badge, ConfettiBurst } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <ConfettiBurst\n        label=\"Claim medal\"\n        onPress={() => {\n          set(Math.min(3, v + 1));\n        }}\n      />\n      <Badge>{[\"Beginner\", \"Bronze\", \"Silver\", \"Gold\"][v]}</Badge>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { ConfettiBurstTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -51,13 +51,19 @@ pub fn emit(src: &mut String, metadata: &mut String) {
             }
             "type" => {
                 write!(attrs, " text={sample:?}").unwrap();
-                ("text:string;disabled?:boolean", "", "0")
+                ("text:string;disabled?:boolean;onReplay?:()=>void", "", "0")
             }
             "reveal" => {
                 write!(attrs, " detail={sample:?}").unwrap();
                 ("detail:string", "boolean", "false")
             }
             _ => panic!("unknown instrument {kind}"),
+        };
+        let props = match *kind {
+            "slide" | "step" | "meter" | "level" => format!("{props};valueText?:string")
+                .trim_start_matches(';')
+                .to_owned(),
+            _ => props.to_owned(),
         };
         writeln!(metadata, "{name}\t{group}\t{description}\t{attrs}").unwrap();
         let control = if ty.is_empty() {

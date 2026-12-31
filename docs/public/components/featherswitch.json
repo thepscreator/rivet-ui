@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { FeatherSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FeatherSwitch label=\"Quiet mode\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { FeatherSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FeatherSwitch label=\"Quiet mode\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Badge, Quote, FeatherSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <FeatherSwitch label=\"Quiet mode\" value={v} onValueChange={set} />\n      {!v && <Badge>12 replies</Badge>}\n      <Quote text=\"The path ran down to the sea.\" author=\"Field journal\" />\n    </div>\n  );\n}\n",
+    "recipeImport": "import { FeatherSwitchTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Hide distracting counters while reading",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { FeatherSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FeatherSwitch label=\"Quiet mode\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { FeatherSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FeatherSwitch label=\"Quiet mode\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Badge, Quote, FeatherSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <FeatherSwitch label=\"Quiet mode\" value={v} onValueChange={set} />\n      {!v && <Badge>12 replies</Badge>}\n      <Quote text=\"The path ran down to the sea.\" author=\"Field journal\" />\n    </View>\n  );\n}\n",
+    "recipeImport": "import { FeatherSwitchTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

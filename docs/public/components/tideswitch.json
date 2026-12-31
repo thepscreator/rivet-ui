@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { TideSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TideSwitch label=\"Deep focus\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { TideSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TideSwitch label=\"Deep focus\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Badge, Input, TideSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [text, write] = React.useState(\"\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <TideSwitch label=\"Deep focus\" value={v} onValueChange={set} />\n      <Input\n        aria-label=\"Draft\"\n        placeholder=\"Draft\"\n        value={text}\n        onChange={(e) => write(e.currentTarget.value)}\n      />\n      {!v && <Badge>2 new comments</Badge>}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { TideSwitchTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Hide notifications during a writing session",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { TideSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TideSwitch label=\"Deep focus\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { TideSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TideSwitch label=\"Deep focus\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Badge, Input, TideSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [text, write] = React.useState(\"\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <TideSwitch label=\"Deep focus\" value={v} onValueChange={set} />\n      <Input\n        accessibilityLabel=\"Draft\"\n        placeholder=\"Draft\"\n        value={text}\n        onChangeText={write}\n      />\n      {!v && <Badge>2 new comments</Badge>}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { TideSwitchTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -8,18 +8,31 @@
       "seconds": {
         "type": "number",
         "required": true
+      },
+      "onComplete": {
+        "type": "(() => void) | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Countdown } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Countdown seconds={30} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Countdown } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Countdown seconds={30} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, Countdown } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <span>{v ? \"Answer · 144\" : \"12 × 12\"}</span>\n      {v ? (\n        <Button\n          disabled={false}\n          onClick={() => {\n            set(false);\n          }}\n        >\n          {\"Try again\"}\n        </Button>\n      ) : (\n        <Countdown seconds={5} onComplete={() => set(true)} />\n      )}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { CountdownTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Reveal a timed challenge answer",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
       "seconds": {
         "type": "number",
         "required": true
+      },
+      "onComplete": {
+        "type": "(() => void) | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Countdown } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Countdown seconds={30} />;\n}\n"
+    "example": "import React from \"react\";\nimport { Countdown } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Countdown seconds={30} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, Countdown } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Text>{v ? \"Answer · 144\" : \"12 × 12\"}</Text>\n      {v ? (\n        <Button\n          disabled={false}\n          onPress={() => {\n            set(false);\n          }}\n        >\n          {\"Try again\"}\n        </Button>\n      ) : (\n        <Countdown seconds={5} onComplete={() => set(true)} />\n      )}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { CountdownTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from "react";
 export type Art = (pen: Pen, t: number, motion: number, text: string) => void;
 export interface Input {
   label: string;
+  valueText?: string;
+  onReplay?: () => void;
   value?: number;
   disabled?: boolean;
   items?: readonly string[];
@@ -63,7 +65,7 @@ export function model(p: Input) {
                 : v
                   ? "On"
                   : "Off";
-  return { k, max, v, t: v / max, read, action, caption };
+  return { k, max, v, t: v / max, read, action, caption: p.valueText ?? caption };
 }
 // A normalized drawing space shared by the canvas and native views.
 // All coordinates use centers. Angles are in radians.
@@ -220,7 +222,8 @@ export function useFilm(
     if (p.disabled) return;
     if (action) {
       replay((x) => x + 1);
-      p.onPress?.();
+      if (p.kind === "type") p.onReplay?.();
+      else p.onPress?.();
     } else p.change?.(+!t);
   };
 }

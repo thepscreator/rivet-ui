@@ -30,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { SeekBar } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SeekBar duration={180} label=\"Audio position\" defaultValue={42} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { SeekBar } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SeekBar duration={180} label=\"Audio position\" defaultValue={42} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { SeekBar } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(42);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <SeekBar\n        duration={180}\n        label=\"Audio position\"\n        value={v}\n        onValueChange={set}\n      />\n      <span>\n        {[\"Opening credits\", \"Scene one\", \"Finale\", \"End\"][Math.floor(v / 60)]}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { SeekBarTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Scrub through chapter captions",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -60,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { SeekBar } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SeekBar duration={180} label=\"Audio position\" defaultValue={42} />;\n}\n"
+    "example": "import React from \"react\";\nimport { SeekBar } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SeekBar duration={180} label=\"Audio position\" defaultValue={42} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { SeekBar } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(42);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <SeekBar\n        duration={180}\n        label=\"Audio position\"\n        value={v}\n        onValueChange={set}\n      />\n      <Text>\n        {[\"Opening credits\", \"Scene one\", \"Finale\", \"End\"][Math.floor(v / 60)]}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { SeekBarTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

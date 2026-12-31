@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { BookmarkButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <BookmarkButton label=\"Save\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { BookmarkButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <BookmarkButton label=\"Save\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { BookmarkButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <BookmarkButton label=\"Save\" value={v} onValueChange={set} />\n      <span>{v ? \"Saved · The quiet city\" : \"Reading queue empty\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { BookmarkButtonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Add an article to a reading queue",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { BookmarkButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <BookmarkButton label=\"Save\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { BookmarkButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <BookmarkButton label=\"Save\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { BookmarkButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <BookmarkButton label=\"Save\" value={v} onValueChange={set} />\n      <Text>{v ? \"Saved · The quiet city\" : \"Reading queue empty\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { BookmarkButtonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

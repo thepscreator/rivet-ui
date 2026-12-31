@@ -9,6 +9,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -26,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { HourOfRain } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HourOfRain label=\"Rainfall\" defaultValue={58} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { HourOfRain } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HourOfRain label=\"Rainfall\" defaultValue={58} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { HourOfRain } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(58);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <HourOfRain\n        label=\"Rainfall\"\n        value={v}\n        onValueChange={set}\n        valueText={v + \" mm\"}\n      />\n      <span>{v * 10 + \" litres before losses\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { HourOfRainTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Calculate rainfall collected on a 10 m² roof",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -35,6 +42,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -52,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { HourOfRain } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HourOfRain label=\"Rainfall\" defaultValue={58} />;\n}\n"
+    "example": "import React from \"react\";\nimport { HourOfRain } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HourOfRain label=\"Rainfall\" defaultValue={58} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { HourOfRain } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(58);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <HourOfRain\n        label=\"Rainfall\"\n        value={v}\n        onValueChange={set}\n        valueText={v + \" mm\"}\n      />\n      <Text>{v * 10 + \" litres before losses\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { HourOfRainTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

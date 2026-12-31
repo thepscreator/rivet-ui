@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { FilterList } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FilterList items={[\"Design\", \"Build\", \"Deploy\"]} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { FilterList } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FilterList items={[\"Design\", \"Build\", \"Deploy\"]} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { FilterList } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <FilterList\n        items={[\"Design\", \"Build\", \"Deploy\"]}\n        value={v}\n        onValueChange={set}\n      />\n      <span>\n        {[\"Design\", \"Build\", \"Deploy\"].some(\n          (x) => x.toLowerCase() === v.toLowerCase(),\n        )\n          ? \"Exact match\"\n          : \"Type a full phase name\"}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { FilterListTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Count matching project phases",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { FilterList } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FilterList items={[\"Design\", \"Build\", \"Deploy\"]} />;\n}\n"
+    "example": "import React from \"react\";\nimport { FilterList } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FilterList items={[\"Design\", \"Build\", \"Deploy\"]} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { FilterList } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <FilterList\n        items={[\"Design\", \"Build\", \"Deploy\"]}\n        value={v}\n        onValueChange={set}\n      />\n      <Text>\n        {[\"Design\", \"Build\", \"Deploy\"].some(\n          (x) => x.toLowerCase() === v.toLowerCase(),\n        )\n          ? \"Exact match\"\n          : \"Type a full phase name\"}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { FilterListTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

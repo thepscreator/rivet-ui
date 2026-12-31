@@ -30,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { CitationStack } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <CitationStack label=\"Source 03\" detail=\"Field report · Page 16\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { CitationStack } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <CitationStack label=\"Source 03\" detail=\"Field report · Page 16\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Quote, CitationStack } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <CitationStack\n        label=\"Source 03\"\n        detail=\"Field report · Page 16\"\n        value={v}\n        onValueChange={set}\n      />\n      {v && (\n        <Quote\n          text=\"Ice retreated by early June.\"\n          author=\"Sample field report\"\n        />\n      )}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { CitationStackTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Inspect a sample source and supporting excerpt",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -60,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { CitationStack } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <CitationStack label=\"Source 03\" detail=\"Field report · Page 16\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { CitationStack } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <CitationStack label=\"Source 03\" detail=\"Field report · Page 16\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Quote, CitationStack } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <CitationStack\n        label=\"Source 03\"\n        detail=\"Field report · Page 16\"\n        value={v}\n        onValueChange={set}\n      />\n      {v && (\n        <Quote\n          text=\"Ice retreated by early June.\"\n          author=\"Sample field report\"\n        />\n      )}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { CitationStackTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

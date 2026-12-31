@@ -12,10 +12,17 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { NeuralOrb } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <NeuralOrb label=\"Agent activity\" value={56} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { NeuralOrb } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <NeuralOrb label=\"Agent activity\" value={56} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, NeuralOrb } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(2);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <NeuralOrb\n        label=\"Sample workers\"\n        value={(100 * v) / 8}\n        valueText={v + \" / 8 busy\"}\n      />\n      <Button\n        disabled={v >= 8}\n        onClick={() => {\n          set(Math.min(8, v + 1));\n        }}\n      >\n        {\"Add job\"}\n      </Button>\n      <Button\n        disabled={v === 0}\n        onClick={() => {\n          set(Math.max(0, v - 1));\n        }}\n      >\n        {\"Finish job\"}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { NeuralOrbTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Inspect a simulated worker pool",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -26,8 +33,14 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { NeuralOrb } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <NeuralOrb label=\"Agent activity\" value={56} />;\n}\n"
+    "example": "import React from \"react\";\nimport { NeuralOrb } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <NeuralOrb label=\"Agent activity\" value={56} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, NeuralOrb } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(2);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <NeuralOrb\n        label=\"Sample workers\"\n        value={(100 * v) / 8}\n        valueText={v + \" / 8 busy\"}\n      />\n      <Button\n        disabled={v >= 8}\n        onPress={() => {\n          set(Math.min(8, v + 1));\n        }}\n      >\n        {\"Add job\"}\n      </Button>\n      <Button\n        disabled={v === 0}\n        onPress={() => {\n          set(Math.max(0, v - 1));\n        }}\n      >\n        {\"Finish job\"}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { NeuralOrbTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

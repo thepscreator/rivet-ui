@@ -14,8 +14,11 @@
         "required": true
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { CommandPalette } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <CommandPalette\n      items={[\"Design\", \"Build\", \"Deploy\"]}\n      onRun={(command) => console.log(command)}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { CommandPalette } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <CommandPalette\n      items={[\"Design\", \"Build\", \"Deploy\"]}\n      onRun={(command) => console.log(command)}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Input, CommandPalette } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"Hello world\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        aria-label=\"Draft\"\n        placeholder=\"Draft\"\n        value={v}\n        onChange={(e) => set(e.currentTarget.value)}\n      />\n      <CommandPalette\n        items={[\"Uppercase\", \"Lowercase\", \"Reverse\"]}\n        onRun={(x) =>\n          set(\n            x === \"Reverse\"\n              ? Array.from(v).reverse().join(\"\")\n              : x === \"Uppercase\"\n                ? v.toUpperCase()\n                : v.toLowerCase(),\n          )\n        }\n      />\n    </div>\n  );\n}\n",
+    "recipeImport": "import { CommandPaletteTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Run text transformations",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -28,6 +31,8 @@
         "required": true
       }
     },
-    "example": "import React from \"react\";\nimport { CommandPalette } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <CommandPalette\n      items={[\"Design\", \"Build\", \"Deploy\"]}\n      onRun={(command) => console.log(command)}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { CommandPalette } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <CommandPalette\n      items={[\"Design\", \"Build\", \"Deploy\"]}\n      onRun={(command) => console.log(command)}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Input, CommandPalette } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"Hello world\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        accessibilityLabel=\"Draft\"\n        placeholder=\"Draft\"\n        value={v}\n        onChangeText={set}\n      />\n      <CommandPalette\n        items={[\"Uppercase\", \"Lowercase\", \"Reverse\"]}\n        onRun={(x) =>\n          set(\n            x === \"Reverse\"\n              ? Array.from(v).reverse().join(\"\")\n              : x === \"Uppercase\"\n                ? v.toUpperCase()\n                : v.toLowerCase(),\n          )\n        }\n      />\n    </View>\n  );\n}\n",
+    "recipeImport": "import { CommandPaletteTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -18,8 +18,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { NumberTicker } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <NumberTicker target={12500} prefix=\"$\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { NumberTicker } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <NumberTicker target={12500} prefix=\"$\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, Progress, NumberTicker } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(25);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <NumberTicker target={v} prefix=\"$\" />\n      <Progress aria-label=\"Donation goal\" value={v} />\n      <Button\n        disabled={v >= 100}\n        onClick={() => {\n          set(v + 5);\n        }}\n      >\n        {\"Give $5 locally\"}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { NumberTickerTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Count a donation toward a goal",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -36,6 +39,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { NumberTicker } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <NumberTicker target={12500} prefix=\"$\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { NumberTicker } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <NumberTicker target={12500} prefix=\"$\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, Progress, NumberTicker } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(25);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <NumberTicker target={v} prefix=\"$\" />\n      <Progress label=\"Donation goal\" value={v} />\n      <Button\n        disabled={v >= 100}\n        onPress={() => {\n          set(v + 5);\n        }}\n      >\n        {\"Give $5 locally\"}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { NumberTickerTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

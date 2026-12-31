@@ -22,8 +22,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { MailButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <MailButton label=\"Inbox\" onPress={() => console.log(\"Inbox\")} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { MailButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <MailButton label=\"Inbox\" onPress={() => console.log(\"Inbox\")} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Card, MailButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [read, mark] = React.useState(false);\n  React.useEffect(() => {\n    if (v) mark(true);\n  }, [v]);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <MailButton\n        label=\"Inbox\"\n        onPress={() => {\n          set(!v);\n        }}\n      />\n      {v && <Card>Ada · Your proof is ready</Card>}\n      <span>{read ? \"0 unread\" : \"1 unread\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { MailButtonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Open a sample inbox and mark it read",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { MailButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <MailButton label=\"Inbox\" onPress={() => console.log(\"Inbox\")} />;\n}\n"
+    "example": "import React from \"react\";\nimport { MailButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <MailButton label=\"Inbox\" onPress={() => console.log(\"Inbox\")} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Card, MailButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [read, mark] = React.useState(false);\n  React.useEffect(() => {\n    if (v) mark(true);\n  }, [v]);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <MailButton\n        label=\"Inbox\"\n        onPress={() => {\n          set(!v);\n        }}\n      />\n      {v && <Card>Ada · Your proof is ready</Card>}\n      <Text>{read ? \"0 unread\" : \"1 unread\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { MailButtonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

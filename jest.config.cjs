@@ -9,6 +9,7 @@ module.exports = {
     ],
   },
   moduleNameMapper: {
+    "^@thepscreator/rivet-ui/native/recipes$": "<rootDir>/ui/dist/native-recipes.js",
     "^@thepscreator/rivet-ui/native$": "<rootDir>/ui/dist/native.js",
   },
 };

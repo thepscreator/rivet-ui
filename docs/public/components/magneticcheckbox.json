@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { MagneticCheckbox } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <MagneticCheckbox label=\"Snap to grid\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { MagneticCheckbox } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <MagneticCheckbox label=\"Snap to grid\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { NumberInput, MagneticCheckbox } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [x, move] = React.useState(36);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <MagneticCheckbox label=\"Snap to grid\" value={v} onValueChange={set} />\n      <NumberInput\n        label=\"Position\"\n        min={0}\n        max={100}\n        value={x}\n        onValueChange={move}\n      />\n      <span style={{ paddingLeft: (v ? Math.round(x / 10) * 10 : x) * 1.6 }}>\n        {\"◆ \" + (v ? Math.round(x / 10) * 10 : x)}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { MagneticCheckboxTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Snap a marker to ten unit grid lines",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { MagneticCheckbox } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <MagneticCheckbox label=\"Snap to grid\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { MagneticCheckbox } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <MagneticCheckbox label=\"Snap to grid\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { NumberInput, MagneticCheckbox } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [x, move] = React.useState(36);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <MagneticCheckbox label=\"Snap to grid\" value={v} onValueChange={set} />\n      <NumberInput\n        label=\"Position\"\n        min={0}\n        max={100}\n        value={x}\n        onValueChange={move}\n      />\n      <Text style={{ paddingLeft: (v ? Math.round(x / 10) * 10 : x) * 1.6 }}>\n        {\"◆ \" + (v ? Math.round(x / 10) * 10 : x)}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { MagneticCheckboxTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

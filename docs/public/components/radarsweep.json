@@ -22,8 +22,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { RadarSweep } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <RadarSweep\n      label=\"Find devices\"\n      onPress={() => console.log(\"Find devices\")}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { RadarSweep } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <RadarSweep\n      label=\"Find devices\"\n      onPress={() => console.log(\"Find devices\")}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { RadarSweep } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <RadarSweep\n        label=\"Scan sample\"\n        onPress={() => {\n          set((v + 1) % 3);\n        }}\n      />\n      <span>\n        {[\"No scan yet\", \"Watch · 2 m\", \"Watch · 2 m, Lamp · 5 m\"][v]}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { RadarSweepTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Filter nearby devices from a sample scan",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { RadarSweep } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <RadarSweep\n      label=\"Find devices\"\n      onPress={() => console.log(\"Find devices\")}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { RadarSweep } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <RadarSweep\n      label=\"Find devices\"\n      onPress={() => console.log(\"Find devices\")}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { RadarSweep } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <RadarSweep\n        label=\"Scan sample\"\n        onPress={() => {\n          set((v + 1) % 3);\n        }}\n      />\n      <Text>\n        {[\"No scan yet\", \"Watch · 2 m\", \"Watch · 2 m, Lamp · 5 m\"][v]}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { RadarSweepTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

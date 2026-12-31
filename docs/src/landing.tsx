@@ -14,7 +14,7 @@ import {
   Volume2,
 } from "lucide-react";
 import { Switch, Slider, Rating } from "@thepscreator/rivet-ui";
-import catalog from "../../ui/catalog.json";
+import catalog from "./generated/catalog.json";
 import "./landing.css";
 
 const commands = {

@@ -18,8 +18,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { PortalButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PortalButton label=\"Enter studio\" onPress={() => console.log(\"Enter\")} />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { PortalButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PortalButton label=\"Enter studio\" onPress={() => console.log(\"Enter\")} />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Input, StaggerText, PortalButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [word, edit] = React.useState(\"Eclipse\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <PortalButton\n        label=\"Toggle studio\"\n        onPress={() => {\n          set(!v);\n        }}\n      />\n      {v && (\n        <Input\n          aria-label=\"Title\"\n          placeholder=\"Title\"\n          value={word}\n          onChange={(e) => edit(e.currentTarget.value)}\n        />\n      )}\n      {v && <StaggerText key={word} text={word} />}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { PortalButtonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Enter a local title designer",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -36,6 +39,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { PortalButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PortalButton label=\"Enter studio\" onPress={() => console.log(\"Enter\")} />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { PortalButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PortalButton label=\"Enter studio\" onPress={() => console.log(\"Enter\")} />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport {\n  Input,\n  StaggerText,\n  PortalButton,\n} from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [word, edit] = React.useState(\"Eclipse\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <PortalButton\n        label=\"Toggle studio\"\n        onPress={() => {\n          set(!v);\n        }}\n      />\n      {v && (\n        <Input\n          accessibilityLabel=\"Title\"\n          placeholder=\"Title\"\n          value={word}\n          onChangeText={edit}\n        />\n      )}\n      {v && <StaggerText key={word} text={word} />}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { PortalButtonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

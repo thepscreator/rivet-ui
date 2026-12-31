@@ -12,10 +12,17 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { InferencePulse } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <InferencePulse label=\"Load\" value={46} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { InferencePulse } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <InferencePulse label=\"Load\" value={46} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, InferencePulse } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(4);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <InferencePulse\n        label=\"Simulated queue\"\n        value={(100 * v) / 16}\n        valueText={v + \" / 16 jobs\"}\n      />\n      <Button\n        disabled={v >= 16}\n        onClick={() => {\n          set(Math.min(16, v + 2));\n        }}\n      >\n        {\"Enqueue two\"}\n      </Button>\n      <Button\n        disabled={v === 0}\n        onClick={() => {\n          set(Math.max(0, v - 2));\n        }}\n      >\n        {\"Process two\"}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { InferencePulseTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Monitor a sample inference queue",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -26,8 +33,14 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { InferencePulse } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <InferencePulse label=\"Load\" value={46} />;\n}\n"
+    "example": "import React from \"react\";\nimport { InferencePulse } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <InferencePulse label=\"Load\" value={46} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, InferencePulse } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(4);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <InferencePulse\n        label=\"Simulated queue\"\n        value={(100 * v) / 16}\n        valueText={v + \" / 16 jobs\"}\n      />\n      <Button\n        disabled={v >= 16}\n        onPress={() => {\n          set(Math.min(16, v + 2));\n        }}\n      >\n        {\"Enqueue two\"}\n      </Button>\n      <Button\n        disabled={v === 0}\n        onPress={() => {\n          set(Math.max(0, v - 2));\n        }}\n      >\n        {\"Process two\"}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { InferencePulseTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

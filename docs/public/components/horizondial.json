@@ -1,7 +1,7 @@
 {
   "name": "HorizonDial",
   "group": "Optics",
-  "description": "Drag the sun through a glass horizon to set intensity from 0 to 100. Map to your model’s supported range before sending.",
+  "description": "Drag the sun through a glass horizon to set intensity from 0 to 100. Use valueText to show a mapped setting such as degrees or line count.",
   "web": {
     "import": "@thepscreator/rivet-ui",
     "props": {
@@ -9,6 +9,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -26,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { HorizonDial } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HorizonDial label=\"Creativity\" defaultValue={68} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { HorizonDial } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HorizonDial label=\"Creativity\" defaultValue={68} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { HorizonDial } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(38);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <HorizonDial\n        label=\"Sun elevation\"\n        valueText={Math.round(v * 0.9) + \"°\"}\n        value={v}\n        onValueChange={set}\n      />\n      <span style={{ fontSize: 16, color: \"#997442\" }}>\n        {\"▌\" + \"━\".repeat(Math.round((14 * (100 - v)) / 100))}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { HorizonDialTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Set the length of a shadow",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -35,6 +42,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -52,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { HorizonDial } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HorizonDial label=\"Creativity\" defaultValue={68} />;\n}\n"
+    "example": "import React from \"react\";\nimport { HorizonDial } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HorizonDial label=\"Creativity\" defaultValue={68} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { HorizonDial } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(38);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <HorizonDial\n        label=\"Sun elevation\"\n        valueText={Math.round(v * 0.9) + \"°\"}\n        value={v}\n        onValueChange={set}\n      />\n      <Text style={{ fontSize: 16, color: \"#997442\" }}>\n        {\"▌\" + \"━\".repeat(Math.round((14 * (100 - v)) / 100))}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { HorizonDialTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

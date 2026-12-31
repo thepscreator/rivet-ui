@@ -1,4 +1,5 @@
 // Sample expressions are type-checked and bundled with the example applications.
+import {compileTasks} from "./recipes.mjs";
 import fs from "node:fs";
 import ts from "typescript";
 import { format } from "prettier";
@@ -217,6 +218,17 @@ for (const target of platforms) {
               .replaceAll("console.log(", "onAction(")),
     );
   }
+  const generated = (native ? "native-demo" : "docs/src") + "/generated";
+  fs.mkdirSync(generated,{recursive:true});
+  const {module,preview}=await compileTasks(specs,native,entry,records);
+  const fileName = target+"-recipes.tsx";
+  // Emit only named exports so bundlers can discard every unused task.
+  const output=ts.transpileModule(module,{fileName, compilerOptions:{
+    target:ts.ScriptTarget.ES2020, module:ts.ModuleKind.ESNext, jsx:ts.JsxEmit.ReactJSX
+  }});
+  write("ui/dist/"+target+"-recipes.js",output.outputText);
+  write("ui/dist/"+target+"-recipes.d.ts",'import type {ReactElement} from "react";\n'+specs.map(s=>'export declare function '+s.name+'Task(): ReactElement;').join('\n')+'\n');
+  write(generated+"/recipes.tsx",preview);
   const content = await format(
     '"use client";\nimport React from "react";import {' +
       specs.map((s) => s.name).join(",") +
@@ -238,6 +250,10 @@ const result = {
   stylesheet: pkg.name + "/styles.css",
   components: records,
 };
+// Keep the full task source out of the landing page and initial gallery bundle.
+const slim = JSON.stringify(result,(key,value)=>key==="recipe"?undefined:value);
+write("docs/src/generated/catalog.json",slim);
+write("docs/src/generated/source.json",JSON.stringify(Object.fromEntries(records.map(r=>[r.name,{web:r.web.recipe,native:r.native.recipe}]))));
 const json = JSON.stringify(result, null, 2) + "\n";
 const instructions =
   `# Rivet UI ${pkg.version}
@@ -249,6 +265,7 @@ const instructions =
 - Install from npm with npm install ${pkg.name}.
 - Download ${pkg.homepage}/rivet-ui-${pkg.version}.tgz and run npm install ./rivet-ui-${pkg.version}.tgz from the project directory.
 - Use the local rivet-ui CLI to look up one item, for example rivet-ui Rating native tsx or rivet-ui Button next. Run rivet-ui list to enumerate components.
+- Match the task field to the desired interaction. Use web.recipe or native.recipe for standalone stateful TSX, or run rivet-ui CartButton next recipe. Sample data and local actions must be connected to the app before production.
 - Read catalog.json for import paths, component props and runnable TSX examples. Filter components by name or group.
 - For Next.js or Vite import ${pkg.name}/styles.css once in the app entry. Keep event handlers in client components. Import individual named components from ${pkg.name}.
 - For iOS and Android use ${pkg.name}/native and skip CSS. Use the native example for callback names.
@@ -258,13 +275,13 @@ const instructions =
 
 ` +
   records
-    .map((r) => "- " + r.name + " (" + r.group + "): " + r.description)
+    .map((r) => "- " + r.name + " (" + r.group + "): " + r.description + " Try it — " + r.task)
     .join("\n") +
   "\n";
 for (const dir of ["ui", "docs/public"]) {
   write(dir + "/catalog.json", json);
   const mcp = "- [Official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.thepscreator%2Frivet-ui/versions/latest) — search for io.github.thepscreator/rivet-ui and use the streamable-http entry in server.remotes.\n" +
-    "- [MCP server setup]("+pkg.homepage+"/#mcp-server) — connect over Streamable HTTP at "+pkg.homepage+"/mcp without installation or authentication. Hosted requests are read-only and return install commands for the agent to run with consent. For local mode launch npx -y @thepscreator/rivet-ui-mcp@1.1.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.\n";
+    "- [MCP server setup]("+pkg.homepage+"/#mcp-server) — connect over Streamable HTTP at "+pkg.homepage+"/mcp without installation or authentication. Hosted requests are read-only and return install commands for the agent to run with consent. For local mode launch npx -y @thepscreator/rivet-ui-mcp@1.2.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.\n";
   write(dir + "/llms.txt", dir === "docs/public" ? instructions.replace("- [GitHub]", mcp + "- [GitHub]")
     .replaceAll(pkg.homepage + "/", "https://rivetui.pratham.si/")
     .replace("/#mcp-server", "/docs/mcp-server/")

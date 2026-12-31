@@ -10,7 +10,7 @@ Find [Rivet UI in the official MCP Registry](https://registry.modelcontextprotoc
 
 Connect to `https://thepscreator-rivet-ui.vercel.app/mcp` over Streamable HTTP. No local server or API key is needed. Hosted tools are read-only. Agents can run the suggested package command locally with permission.
 
-Use the [MCP setup guide](https://rivetui.pratham.si/docs/mcp-server/) or [server README](mcp/README.md). Launch the local stdio server with `npx -y @thepscreator/rivet-ui-mcp@1.1.0`. It searches all 200 components, returns platform-specific props and TSX, and previews installation. Direct npm installation requires a trusted project path at startup and an explicit apply request.
+Use the [MCP setup guide](https://rivetui.pratham.si/docs/mcp-server/) or [server README](mcp/README.md). Launch the local stdio server with `npx -y @thepscreator/rivet-ui-mcp@1.2.0`. It searches all 200 components, returns platform-specific props and TSX, and previews installation. Direct npm installation requires a trusted project path at startup and an explicit apply request.
 
 ## Install from npm
 
@@ -20,11 +20,11 @@ npm install @thepscreator/rivet-ui
 
 [Package on npm](https://www.npmjs.com/package/@thepscreator/rivet-ui) · [Integration guide](ui/README.md) · [Live examples](https://rivetui.pratham.si/components/)
 
-## Download the 0.4.0 archive
+## Download the 0.5.0 archive
 
 ```sh
-curl -fLO https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.4.0.tgz
-npm install ./rivet-ui-0.4.0.tgz
+curl -fLO https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.5.0.tgz
+npm install ./rivet-ui-0.5.0.tgz
 ```
 
 Use the [web and native examples](https://rivetui.pratham.si/docs/installation/) or run `npx --no-install rivet-ui Rating native tsx` to print a complete example.
@@ -121,3 +121,7 @@ The UI package and the local MCP package have separate npm permissions. For the 
 ### Hosted MCP deployment
 
 Run `npm run build:docs` with the workspace and mcp dependencies installed. The build stages the website and a self-contained Vercel Function in docs/dist. Run `node --test mcp/http.test.mjs` to check the bundle. Preserve historical archives before deploying. Deploy docs/dist with the existing Vercel project. Run `RIVET_LIVE=1 node --test mcp/http.test.mjs` to verify the public endpoint against this checkout.
+
+## Task recipes
+
+Every component includes a runnable use case in 0.5.0. Explore [the cart subtotal](https://rivetui.pratham.si/components/cartbutton/) or [sampling temperature](https://rivetui.pratham.si/components/temperatureflame/). Open the task under the preview to try it and copy the code. Import `CartButtonTask` from `@thepscreator/rivet-ui/recipes` or `@thepscreator/rivet-ui/native/recipes`. MCP 1.2.0 supports searching by task and retrieving source with `mode: "recipe"`. Run `npm run generate` before working on the example apps.

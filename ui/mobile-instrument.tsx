@@ -153,7 +153,7 @@ export function Instrument(p: Input) {
         <View style={s.row}>
           {btn("Decrease " + label, "−", v - 1, v === 0)}
           <Text style={s.text}>
-            {label} · {v}
+            {label} · {caption}
           </Text>
           {btn("Increase " + label, "+", v + 1, v === max)}
         </View>
@@ -166,6 +166,7 @@ export function Instrument(p: Input) {
         {row}
         <View style={{ paddingHorizontal: 12 }}>
           <Track
+            valueText={p.valueText}
             label={label}
             value={v}
             change={p.change!}

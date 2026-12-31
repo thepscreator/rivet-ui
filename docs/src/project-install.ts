@@ -1,4 +1,4 @@
-import registry from "../../ui/catalog.json";
+import registry from "./generated/catalog.json";
 
 export const targets = {
   "Claude Code": ".mcp.json",

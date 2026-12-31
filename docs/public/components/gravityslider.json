@@ -9,6 +9,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -26,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { GravitySlider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GravitySlider label=\"Pull\" defaultValue={46} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { GravitySlider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GravitySlider label=\"Pull\" defaultValue={46} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { GravitySlider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(46);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <GravitySlider\n        label=\"Pull\"\n        value={v}\n        onValueChange={set}\n        valueText={(v / 10).toFixed(1) + \" m/s²\"}\n      />\n      <span style={{ paddingTop: v / 2 }}>\n        {\"Force · \" + (v * 0.2).toFixed(1) + \" N\"}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { GravitySliderTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Compute the weight of a 2 kg object",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -35,6 +42,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -52,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { GravitySlider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GravitySlider label=\"Pull\" defaultValue={46} />;\n}\n"
+    "example": "import React from \"react\";\nimport { GravitySlider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GravitySlider label=\"Pull\" defaultValue={46} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { GravitySlider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(46);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <GravitySlider\n        label=\"Pull\"\n        value={v}\n        onValueChange={set}\n        valueText={(v / 10).toFixed(1) + \" m/s²\"}\n      />\n      <Text style={{ paddingTop: v / 2 }}>\n        {\"Force · \" + (v * 0.2).toFixed(1) + \" N\"}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { GravitySliderTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

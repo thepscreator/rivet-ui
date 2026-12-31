@@ -49,6 +49,8 @@ assert.equal(
 assert.match(run(cli, ["Rating", "native", "tsx"]), /ui\/native/);
 for (const component of catalog.components) {
   for (const target of ["web", "native"]) {
+    assert.ok(component.task && component[target].recipe.includes("<"+component.name));
+    fs.writeFileSync(path.join(dir, component.name+"-"+target+"-recipe.tsx"), component[target].recipe);
     fs.writeFileSync(
       path.join(dir, component.name + "-" + target + ".tsx"),
       component[target].example,
@@ -77,7 +79,7 @@ try {
 }
 console.log(
   "Verified packaged CLI and",
-  catalog.components.length * 2,
+  catalog.components.length * 4,
   "consumer examples.",
 );
 fs.rmSync(dir, { recursive: true, force: true });

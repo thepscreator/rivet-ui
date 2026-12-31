@@ -9,6 +9,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -26,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { TunnelZoom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TunnelZoom label=\"Depth\" defaultValue={52} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { TunnelZoom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TunnelZoom label=\"Depth\" defaultValue={52} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { TunnelZoom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(52);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <TunnelZoom\n        label=\"Depth\"\n        value={v}\n        onValueChange={set}\n        valueText={100 - v + \" m away\"}\n      />\n      <span style={{ fontSize: 18 + v * 0.6, textAlign: \"center\" }}>{\"⊙\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { TunnelZoomTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Move toward a vanishing point",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -35,6 +42,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -52,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { TunnelZoom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TunnelZoom label=\"Depth\" defaultValue={52} />;\n}\n"
+    "example": "import React from \"react\";\nimport { TunnelZoom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TunnelZoom label=\"Depth\" defaultValue={52} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { TunnelZoom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(52);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <TunnelZoom\n        label=\"Depth\"\n        value={v}\n        onValueChange={set}\n        valueText={100 - v + \" m away\"}\n      />\n      <Text style={{ fontSize: 18 + v * 0.6, textAlign: \"center\" }}>{\"⊙\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { TunnelZoomTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

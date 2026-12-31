@@ -6,7 +6,7 @@ import {
   Box,
   SquareTerminal,
 } from "lucide-react";
-import registry from "../../ui/catalog.json";
+import registry from "./generated/catalog.json";
 import "./quick-connect.css";
 import {
   canPick,

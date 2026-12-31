@@ -38,8 +38,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Alert } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Alert variant=\"success\">Project saved</Alert>;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Alert } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Alert variant=\"success\">Project saved</Alert>;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Alert, Input } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        aria-label=\"Project name\"\n        placeholder=\"Project name\"\n        value={v}\n        onChange={(e) => set(e.currentTarget.value)}\n      />\n      <Alert variant={v.trim() ? \"success\" : \"danger\"}>\n        {v.trim() ? \"Ready to create \" + v : \"Enter a project name\"}\n      </Alert>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { AlertTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Validate a project name inline",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Alert } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Alert variant=\"success\">Project saved</Alert>;\n}\n"
+    "example": "import React from \"react\";\nimport { Alert } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Alert variant=\"success\">Project saved</Alert>;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Alert, Input } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        accessibilityLabel=\"Project name\"\n        placeholder=\"Project name\"\n        value={v}\n        onChangeText={set}\n      />\n      <Alert variant={v.trim() ? \"success\" : \"danger\"}>\n        {v.trim() ? \"Ready to create \" + v : \"Enter a project name\"}\n      </Alert>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { AlertTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -12,10 +12,17 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { TokenGarden } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TokenGarden label=\"Context used\" value={63} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { TokenGarden } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TokenGarden label=\"Context used\" value={63} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Input, TokenGarden } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        aria-label=\"Prompt\"\n        placeholder=\"Prompt\"\n        value={v}\n        onChange={(e) => set(e.currentTarget.value)}\n        maxLength={400}\n      />\n      <TokenGarden\n        label=\"Estimate\"\n        value={Math.ceil(v.length / 4)}\n        valueText={\"~\" + Math.ceil(v.length / 4) + \" tokens\"}\n      />\n      <span>{\"Approximation · 4 characters per token\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { TokenGardenTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Estimate a prompt budget from character count",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -26,8 +33,14 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { TokenGarden } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TokenGarden label=\"Context used\" value={63} />;\n}\n"
+    "example": "import React from \"react\";\nimport { TokenGarden } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TokenGarden label=\"Context used\" value={63} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Input, TokenGarden } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        accessibilityLabel=\"Prompt\"\n        placeholder=\"Prompt\"\n        value={v}\n        onChangeText={set}\n        maxLength={400}\n      />\n      <TokenGarden\n        label=\"Estimate\"\n        value={Math.ceil(v.length / 4)}\n        valueText={\"~\" + Math.ceil(v.length / 4) + \" tokens\"}\n      />\n      <Text>{\"Approximation · 4 characters per token\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { TokenGardenTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

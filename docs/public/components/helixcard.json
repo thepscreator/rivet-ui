@@ -22,8 +22,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { HelixCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HelixCard label=\"Sequence\" onPress={() => console.log(\"Sequence\")} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { HelixCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HelixCard label=\"Sequence\" onPress={() => console.log(\"Sequence\")} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { HelixCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <HelixCard\n        label=\"Transcribe\"\n        onPress={() => {\n          set(!v);\n        }}\n      />\n      <span\n        style={{\n          backgroundColor: \"#212338\",\n          color: \"white\",\n          padding: 18,\n          borderRadius: 12,\n          fontSize: 18,\n          fontWeight: \"600\",\n          letterSpacing: 2,\n        }}\n      >\n        {v ? \"AUG · GCU · UAC\" : \"ATG · GCT · TAC\"}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { HelixCardTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Transcribe a DNA sequence to RNA",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { HelixCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HelixCard label=\"Sequence\" onPress={() => console.log(\"Sequence\")} />;\n}\n"
+    "example": "import React from \"react\";\nimport { HelixCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HelixCard label=\"Sequence\" onPress={() => console.log(\"Sequence\")} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { HelixCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <HelixCard\n        label=\"Transcribe\"\n        onPress={() => {\n          set(!v);\n        }}\n      />\n      <Text\n        style={{\n          backgroundColor: \"#212338\",\n          color: \"white\",\n          padding: 18,\n          borderRadius: 12,\n          fontSize: 18,\n          fontWeight: \"600\",\n          letterSpacing: 2,\n        }}\n      >\n        {v ? \"AUG · GCU · UAC\" : \"ATG · GCT · TAC\"}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { HelixCardTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

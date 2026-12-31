@@ -1,4 +1,4 @@
-import catalog from "../../ui/catalog.json";
+import catalog from "./generated/catalog.json";
 export const origin = "https://rivetui.pratham.si";
 const count = catalog.components.length;
 const guides: Record<string, string> = {

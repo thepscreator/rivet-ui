@@ -18,8 +18,11 @@
         "required": true
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { MagneticButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <MagneticButton title=\"Get started\" onPress={() => console.log(\"Open\")} />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { MagneticButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <MagneticButton title=\"Get started\" onPress={() => console.log(\"Open\")} />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Input, MagneticButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [email, edit] = React.useState(\"\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <MagneticButton\n        title={v ? \"Close\" : \"Subscribe\"}\n        onPress={() => set(!v)}\n      />\n      {v && (\n        <Input\n          aria-label=\"Email\"\n          placeholder=\"Email\"\n          value={email}\n          onChange={(e) => edit(e.currentTarget.value)}\n        />\n      )}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { MagneticButtonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Open a newsletter signup field",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -36,6 +39,8 @@
         "required": true
       }
     },
-    "example": "import React from \"react\";\nimport { MagneticButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <MagneticButton title=\"Get started\" onPress={() => console.log(\"Open\")} />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { MagneticButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <MagneticButton title=\"Get started\" onPress={() => console.log(\"Open\")} />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Input, MagneticButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [email, edit] = React.useState(\"\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <MagneticButton\n        title={v ? \"Close\" : \"Subscribe\"}\n        onPress={() => set(!v)}\n      />\n      {v && (\n        <Input\n          accessibilityLabel=\"Email\"\n          placeholder=\"Email\"\n          value={email}\n          onChangeText={edit}\n        />\n      )}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { MagneticButtonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

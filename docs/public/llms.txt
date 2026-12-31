@@ -1,4 +1,4 @@
-# Rivet UI 0.4.0
+# Rivet UI 0.5.0
 
 Rivet UI provides 200 typed React components for Next.js, Vite and React Native.
 
@@ -7,14 +7,15 @@ Rivet UI provides 200 typed React components for Next.js, Vite and React Native.
 - [Live component library](https://rivetui.pratham.si/components/)
 
 - [Official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.thepscreator%2Frivet-ui/versions/latest) — search for io.github.thepscreator/rivet-ui and use the streamable-http entry in server.remotes.
-- [MCP server setup](https://rivetui.pratham.si/docs/mcp-server/) — connect over Streamable HTTP at https://rivetui.pratham.si/mcp without installation or authentication. Hosted requests are read-only and return install commands for the agent to run with consent. For local mode launch npx -y @thepscreator/rivet-ui-mcp@1.1.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.
+- [MCP server setup](https://rivetui.pratham.si/docs/mcp-server/) — connect over Streamable HTTP at https://rivetui.pratham.si/mcp without installation or authentication. Hosted requests are read-only and return install commands for the agent to run with consent. For local mode launch npx -y @thepscreator/rivet-ui-mcp@1.2.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.
 - [GitHub](https://github.com/thepscreator/rivet-ui)
 - [Documentation](https://rivetui.pratham.si/)
 - [Full component catalog](https://rivetui.pratham.si/catalog.json)
 - [Single component lookup](https://rivetui.pratham.si/components/button.json) — replace button with the lowercased component name.
 - Install from npm with npm install @thepscreator/rivet-ui.
-- Download https://rivetui.pratham.si/rivet-ui-0.4.0.tgz and run npm install ./rivet-ui-0.4.0.tgz from the project directory.
+- Download https://rivetui.pratham.si/rivet-ui-0.5.0.tgz and run npm install ./rivet-ui-0.5.0.tgz from the project directory.
 - Use the local rivet-ui CLI to look up one item, for example rivet-ui Rating native tsx or rivet-ui Button next. Run rivet-ui list to enumerate components.
+- Match the task field to the desired interaction. Use web.recipe or native.recipe for standalone stateful TSX, or run rivet-ui CartButton next recipe. Sample data and local actions must be connected to the app before production.
 - Read catalog.json for import paths, component props and runnable TSX examples. Filter components by name or group.
 - For Next.js or Vite import @thepscreator/rivet-ui/styles.css once in the app entry. Keep event handlers in client components. Import individual named components from @thepscreator/rivet-ui.
 - For iOS and Android use @thepscreator/rivet-ui/native and skip CSS. Use the native example for callback names.
@@ -22,203 +23,203 @@ Rivet UI provides 200 typed React components for Next.js, Vite and React Native.
 - For illustrated controls, choose one main visual interaction per task. Use 0–100 for meters and sliders, 0–10 for counters, 0–2 for three choices and 0–3 for completed workflow steps. Connect AI Native to measured data. Never substitute a demo number for telemetry. Typography is for short titles up to 16 characters.
 - Prefer value with onValueChange for controlled fields when declared. Keep labels accessible. Replace example console callbacks with application handlers.
 
-- [Accordion](https://rivetui.pratham.si/components/accordion/) (Components): Expand a section.
-- [Alert](https://rivetui.pratham.si/components/alert/) (Components): Announce a change.
-- [Avatar](https://rivetui.pratham.si/components/avatar/) (Components): Identify a person.
-- [Badge](https://rivetui.pratham.si/components/badge/) (Components): Mark a status.
-- [Button](https://rivetui.pratham.si/components/button/) (Components): Trigger an action.
-- [Card](https://rivetui.pratham.si/components/card/) (Components): Group related content.
-- [Checkbox](https://rivetui.pratham.si/components/checkbox/) (Components): Choose an option.
-- [Dialog](https://rivetui.pratham.si/components/dialog/) (Components): Present a modal task.
-- [Input](https://rivetui.pratham.si/components/input/) (Components): Collect text.
-- [Progress](https://rivetui.pratham.si/components/progress/) (Components): Show task completion.
-- [Select](https://rivetui.pratham.si/components/select/) (Components): Choose from a list.
-- [Slider](https://rivetui.pratham.si/components/slider/) (Components): Choose a number in a range.
-- [Switch](https://rivetui.pratham.si/components/switch/) (Components): Enable a setting.
-- [Tabs](https://rivetui.pratham.si/components/tabs/) (Components): Choose a view.
-- [DuskSwitch](https://rivetui.pratham.si/components/duskswitch/) (Optics): Drag or tap a lenticular landscape to toggle dark mode. Bind value to the app theme and onValueChange to its setter. True means night.
-- [HorizonDial](https://rivetui.pratham.si/components/horizondial/) (Optics): Drag the sun through a glass horizon to set intensity from 0 to 100. Map to your model’s supported range before sending.
-- [PrismSwitch](https://rivetui.pratham.si/components/prismswitch/) (Optics): Slide a glass lens between exactly three short mode names. Bind the zero-based index to the active tool.
-- [AgentBloom](https://rivetui.pratham.si/components/agentbloom/) (Optics): Show actual agent status as a shifting flower. Press to inspect a public progress summary. Bind status to real task events and use value for expanded state.
-- [TextArea](https://rivetui.pratham.si/components/textarea/) (Forms): Write longer messages with a live character count.
-- [PasswordInput](https://rivetui.pratham.si/components/passwordinput/) (Forms): Reveal or hide a password without changing its value.
-- [SearchInput](https://rivetui.pratham.si/components/searchinput/) (Forms): Search as you type and clear the query in one action.
-- [PinInput](https://rivetui.pratham.si/components/pininput/) (Forms): Enter a numeric code with a fixed length.
-- [NumberInput](https://rivetui.pratham.si/components/numberinput/) (Forms): Adjust a quantity within a range.
-- [RadioGroup](https://rivetui.pratham.si/components/radiogroup/) (Forms): Select one option from a visible list.
-- [ChipGroup](https://rivetui.pratham.si/components/chipgroup/) (Forms): Select multiple filters independently.
-- [Rating](https://rivetui.pratham.si/components/rating/) (Forms): Rate an experience from one to five stars.
-- [ColorPicker](https://rivetui.pratham.si/components/colorpicker/) (Forms): Choose a color from a palette of swatches.
-- [Toggle](https://rivetui.pratham.si/components/toggle/) (Forms): Toggle a command and show its pressed state.
-- [Pagination](https://rivetui.pratham.si/components/pagination/) (Navigation): Move between numbered pages.
-- [Breadcrumbs](https://rivetui.pratham.si/components/breadcrumbs/) (Navigation): Navigate back through a hierarchy.
-- [Stepper](https://rivetui.pratham.si/components/stepper/) (Navigation): Track progress through a series of steps.
-- [Carousel](https://rivetui.pratham.si/components/carousel/) (Navigation): Browse content one item at a time.
-- [Menu](https://rivetui.pratham.si/components/menu/) (Navigation): Open a list of contextual actions.
-- [ActionBar](https://rivetui.pratham.si/components/actionbar/) (Navigation): Group related actions in one compact toolbar.
-- [Tooltip](https://rivetui.pratham.si/components/tooltip/) (Feedback): Reveal a short explanation on focus, hover or tap.
-- [Toast](https://rivetui.pratham.si/components/toast/) (Feedback): Show a temporary message with an optional dismiss callback.
-- [Banner](https://rivetui.pratham.si/components/banner/) (Feedback): Show a dismissible announcement.
-- [EmptyState](https://rivetui.pratham.si/components/emptystate/) (Feedback): Explain an empty view and offer a next step.
-- [Spinner](https://rivetui.pratham.si/components/spinner/) (Feedback): Indicate an operation with unknown duration.
-- [Skeleton](https://rivetui.pratham.si/components/skeleton/) (Feedback): Reserve space while content loads.
-- [StatusDot](https://rivetui.pratham.si/components/statusdot/) (Feedback): Pair a presence indicator with a readable status.
-- [Divider](https://rivetui.pratham.si/components/divider/) (Layout): Separate content with a labeled rule.
-- [AvatarGroup](https://rivetui.pratham.si/components/avatargroup/) (Data): Display initials with an overflow count.
-- [Stat](https://rivetui.pratham.si/components/stat/) (Data): Highlight a metric and its change.
-- [ListItem](https://rivetui.pratham.si/components/listitem/) (Data): Combine a title, supporting text and a trailing action.
-- [Timeline](https://rivetui.pratham.si/components/timeline/) (Data): Show events in chronological order.
-- [DataTable](https://rivetui.pratham.si/components/datatable/) (Data): Compare records in a compact table.
-- [CodeBlock](https://rivetui.pratham.si/components/codeblock/) (Data): Display selectable monospaced code.
-- [Shortcut](https://rivetui.pratham.si/components/shortcut/) (Data): Show the keys in a keyboard shortcut.
-- [Quote](https://rivetui.pratham.si/components/quote/) (Data): Highlight a quotation and its attribution.
-- [BarChart](https://rivetui.pratham.si/components/barchart/) (Data): Compare labeled values with proportional bars.
-- [PricingCard](https://rivetui.pratham.si/components/pricingcard/) (Layout): Present a plan with its price, benefits and action.
-- [FeatureCard](https://rivetui.pratham.si/components/featurecard/) (Layout): Highlight a feature with an icon and a description.
-- [LikeButton](https://rivetui.pratham.si/components/likebutton/) (Motion): Animate a heart when a favorite changes.
-- [BookmarkButton](https://rivetui.pratham.si/components/bookmarkbutton/) (Motion): Mark an item to revisit with a spring animation.
-- [NotificationBell](https://rivetui.pratham.si/components/notificationbell/) (Motion): Ring a notification bell and clear the unread count.
-- [FlipCard](https://rivetui.pratham.si/components/flipcard/) (Motion): Turn a card over to reveal its reverse side.
-- [RevealText](https://rivetui.pratham.si/components/revealtext/) (Motion): Reveal text with a short entrance animation.
-- [PulseButton](https://rivetui.pratham.si/components/pulsebutton/) (Motion): Draw attention to a call to action on hover or press.
-- [TiltCard](https://rivetui.pratham.si/components/tiltcard/) (Motion): Rotate a card in perspective with pointer or touch.
-- [SpotlightCard](https://rivetui.pratham.si/components/spotlightcard/) (Motion): Follow touch or cursor position with a moving highlight.
-- [MagneticButton](https://rivetui.pratham.si/components/magneticbutton/) (Motion): Pull the action toward the press position.
-- [Typewriter](https://rivetui.pratham.si/components/typewriter/) (Kinetic): Type a line once at a configurable speed.
-- [ScrambleText](https://rivetui.pratham.si/components/scrambletext/) (Kinetic): Resolve shifting symbols into a message.
-- [NumberTicker](https://rivetui.pratham.si/components/numberticker/) (Kinetic): Ease a whole number toward its target.
-- [StaggerText](https://rivetui.pratham.si/components/staggertext/) (Kinetic): Lift words into place in sequence.
-- [RotatingText](https://rivetui.pratham.si/components/rotatingtext/) (Kinetic): Cycle through words on demand.
-- [CommandPalette](https://rivetui.pratham.si/components/commandpalette/) (Navigation): Search commands and run a matching action.
-- [TagInput](https://rivetui.pratham.si/components/taginput/) (Forms): Add unique tags and remove them individually.
-- [FilterList](https://rivetui.pratham.si/components/filterlist/) (Data): Filter a list with a live result count.
-- [PasswordMeter](https://rivetui.pratham.si/components/passwordmeter/) (Forms): Check length, numbers and symbols as you type.
-- [Checklist](https://rivetui.pratham.si/components/checklist/) (Forms): Track completion by selected item indices.
-- [Poll](https://rivetui.pratham.si/components/poll/) (Data): Add a vote to baseline counts and compare shares.
-- [QuizCard](https://rivetui.pratham.si/components/quizcard/) (Feedback): Check an answer and retry.
-- [FlashcardDeck](https://rivetui.pratham.si/components/flashcarddeck/) (Data): Study a deck one answer at a time.
-- [TreeView](https://rivetui.pratham.si/components/treeview/) (Navigation): Expand multiple branches of a two-level tree.
-- [SortableTable](https://rivetui.pratham.si/components/sortabletable/) (Data): Sort rows by column and reverse their order.
-- [PagedList](https://rivetui.pratham.si/components/pagedlist/) (Data): Browse a list by zero-based page index.
-- [RangePicker](https://rivetui.pratham.si/components/rangepicker/) (Forms): Adjust lower and upper percentage bounds.
-- [SeekBar](https://rivetui.pratham.si/components/seekbar/) (Forms): Scrub a media position in seconds.
-- [Countdown](https://rivetui.pratham.si/components/countdown/) (Feedback): Start, pause or restart a countdown.
-- [Stopwatch](https://rivetui.pratham.si/components/stopwatch/) (Data): Time an activity and record laps.
-- [ConfirmButton](https://rivetui.pratham.si/components/confirmbutton/) (Feedback): Require explicit confirmation before an action.
-- [UndoToast](https://rivetui.pratham.si/components/undotoast/) (Feedback): Undo or dismiss an action notice.
-- [ReorderList](https://rivetui.pratham.si/components/reorderlist/) (Data): Move items up or down with accessible controls.
-- [Dock](https://rivetui.pratham.si/components/dock/) (Navigation): Preview and select a destination.
-- [ExpandableCard](https://rivetui.pratham.si/components/expandablecard/) (Layout): Unfold extra content beneath a summary.
-- [ReactionBar](https://rivetui.pratham.si/components/reactionbar/) (Motion): Toggle a reaction and animate the selection.
-- [Keypad](https://rivetui.pratham.si/components/keypad/) (Forms): Enter or erase digits with a length limit.
-- [ChatComposer](https://rivetui.pratham.si/components/chatcomposer/) (Forms): Compose and send a nonempty message with a character budget.
-- [NotificationStack](https://rivetui.pratham.si/components/notificationstack/) (Feedback): Clear individual notices or the entire stack.
-- [AllocationSlider](https://rivetui.pratham.si/components/allocationslider/) (Forms): Split a percentage between two categories.
-- [OrbitCard](https://rivetui.pratham.si/components/orbitcard/) (Scenes): Three tilted orbital paths and moving satellites.
-- [Waveform](https://rivetui.pratham.si/components/waveform/) (Scenes): A sound wave with staggered peaks.
-- [ConfettiBurst](https://rivetui.pratham.si/components/confettiburst/) (Scenes): Scatter colored paper from a central spark.
-- [RadarSweep](https://rivetui.pratham.si/components/radarsweep/) (Scenes): Scan concentric range rings for nearby targets.
-- [HelixCard](https://rivetui.pratham.si/components/helixcard/) (Scenes): Two strands twist around a common axis.
-- [RippleField](https://rivetui.pratham.si/components/ripplefield/) (Scenes): Radiate progressively larger ripples.
-- [CardFan](https://rivetui.pratham.si/components/cardfan/) (Scenes): Spread a hand of overlapping cards.
-- [MeteorShower](https://rivetui.pratham.si/components/meteorshower/) (Scenes): Send a shower of light across a star field.
-- [PixelGrid](https://rivetui.pratham.si/components/pixelgrid/) (Scenes): Pulse a matrix of tiles from the center.
-- [Aperture](https://rivetui.pratham.si/components/aperture/) (Scenes): Open the rotating blades of a camera iris.
-- [DownloadButton](https://rivetui.pratham.si/components/downloadbutton/) (Icons): Drop an arrow into a tray.
-- [UploadButton](https://rivetui.pratham.si/components/uploadbutton/) (Icons): Lift an arrow from a tray.
-- [SendButton](https://rivetui.pratham.si/components/sendbutton/) (Icons): Launch a folded paper plane.
-- [RefreshButton](https://rivetui.pratham.si/components/refreshbutton/) (Icons): Spin a circular arrow.
-- [TrashButton](https://rivetui.pratham.si/components/trashbutton/) (Icons): Lift a lid and shake the bin.
-- [CartButton](https://rivetui.pratham.si/components/cartbutton/) (Icons): Bounce the basket above its wheels.
-- [SparkButton](https://rivetui.pratham.si/components/sparkbutton/) (Icons): Twinkle a cluster of stars.
-- [MailButton](https://rivetui.pratham.si/components/mailbutton/) (Icons): Unfold the envelope flap.
-- [ChartButton](https://rivetui.pratham.si/components/chartbutton/) (Icons): Raise columns in sequence.
-- [SunButton](https://rivetui.pratham.si/components/sunbutton/) (Icons): Expand the rays around a sun.
-- [CodeButton](https://rivetui.pratham.si/components/codebutton/) (Icons): Separate brackets around a slash.
-- [SearchButton](https://rivetui.pratham.si/components/searchbutton/) (Icons): Magnify a search lens.
-- [MercuryDock](https://rivetui.pratham.si/components/mercurydock/) (Liquid Glass): A quicksilver bead bridges three destinations. Use short names in a playful workspace.
-- [GravitySlider](https://rivetui.pratham.si/components/gravityslider/) (Liquid Glass): A suspended droplet stretches as intensity rises. Use for a tactile percentage.
-- [FluidTabs](https://rivetui.pratham.si/components/fluidtabs/) (Liquid Glass): Twin bubbles merge over a selected collection. Keep surrounding navigation quiet.
-- [CrystalCard](https://rivetui.pratham.si/components/crystalcard/) (Liquid Glass): Inspect a cut crystal by unfolding its hidden specimen note.
-- [WaterLens](https://rivetui.pratham.si/components/waterlens/) (Liquid Glass): Sweep a magnifying droplet across a ruled field to tune zoom strength.
-- [TideSwitch](https://rivetui.pratham.si/components/tideswitch/) (Liquid Glass): Raise a glass tide to mute distractions during a focus session.
-- [PrismMixer](https://rivetui.pratham.si/components/prismmixer/) (Liquid Glass): Split white light into a moving spectrum for a color temperature mix.
-- [GlassHourglass](https://rivetui.pratham.si/components/glasshourglass/) (Liquid Glass): Drain luminous sand between two vessels for measured time progress.
-- [DewCheckbox](https://rivetui.pratham.si/components/dewcheckbox/) (Liquid Glass): A bead of dew settles into a check mark. Use for an optional preference.
-- [LavaLamp](https://rivetui.pratham.si/components/lavalamp/) (Liquid Glass): Separate glowing wax into weightless pockets for an ambient mode.
-- [IceVault](https://rivetui.pratham.si/components/icevault/) (Liquid Glass): Slide transparent frost panels apart to read a policy. Never use for secret storage.
-- [PearlStepper](https://rivetui.pratham.si/components/pearlstepper/) (Liquid Glass): Count individual units on a curved strand from zero to ten.
-- [HaloPicker](https://rivetui.pratham.si/components/halopicker/) (Liquid Glass): Sample three iridescent gemstone finishes with a moving rim of light.
-- [BottleGauge](https://rivetui.pratham.si/components/bottlegauge/) (Liquid Glass): Fill a corked glass vessel to show remaining capacity.
-- [BubbleLaunch](https://rivetui.pratham.si/components/bubblelaunch/) (Liquid Glass): Let buoyant glass beads escape a nozzle on a lightweight send action.
-- [BlackHoleDelete](https://rivetui.pratham.si/components/blackholedelete/) (Cinematic): Collapse a star field into a singularity. Connect to an undoable discard or a confirmation.
-- [PortalButton](https://rivetui.pratham.si/components/portalbutton/) (Cinematic): Rush through nested luminous doorways to enter a new space.
-- [EclipseLoader](https://rivetui.pratham.si/components/eclipseloader/) (Cinematic): A dark disc crosses a glowing corona. Supply measured render progress.
-- [PaperUniverse](https://rivetui.pratham.si/components/paperuniverse/) (Cinematic): Unfold a miniature skyline from the pages of a travel journal.
-- [TimeTravelSlider](https://rivetui.pratham.si/components/timetravelslider/) (Cinematic): Scrub a tree from snow through blossom and autumn across a year.
-- [FilmReel](https://rivetui.pratham.si/components/filmreel/) (Cinematic): Advance a perforated film strip through eleven numbered frames.
-- [AuroraCurtain](https://rivetui.pratham.si/components/auroracurtain/) (Cinematic): Sweep pleated aurora ribbons over a night ridge for a display mode.
-- [StarlightTicket](https://rivetui.pratham.si/components/starlightticket/) (Cinematic): Tear a star punched ticket to reveal seating details.
-- [SunsetScrubber](https://rivetui.pratham.si/components/sunsetscrubber/) (Cinematic): Steer a sun along its arc above layered dunes to preview daylight.
-- [CometSend](https://rivetui.pratham.si/components/cometsend/) (Cinematic): Accelerate a comet and its particle tail for a short transmission.
-- [CinemaShutter](https://rivetui.pratham.si/components/cinemashutter/) (Cinematic): Close staggered shutter blades over a frame for a preview preference.
-- [LighthouseBeacon](https://rivetui.pratham.si/components/lighthousebeacon/) (Cinematic): Swing a beam across coastal rocks to show a broadcast setting.
-- [TrainWindow](https://rivetui.pratham.si/components/trainwindow/) (Cinematic): Slide foreground poles past three distant horizons to choose a route.
-- [HourOfRain](https://rivetui.pratham.si/components/hourofrain/) (Cinematic): Control the density of a diagonal storm over a city skyline.
-- [RocketStage](https://rivetui.pratham.si/components/rocketstage/) (Cinematic): Follow a rocket above the clouds during a measured deployment.
-- [NeuralOrb](https://rivetui.pratham.si/components/neuralorb/) (AI Native): Map live agent activity to a breathing mesh sphere. Use zero when idle.
-- [AgentSwarm](https://rivetui.pratham.si/components/agentswarm/) (AI Native): Move a swarm between three specialist agents. Bind the index to the selected worker.
-- [ContextGalaxy](https://rivetui.pratham.si/components/contextgalaxy/) (AI Native): Orbit three source sets around the active reference. Connect selection to context inspection.
-- [TokenGarden](https://rivetui.pratham.si/components/tokengarden/) (AI Native): Grow leaves as the context window fills. Supply actual token usage as a percent.
-- [ReasoningLoom](https://rivetui.pratham.si/components/reasoningloom/) (AI Native): Weave public task milestones into a fabric. Pass completed steps and omit private reasoning.
-- [VoiceNebula](https://rivetui.pratham.si/components/voicenebula/) (AI Native): Feed measured audio amplitude into a cloud of filaments. No microphone access is requested.
-- [MemoryReef](https://rivetui.pratham.si/components/memoryreef/) (AI Native): Branch coral when a user opts into memory. Connect to the actual retention setting.
-- [ConfidenceHalo](https://rivetui.pratham.si/components/confidencehalo/) (AI Native): Light calibrated arcs around an estimate. Use only when confidence has been measured.
-- [PromptForge](https://rivetui.pratham.si/components/promptforge/) (AI Native): Strike sparks from a prompt on submission. Wire the callback to your request handler.
-- [GuardrailGate](https://rivetui.pratham.si/components/guardrailgate/) (AI Native): Slide a pair of gates to indicate explicit consent. Enforce permissions in the host.
-- [ModelCarousel](https://rivetui.pratham.si/components/modelcarousel/) (AI Native): Cycle three interlocking model cores to balance speed and capability.
-- [InferencePulse](https://rivetui.pratham.si/components/inferencepulse/) (AI Native): Map measured inference load to a pulse on a phosphor trace.
-- [CostOrbit](https://rivetui.pratham.si/components/costorbit/) (AI Native): Track consumed budget with a coin orbit. Convert actual spend to percent first.
-- [RetrievalRadar](https://rivetui.pratham.si/components/retrievalradar/) (AI Native): A scanning beam finds three retrieval scopes. Let users choose where to search.
-- [CitationStack](https://rivetui.pratham.si/components/citationstack/) (AI Native): Fan a stack of references to reveal a short citation for a claim.
-- [ToolChain](https://rivetui.pratham.si/components/toolchain/) (AI Native): Join links as tools finish. Only report public completed calls.
-- [TemperatureFlame](https://rivetui.pratham.si/components/temperatureflame/) (AI Native): Sculpt a flame to adjust sampling intensity. Map 0–100 to the model range.
-- [EmbeddingMap](https://rivetui.pratham.si/components/embeddingmap/) (AI Native): Separate a projected point cloud into three selectable topic clusters.
-- [StreamRibbon](https://rivetui.pratham.si/components/streamribbon/) (AI Native): Drive a braided stream from normalized output rate. Stop at zero when idle.
-- [HumanHandoff](https://rivetui.pratham.si/components/humanhandoff/) (AI Native): Pass a bright baton from a machine to a hand for a review preference.
-- [ElasticMenu](https://rivetui.pratham.si/components/elasticmenu/) (Physics): Stretch an elastic cord between three anchors to move through a small menu.
-- [MagneticCheckbox](https://rivetui.pratham.si/components/magneticcheckbox/) (Physics): Collect scattered magnetic filings into a check when precision mode is enabled.
-- [InkSwitch](https://rivetui.pratham.si/components/inkswitch/) (Physics): Spread ink through a paper field for an expressive drawing preference.
-- [OrigamiUpload](https://rivetui.pratham.si/components/origamiupload/) (Physics): Fold a sheet into a plane to request file selection. Pass your platform picker as onPress.
-- [GravityGrid](https://rivetui.pratham.si/components/gravitygrid/) (Physics): Repack nine weighted tiles to preview a layout selection.
-- [NewtonCounter](https://rivetui.pratham.si/components/newtoncounter/) (Physics): Transfer momentum between pendulums to count up or down within ten.
-- [SpringScale](https://rivetui.pratham.si/components/springscale/) (Physics): Stretch a suspended coil and brass weight to set resistance.
-- [DominoRun](https://rivetui.pratham.si/components/dominorun/) (Physics): Topple a line of colored dominoes to launch a sequence.
-- [PendulumTempo](https://rivetui.pratham.si/components/pendulumtempo/) (Physics): Shorten a metronome arm to increase relative tempo.
-- [GyroLock](https://rivetui.pratham.si/components/gyrolock/) (Physics): Align concentric gimbals to lock orientation in a viewer.
-- [PressureGauge](https://rivetui.pratham.si/components/pressuregauge/) (Physics): Point a needle at a calibrated dial for measured pressure.
-- [BouncePad](https://rivetui.pratham.si/components/bouncepad/) (Physics): Compress a trampoline under a rebounding ball for replay.
-- [PetalPicker](https://rivetui.pratham.si/components/petalpicker/) (Organic): Grow petals in three distinct stages to select a bloom.
-- [FireflyJar](https://rivetui.pratham.si/components/fireflyjar/) (Organic): Gather fireflies into a jar to switch on a gentle night light.
-- [VineProgress](https://rivetui.pratham.si/components/vineprogress/) (Organic): Uncurl a climbing vine with each percentage of completed work.
-- [ButterflyFold](https://rivetui.pratham.si/components/butterflyfold/) (Organic): Open paired wings to reveal a single learning note.
-- [RipplePond](https://rivetui.pratham.si/components/ripplepond/) (Organic): Drop a pebble and watch widening ripples for a quiet acknowledgement.
-- [WindGrass](https://rivetui.pratham.si/components/windgrass/) (Organic): Bend a field of grass to control wind strength.
-- [SeedCounter](https://rivetui.pratham.si/components/seedcounter/) (Organic): Split a pod to count up to ten individual seeds.
-- [CoralFan](https://rivetui.pratham.si/components/coralfan/) (Organic): Vary the angle of a branching coral fan to set complexity.
-- [JellyfishPulse](https://rivetui.pratham.si/components/jellyfishpulse/) (Organic): Map a live signal to trailing tentacles and a luminous bell.
-- [FeatherSwitch](https://rivetui.pratham.si/components/featherswitch/) (Organic): Fold a feather around its spine to select quiet mode.
-- [TidalType](https://rivetui.pratham.si/components/tidaltype/) (Typography): Replay a traveling wave across a short title for a water themed introduction.
-- [SplitFlap](https://rivetui.pratham.si/components/splitflap/) (Typography): Flip mechanical letter tiles for a departure board or location name.
-- [GravityType](https://rivetui.pratham.si/components/gravitytype/) (Typography): Drop each letter onto a baseline at its own pace for a bold opening.
-- [OrbitType](https://rivetui.pratham.si/components/orbittype/) (Typography): Rotate characters around a seal for a compact maker mark.
-- [RibbonType](https://rivetui.pratham.si/components/ribbontype/) (Typography): Weave letters into a twisting print ribbon for a welcome.
-- [EchoType](https://rivetui.pratham.si/components/echotype/) (Typography): Trail offset afterimages behind a short word for a sound related title.
-- [StencilType](https://rivetui.pratham.si/components/stenciltype/) (Typography): Stamp individual blocks of type onto an industrial label.
-- [ConstellationType](https://rivetui.pratham.si/components/constellationtype/) (Typography): Connect letter stars to form a small constellation for a chapter title.
-- [HoloDeck](https://rivetui.pratham.si/components/holodeck/) (Spatial): Tilt a stack of projected planes to choose a viewing angle.
-- [TunnelZoom](https://rivetui.pratham.si/components/tunnelzoom/) (Spatial): Move a vanishing point through a corridor of wire frames to adjust depth.
-- [ParallaxAtlas](https://rivetui.pratham.si/components/parallaxatlas/) (Spatial): Shift contour layers at different speeds to inspect an atlas.
-- [CubeNavigator](https://rivetui.pratham.si/components/cubenavigator/) (Spatial): Rotate a wire cube to choose one of three named faces.
-- [StackElevator](https://rivetui.pratham.si/components/stackelevator/) (Spatial): Raise a bright elevator through a ten story cutaway starting at ground level.
-- [FoldSpace](https://rivetui.pratham.si/components/foldspace/) (Spatial): Unpack a cube into its flat net to reveal dimensions.
+- [Accordion](https://rivetui.pratham.si/components/accordion/) (Components): Expand a section. Try it — Check shipping terms before choosing delivery
+- [Alert](https://rivetui.pratham.si/components/alert/) (Components): Announce a change. Try it — Validate a project name inline
+- [Avatar](https://rivetui.pratham.si/components/avatar/) (Components): Identify a person. Try it — Build initials from a display name
+- [Badge](https://rivetui.pratham.si/components/badge/) (Components): Mark a status. Try it — Mark a draft ready for review
+- [Button](https://rivetui.pratham.si/components/button/) (Components): Trigger an action. Try it — Add a page to a notebook
+- [Card](https://rivetui.pratham.si/components/card/) (Components): Group related content. Try it — Compare monthly and annual billing
+- [Checkbox](https://rivetui.pratham.si/components/checkbox/) (Components): Choose an option. Try it — Calculate gift wrapping at checkout
+- [Dialog](https://rivetui.pratham.si/components/dialog/) (Components): Present a modal task. Try it — Confirm removing a local draft
+- [Input](https://rivetui.pratham.si/components/input/) (Components): Collect text. Try it — Preview a public profile URL
+- [Progress](https://rivetui.pratham.si/components/progress/) (Components): Show task completion. Try it — Pack a four item travel kit
+- [Select](https://rivetui.pratham.si/components/select/) (Components): Choose from a list. Try it — Set team permissions
+- [Slider](https://rivetui.pratham.si/components/slider/) (Components): Choose a number in a range. Try it — Scale a reading sample
+- [Switch](https://rivetui.pratham.si/components/switch/) (Components): Enable a setting. Try it — Mask a balance in privacy mode
+- [Tabs](https://rivetui.pratham.si/components/tabs/) (Components): Choose a view. Try it — Navigate a trip itinerary
+- [DuskSwitch](https://rivetui.pratham.si/components/duskswitch/) (Optics): Drag or tap a lenticular landscape to toggle dark mode. Bind value to the app theme and onValueChange to its setter. True means night. Use onProgressChange for a live page preview from 0 (day) to 1 (night). Try it — Follow the light as the sun moves
+- [HorizonDial](https://rivetui.pratham.si/components/horizondial/) (Optics): Drag the sun through a glass horizon to set intensity from 0 to 100. Use valueText to show a mapped setting such as degrees or line count. Try it — Set the length of a shadow
+- [PrismSwitch](https://rivetui.pratham.si/components/prismswitch/) (Optics): Slide a glass lens between exactly three short mode names. Bind the zero-based index to the active tool. Use arrow keys to change modes on web. Try it — Choose an editing tool
+- [AgentBloom](https://rivetui.pratham.si/components/agentbloom/) (Optics): Show actual agent status as a shifting flower. Press to inspect a public progress summary. Bind status to real task events, progress to measured completion from 0 to 100 and value to expanded state. Try it — Inspect a three step review
+- [TextArea](https://rivetui.pratham.si/components/textarea/) (Forms): Write longer messages with a live character count. Try it — Estimate narration time at 150 words per minute
+- [PasswordInput](https://rivetui.pratham.si/components/passwordinput/) (Forms): Reveal or hide a password without changing its value. Try it — Flag short sample passwords without echoing them
+- [SearchInput](https://rivetui.pratham.si/components/searchinput/) (Forms): Search as you type and clear the query in one action. Try it — Find projects by partial name
+- [PinInput](https://rivetui.pratham.si/components/pininput/) (Forms): Enter a numeric code with a fixed length. Try it — Unlock a practice puzzle with 314159
+- [NumberInput](https://rivetui.pratham.si/components/numberinput/) (Forms): Adjust a quantity within a range. Try it — Quote a team subscription
+- [RadioGroup](https://rivetui.pratham.si/components/radiogroup/) (Forms): Select one option from a visible list. Try it — Compare plan storage limits
+- [ChipGroup](https://rivetui.pratham.si/components/chipgroup/) (Forms): Select multiple filters independently. Try it — Narrow a project reading list
+- [Rating](https://rivetui.pratham.si/components/rating/) (Forms): Rate an experience from one to five stars. Try it — Route feedback by satisfaction
+- [ColorPicker](https://rivetui.pratham.si/components/colorpicker/) (Forms): Choose a color from a palette of swatches. Try it — Proof a brand swatch with its hex code
+- [Toggle](https://rivetui.pratham.si/components/toggle/) (Forms): Toggle a command and show its pressed state. Try it — Emphasize a headline
+- [Pagination](https://rivetui.pratham.si/components/pagination/) (Navigation): Move between numbered pages. Try it — Browse a monthly almanac
+- [Breadcrumbs](https://rivetui.pratham.si/components/breadcrumbs/) (Navigation): Navigate back through a hierarchy. Try it — Jump between folder levels
+- [Stepper](https://rivetui.pratham.si/components/stepper/) (Navigation): Track progress through a series of steps. Try it — Preview onboarding requirements
+- [Carousel](https://rivetui.pratham.si/components/carousel/) (Navigation): Browse content one item at a time. Try it — Match a tour slide to its keyboard shortcut
+- [Menu](https://rivetui.pratham.si/components/menu/) (Navigation): Open a list of contextual actions. Try it — Duplicate or archive the top draft
+- [ActionBar](https://rivetui.pratham.si/components/actionbar/) (Navigation): Group related actions in one compact toolbar. Try it — Format a live headline
+- [Tooltip](https://rivetui.pratham.si/components/tooltip/) (Feedback): Reveal a short explanation on focus, hover or tap. Try it — Explain a per seat estimate
+- [Toast](https://rivetui.pratham.si/components/toast/) (Feedback): Show a temporary message with an optional dismiss callback. Try it — Acknowledge a saved snapshot
+- [Banner](https://rivetui.pratham.si/components/banner/) (Feedback): Show a dismissible announcement. Try it — Dismiss a maintenance notice for this session
+- [EmptyState](https://rivetui.pratham.si/components/emptystate/) (Feedback): Explain an empty view and offer a next step. Try it — Create the first board in an empty workspace
+- [Spinner](https://rivetui.pratham.si/components/spinner/) (Feedback): Indicate an operation with unknown duration. Try it — Run a short focus interval
+- [Skeleton](https://rivetui.pratham.si/components/skeleton/) (Feedback): Reserve space while content loads. Try it — Preview a delayed article layout
+- [StatusDot](https://rivetui.pratham.si/components/statusdot/) (Feedback): Pair a presence indicator with a readable status. Try it — Signal availability from focus mode
+- [Divider](https://rivetui.pratham.si/components/divider/) (Layout): Separate content with a labeled rule. Try it — Separate unread messages from read history
+- [AvatarGroup](https://rivetui.pratham.si/components/avatargroup/) (Data): Display initials with an overflow count. Try it — Expand the full attendance list
+- [Stat](https://rivetui.pratham.si/components/stat/) (Data): Highlight a metric and its change. Try it — Compare traffic against last week
+- [ListItem](https://rivetui.pratham.si/components/listitem/) (Data): Combine a title, supporting text and a trailing action. Try it — Edit a profile name in place
+- [Timeline](https://rivetui.pratham.si/components/timeline/) (Data): Show events in chronological order. Try it — Record stages of a print order
+- [DataTable](https://rivetui.pratham.si/components/datatable/) (Data): Compare records in a compact table. Try it — Filter a release queue by status
+- [CodeBlock](https://rivetui.pratham.si/components/codeblock/) (Data): Display selectable monospaced code. Try it — Translate a constant between Rust and TypeScript
+- [Shortcut](https://rivetui.pratham.si/components/shortcut/) (Data): Show the keys in a keyboard shortcut. Try it — Adapt a search shortcut to the keyboard
+- [Quote](https://rivetui.pratham.si/components/quote/) (Data): Highlight a quotation and its attribution. Try it — Rotate editorial marginalia
+- [BarChart](https://rivetui.pratham.si/components/barchart/) (Data): Compare labeled values with proportional bars. Try it — Compare weekday and weekend footfall
+- [PricingCard](https://rivetui.pratham.si/components/pricingcard/) (Layout): Present a plan with its price, benefits and action. Try it — Calculate a plan total for multiple months
+- [FeatureCard](https://rivetui.pratham.si/components/featurecard/) (Layout): Highlight a feature with an icon and a description. Try it — Compare included plan features
+- [LikeButton](https://rivetui.pratham.si/components/likebutton/) (Motion): Animate a heart when a favorite changes. Try it — Update a local applause count
+- [BookmarkButton](https://rivetui.pratham.si/components/bookmarkbutton/) (Motion): Mark an item to revisit with a spring animation. Try it — Add an article to a reading queue
+- [NotificationBell](https://rivetui.pratham.si/components/notificationbell/) (Motion): Ring a notification bell and clear the unread count. Try it — Read and clear the latest updates
+- [FlipCard](https://rivetui.pratham.si/components/flipcard/) (Motion): Turn a card over to reveal its reverse side. Try it — Check an answer before continuing
+- [RevealText](https://rivetui.pratham.si/components/revealtext/) (Motion): Reveal text with a short entrance animation. Try it — Reveal a puzzle clue on demand
+- [PulseButton](https://rivetui.pratham.si/components/pulsebutton/) (Motion): Draw attention to a call to action on hover or press. Try it — Launch a three second countdown
+- [TiltCard](https://rivetui.pratham.si/components/tiltcard/) (Motion): Rotate a card in perspective with pointer or touch. Try it — Inspect the flight log
+- [SpotlightCard](https://rivetui.pratham.si/components/spotlightcard/) (Motion): Follow touch or cursor position with a moving highlight. Try it — Explore the exposure
+- [MagneticButton](https://rivetui.pratham.si/components/magneticbutton/) (Motion): Pull the action toward the press position. Try it — Open a newsletter signup field
+- [Typewriter](https://rivetui.pratham.si/components/typewriter/) (Kinetic): Type a line once at a configurable speed. Try it — Rehearse a dialogue line
+- [ScrambleText](https://rivetui.pratham.si/components/scrambletext/) (Kinetic): Resolve shifting symbols into a message. Try it — Decode a custom call sign
+- [NumberTicker](https://rivetui.pratham.si/components/numberticker/) (Kinetic): Ease a whole number toward its target. Try it — Count a donation toward a goal
+- [StaggerText](https://rivetui.pratham.si/components/staggertext/) (Kinetic): Lift words into place in sequence. Try it — Proof the rhythm of a headline
+- [RotatingText](https://rivetui.pratham.si/components/rotatingtext/) (Kinetic): Cycle through words on demand. Try it — Match a project phase to a deliverable
+- [CommandPalette](https://rivetui.pratham.si/components/commandpalette/) (Navigation): Search commands and run a matching action. Try it — Run text transformations
+- [TagInput](https://rivetui.pratham.si/components/taginput/) (Forms): Add unique tags and remove them individually. Try it — Compose a hashtag footer
+- [FilterList](https://rivetui.pratham.si/components/filterlist/) (Data): Filter a list with a live result count. Try it — Count matching project phases
+- [PasswordMeter](https://rivetui.pratham.si/components/passwordmeter/) (Forms): Check length, numbers and symbols as you type. Try it — Check a sample against all three password rules
+- [Checklist](https://rivetui.pratham.si/components/checklist/) (Forms): Track completion by selected item indices. Try it — Unlock a release after three checks
+- [Poll](https://rivetui.pratham.si/components/poll/) (Data): Add a vote to baseline counts and compare shares. Try it — Preview the vote total before and after voting
+- [QuizCard](https://rivetui.pratham.si/components/quizcard/) (Feedback): Check an answer and retry. Try it — Give a hint after an incorrect answer
+- [FlashcardDeck](https://rivetui.pratham.si/components/flashcarddeck/) (Data): Study a deck one answer at a time. Try it — Track geography revision across cards
+- [TreeView](https://rivetui.pratham.si/components/treeview/) (Navigation): Expand multiple branches of a two-level tree. Try it — Count files in expanded folders
+- [SortableTable](https://rivetui.pratham.si/components/sortabletable/) (Data): Sort rows by column and reverse their order. Try it — Rank projects and filter quiet repositories
+- [PagedList](https://rivetui.pratham.si/components/pagedlist/) (Data): Browse a list by zero-based page index. Try it — Track the visible slice of a short list
+- [RangePicker](https://rivetui.pratham.si/components/rangepicker/) (Forms): Adjust lower and upper percentage bounds. Try it — Filter prints by a dollar price band
+- [SeekBar](https://rivetui.pratham.si/components/seekbar/) (Forms): Scrub a media position in seconds. Try it — Scrub through chapter captions
+- [Countdown](https://rivetui.pratham.si/components/countdown/) (Feedback): Start, pause or restart a countdown. Try it — Reveal a timed challenge answer
+- [Stopwatch](https://rivetui.pratham.si/components/stopwatch/) (Data): Time an activity and record laps. Try it — Measure a practice split in milliseconds
+- [ConfirmButton](https://rivetui.pratham.si/components/confirmbutton/) (Feedback): Require explicit confirmation before an action. Try it — Archive a draft with confirmation
+- [UndoToast](https://rivetui.pratham.si/components/undotoast/) (Feedback): Undo or dismiss an action notice. Try it — Recover a removed list item
+- [ReorderList](https://rivetui.pratham.si/components/reorderlist/) (Data): Move items up or down with accessible controls. Try it — Promote the top queue to a focus lane
+- [Dock](https://rivetui.pratham.si/components/dock/) (Navigation): Preview and select a destination. Try it — Switch between project workspaces
+- [ExpandableCard](https://rivetui.pratham.si/components/expandablecard/) (Layout): Unfold extra content beneath a summary. Try it — Unfold a travel diary with coordinates
+- [ReactionBar](https://rivetui.pratham.si/components/reactionbar/) (Motion): Toggle a reaction and animate the selection. Try it — Tally reactions to a proposal
+- [Keypad](https://rivetui.pratham.si/components/keypad/) (Forms): Enter or erase digits with a length limit. Try it — Enter a donation in cents
+- [ChatComposer](https://rivetui.pratham.si/components/chatcomposer/) (Forms): Compose and send a nonempty message with a character budget. Try it — Build a local message thread
+- [NotificationStack](https://rivetui.pratham.si/components/notificationstack/) (Feedback): Clear individual notices or the entire stack. Try it — Keep unread count in sync with dismissals
+- [AllocationSlider](https://rivetui.pratham.si/components/allocationslider/) (Forms): Split a percentage between two categories. Try it — Split a $600 budget between saving and spending
+- [OrbitCard](https://rivetui.pratham.si/components/orbitcard/) (Scenes): Three tilted orbital paths and moving satellites. Try it — Cycle mission waypoints
+- [Waveform](https://rivetui.pratham.si/components/waveform/) (Scenes): A sound wave with staggered peaks. Try it — Inspect sample amplitudes
+- [ConfettiBurst](https://rivetui.pratham.si/components/confettiburst/) (Scenes): Scatter colored paper from a central spark. Try it — Award a milestone badge
+- [RadarSweep](https://rivetui.pratham.si/components/radarsweep/) (Scenes): Scan concentric range rings for nearby targets. Try it — Filter nearby devices from a sample scan
+- [HelixCard](https://rivetui.pratham.si/components/helixcard/) (Scenes): Two strands twist around a common axis. Try it — Transcribe a DNA sequence to RNA
+- [RippleField](https://rivetui.pratham.si/components/ripplefield/) (Scenes): Radiate progressively larger ripples. Try it — Propagate a signal across local nodes
+- [CardFan](https://rivetui.pratham.si/components/cardfan/) (Scenes): Spread a hand of overlapping cards. Try it — Browse a swatch collection
+- [MeteorShower](https://rivetui.pratham.si/components/meteorshower/) (Scenes): Send a shower of light across a star field. Try it — Cycle a meteor calendar
+- [PixelGrid](https://rivetui.pratham.si/components/pixelgrid/) (Scenes): Pulse a matrix of tiles from the center. Try it — Generate a seeded pixel stamp
+- [Aperture](https://rivetui.pratham.si/components/aperture/) (Scenes): Open the rotating blades of a camera iris. Try it — Freeze a live caption as a snapshot
+- [DownloadButton](https://rivetui.pratham.si/components/downloadbutton/) (Icons): Drop an arrow into a tray. Try it — Export a note as a text file
+- [UploadButton](https://rivetui.pratham.si/components/uploadbutton/) (Icons): Lift an arrow from a tray. Try it — Stage a file and inspect its size
+- [SendButton](https://rivetui.pratham.si/components/sendbutton/) (Icons): Launch a folded paper plane. Try it — Send a message into a local outbox
+- [RefreshButton](https://rivetui.pratham.si/components/refreshbutton/) (Icons): Spin a circular arrow. Try it — Refresh a local clock
+- [TrashButton](https://rivetui.pratham.si/components/trashbutton/) (Icons): Lift a lid and shake the bin. Try it — Remove and restore a print
+- [CartButton](https://rivetui.pratham.si/components/cartbutton/) (Icons): Bounce the basket above its wheels. Try it — Add prints and calculate the cart subtotal
+- [SparkButton](https://rivetui.pratham.si/components/sparkbutton/) (Icons): Twinkle a cluster of stars. Try it — Generate a two word studio name
+- [MailButton](https://rivetui.pratham.si/components/mailbutton/) (Icons): Unfold the envelope flap. Try it — Open a sample inbox and mark it read
+- [ChartButton](https://rivetui.pratham.si/components/chartbutton/) (Icons): Raise columns in sequence. Try it — Switch analytics between orders and revenue
+- [SunButton](https://rivetui.pratham.si/components/sunbutton/) (Icons): Expand the rays around a sun. Try it — Invert the reading surface
+- [CodeButton](https://rivetui.pratham.si/components/codebutton/) (Icons): Separate brackets around a slash. Try it — Inspect the source behind a badge
+- [SearchButton](https://rivetui.pratham.si/components/searchbutton/) (Icons): Magnify a search lens. Try it — Open a searchable local library
+- [MercuryDock](https://rivetui.pratham.si/components/mercurydock/) (Liquid Glass): A quicksilver bead bridges three destinations. Use short names in a playful workspace. Try it — Navigate a compact workspace
+- [GravitySlider](https://rivetui.pratham.si/components/gravityslider/) (Liquid Glass): A suspended droplet stretches as intensity rises. Use for a tactile percentage. Try it — Compute the weight of a 2 kg object
+- [FluidTabs](https://rivetui.pratham.si/components/fluidtabs/) (Liquid Glass): Twin bubbles merge over a selected collection. Keep surrounding navigation quiet. Try it — Filter a photo roll
+- [CrystalCard](https://rivetui.pratham.si/components/crystalcard/) (Liquid Glass): Inspect a cut crystal by unfolding its hidden specimen note. Try it — Inspect and catalog a mineral specimen
+- [WaterLens](https://rivetui.pratham.si/components/waterlens/) (Liquid Glass): Sweep a magnifying droplet across a ruled field to tune zoom strength. Try it — Magnify a fine print sample
+- [TideSwitch](https://rivetui.pratham.si/components/tideswitch/) (Liquid Glass): Raise a glass tide to mute distractions during a focus session. Try it — Hide notifications during a writing session
+- [PrismMixer](https://rivetui.pratham.si/components/prismmixer/) (Liquid Glass): Split white light into a moving spectrum for a color temperature mix. Try it — Proof a warm or cool color wash
+- [GlassHourglass](https://rivetui.pratham.si/components/glasshourglass/) (Liquid Glass): Drain luminous sand between two vessels for measured time progress. Try it — Time a five second breathing break
+- [DewCheckbox](https://rivetui.pratham.si/components/dewcheckbox/) (Liquid Glass): A bead of dew settles into a check mark. Use for an optional preference. Try it — Keep a copy after clearing the editor
+- [LavaLamp](https://rivetui.pratham.si/components/lavalamp/) (Liquid Glass): Separate glowing wax into weightless pockets for an ambient mode. Try it — Change the ambient reading light
+- [IceVault](https://rivetui.pratham.si/components/icevault/) (Liquid Glass): Slide transparent frost panels apart to read a policy. Never use for secret storage. Try it — Explain access before inviting an editor
+- [PearlStepper](https://rivetui.pratham.si/components/pearlstepper/) (Liquid Glass): Count individual units on a curved strand from zero to ten. Try it — Estimate a bracelet quote
+- [HaloPicker](https://rivetui.pratham.si/components/halopicker/) (Liquid Glass): Sample three iridescent gemstone finishes with a moving rim of light. Try it — Preview a gemstone finish
+- [BottleGauge](https://rivetui.pratham.si/components/bottlegauge/) (Liquid Glass): Fill a corked glass vessel to show remaining capacity. Try it — Track water in a one litre flask
+- [BubbleLaunch](https://rivetui.pratham.si/components/bubblelaunch/) (Liquid Glass): Let buoyant glass beads escape a nozzle on a lightweight send action. Try it — Release a wish into a local sky
+- [BlackHoleDelete](https://rivetui.pratham.si/components/blackholedelete/) (Cinematic): Collapse a star field into a singularity. Connect to an undoable discard or a confirmation. Try it — Discard a draft with a recovery path
+- [PortalButton](https://rivetui.pratham.si/components/portalbutton/) (Cinematic): Rush through nested luminous doorways to enter a new space. Try it — Enter a local title designer
+- [EclipseLoader](https://rivetui.pratham.si/components/eclipseloader/) (Cinematic): A dark disc crosses a glowing corona. Supply measured render progress. Try it — Measure a local batch of 12 labels
+- [PaperUniverse](https://rivetui.pratham.si/components/paperuniverse/) (Cinematic): Unfold a miniature skyline from the pages of a travel journal. Try it — Open a travel note with its location
+- [TimeTravelSlider](https://rivetui.pratham.si/components/timetravelslider/) (Cinematic): Scrub a tree from snow through blossom and autumn across a year. Try it — Scrub through a seasonal planting calendar
+- [FilmReel](https://rivetui.pratham.si/components/filmreel/) (Cinematic): Advance a perforated film strip through eleven numbered frames. Try it — Step through a ball animation frame by frame
+- [AuroraCurtain](https://rivetui.pratham.si/components/auroracurtain/) (Cinematic): Sweep pleated aurora ribbons over a night ridge for a display mode. Try it — Apply a polar filter to a night caption
+- [StarlightTicket](https://rivetui.pratham.si/components/starlightticket/) (Cinematic): Tear a star punched ticket to reveal seating details. Try it — Reveal a cinema ticket and seat coordinates
+- [SunsetScrubber](https://rivetui.pratham.si/components/sunsetscrubber/) (Cinematic): Steer a sun along its arc above layered dunes to preview daylight. Try it — Grade the daylight in a skyline
+- [CometSend](https://rivetui.pratham.si/components/cometsend/) (Cinematic): Accelerate a comet and its particle tail for a short transmission. Try it — Transmit a call sign to a local receiver
+- [CinemaShutter](https://rivetui.pratham.si/components/cinemashutter/) (Cinematic): Close staggered shutter blades over a frame for a preview preference. Try it — Hide attribution during blind judging
+- [LighthouseBeacon](https://rivetui.pratham.si/components/lighthousebeacon/) (Cinematic): Swing a beam across coastal rocks to show a broadcast setting. Try it — Gate a public channel preview
+- [TrainWindow](https://rivetui.pratham.si/components/trainwindow/) (Cinematic): Slide foreground poles past three distant horizons to choose a route. Try it — Compare rail routes and journey times
+- [HourOfRain](https://rivetui.pratham.si/components/hourofrain/) (Cinematic): Control the density of a diagonal storm over a city skyline. Try it — Calculate rainfall collected on a 10 m² roof
+- [RocketStage](https://rivetui.pratham.si/components/rocketstage/) (Cinematic): Follow a rocket above the clouds during a measured deployment. Try it — Rehearse a launch checklist
+- [NeuralOrb](https://rivetui.pratham.si/components/neuralorb/) (AI Native): Map live agent activity to a breathing mesh sphere. Use zero when idle. Try it — Inspect a simulated worker pool
+- [AgentSwarm](https://rivetui.pratham.si/components/agentswarm/) (AI Native): Move a swarm between three specialist agents. Bind the index to the selected worker. Try it — Switch roles in a coding workflow
+- [ContextGalaxy](https://rivetui.pratham.si/components/contextgalaxy/) (AI Native): Orbit three source sets around the active reference. Connect selection to context inspection. Try it — Choose a context excerpt for a prompt
+- [TokenGarden](https://rivetui.pratham.si/components/tokengarden/) (AI Native): Grow leaves as the context window fills. Supply actual token usage as a percent. Try it — Estimate a prompt budget from character count
+- [ReasoningLoom](https://rivetui.pratham.si/components/reasoningloom/) (AI Native): Weave public task milestones into a fabric. Pass completed steps and omit private reasoning. Try it — Track a writing workflow as steps are checked
+- [VoiceNebula](https://rivetui.pratham.si/components/voicenebula/) (AI Native): Feed measured audio amplitude into a cloud of filaments. No microphone access is requested. Try it — Rehearse input levels with sample audio peaks
+- [MemoryReef](https://rivetui.pratham.si/components/memoryreef/) (AI Native): Branch coral when a user opts into memory. Connect to the actual retention setting. Try it — Reuse a preference across local drafts
+- [ConfidenceHalo](https://rivetui.pratham.si/components/confidencehalo/) (AI Native): Light calibrated arcs around an estimate. Use only when confidence has been measured. Try it — Measure agreement across five reviewers
+- [PromptForge](https://rivetui.pratham.si/components/promptforge/) (AI Native): Strike sparks from a prompt on submission. Wire the callback to your request handler. Try it — Build a structured prompt from a topic
+- [GuardrailGate](https://rivetui.pratham.si/components/guardrailgate/) (AI Native): Slide a pair of gates to indicate explicit consent. Enforce permissions in the host. Try it — Require consent before running a local word count
+- [ModelCarousel](https://rivetui.pratham.si/components/modelcarousel/) (AI Native): Cycle three interlocking model cores to balance speed and capability. Try it — Compare sample model routing policies
+- [InferencePulse](https://rivetui.pratham.si/components/inferencepulse/) (AI Native): Map measured inference load to a pulse on a phosphor trace. Try it — Monitor a sample inference queue
+- [CostOrbit](https://rivetui.pratham.si/components/costorbit/) (AI Native): Track consumed budget with a coin orbit. Convert actual spend to percent first. Try it — Plan a model budget in dollars
+- [RetrievalRadar](https://rivetui.pratham.si/components/retrievalradar/) (AI Native): A scanning beam finds three retrieval scopes. Let users choose where to search. Try it — Limit retrieval to a sample source
+- [CitationStack](https://rivetui.pratham.si/components/citationstack/) (AI Native): Fan a stack of references to reveal a short citation for a claim. Try it — Inspect a sample source and supporting excerpt
+- [ToolChain](https://rivetui.pratham.si/components/toolchain/) (AI Native): Join links as tools finish. Only report public completed calls. Try it — Trace a local parse and index pipeline
+- [TemperatureFlame](https://rivetui.pratham.si/components/temperatureflame/) (AI Native): Sculpt a flame to adjust sampling intensity. Map 0–100 to the model range. Try it — Map sampling temperature to a 0–2 range
+- [EmbeddingMap](https://rivetui.pratham.si/components/embeddingmap/) (AI Native): Separate a projected point cloud into three selectable topic clusters. Try it — Browse sample semantic neighborhoods
+- [StreamRibbon](https://rivetui.pratham.si/components/streamribbon/) (AI Native): Drive a braided stream from normalized output rate. Stop at zero when idle. Try it — Measure typing throughput in a ten second window
+- [HumanHandoff](https://rivetui.pratham.si/components/humanhandoff/) (AI Native): Pass a bright baton from a machine to a hand for a review preference. Try it — Route a local draft to a human review queue
+- [ElasticMenu](https://rivetui.pratham.si/components/elasticmenu/) (Physics): Stretch an elastic cord between three anchors to move through a small menu. Try it — Navigate personal dashboard sections
+- [MagneticCheckbox](https://rivetui.pratham.si/components/magneticcheckbox/) (Physics): Collect scattered magnetic filings into a check when precision mode is enabled. Try it — Snap a marker to ten unit grid lines
+- [InkSwitch](https://rivetui.pratham.si/components/inkswitch/) (Physics): Spread ink through a paper field for an expressive drawing preference. Try it — Soft proof a print in monochrome
+- [OrigamiUpload](https://rivetui.pratham.si/components/origamiupload/) (Physics): Fold a sheet into a plane to request file selection. Pass your platform picker as onPress. Try it — Fold a local attachment into a draft
+- [GravityGrid](https://rivetui.pratham.si/components/gravitygrid/) (Physics): Repack nine weighted tiles to preview a layout selection. Try it — Reflow a gallery between list grid and stack
+- [NewtonCounter](https://rivetui.pratham.si/components/newtoncounter/) (Physics): Transfer momentum between pendulums to count up or down within ten. Try it — Count impacts worth ten points each
+- [SpringScale](https://rivetui.pratham.si/components/springscale/) (Physics): Stretch a suspended coil and brass weight to set resistance. Try it — Calculate spring force for a 20 N/m spring
+- [DominoRun](https://rivetui.pratham.si/components/dominorun/) (Physics): Topple a line of colored dominoes to launch a sequence. Try it — Advance a dependent task sequence
+- [PendulumTempo](https://rivetui.pratham.si/components/pendulumtempo/) (Physics): Shorten a metronome arm to increase relative tempo. Try it — Convert tempo to milliseconds per beat
+- [GyroLock](https://rivetui.pratham.si/components/gyrolock/) (Physics): Align concentric gimbals to lock orientation in a viewer. Try it — Lock a photo rotation tool
+- [PressureGauge](https://rivetui.pratham.si/components/pressuregauge/) (Physics): Point a needle at a calibrated dial for measured pressure. Try it — Adjust sample pump pressure
+- [BouncePad](https://rivetui.pratham.si/components/bouncepad/) (Physics): Compress a trampoline under a rebounding ball for replay. Try it — Restart a practice attempt
+- [PetalPicker](https://rivetui.pratham.si/components/petalpicker/) (Organic): Grow petals in three distinct stages to select a bloom. Try it — Preview flower arrangements by bloom stage
+- [FireflyJar](https://rivetui.pratham.si/components/fireflyjar/) (Organic): Gather fireflies into a jar to switch on a gentle night light. Try it — Illuminate a night reading sample
+- [VineProgress](https://rivetui.pratham.si/components/vineprogress/) (Organic): Uncurl a climbing vine with each percentage of completed work. Try it — Grow a vine as habits are completed
+- [ButterflyFold](https://rivetui.pratham.si/components/butterflyfold/) (Organic): Open paired wings to reveal a single learning note. Try it — Explore the stages of a butterfly
+- [RipplePond](https://rivetui.pratham.si/components/ripplepond/) (Organic): Drop a pebble and watch widening ripples for a quiet acknowledgement. Try it — Count stones skipped across a pond
+- [WindGrass](https://rivetui.pratham.si/components/windgrass/) (Organic): Bend a field of grass to control wind strength. Try it — Move a paper kite with wind speed
+- [SeedCounter](https://rivetui.pratham.si/components/seedcounter/) (Organic): Split a pod to count up to ten individual seeds. Try it — Plan spacing in a seed row
+- [CoralFan](https://rivetui.pratham.si/components/coralfan/) (Organic): Vary the angle of a branching coral fan to set complexity. Try it — Set branching depth in a binary tree
+- [JellyfishPulse](https://rivetui.pratham.si/components/jellyfishpulse/) (Organic): Map a live signal to trailing tentacles and a luminous bell. Try it — Preview a sample pulse amplitude
+- [FeatherSwitch](https://rivetui.pratham.si/components/featherswitch/) (Organic): Fold a feather around its spine to select quiet mode. Try it — Hide distracting counters while reading
+- [TidalType](https://rivetui.pratham.si/components/tidaltype/) (Typography): Replay a traveling wave across a short title for a water themed introduction. Try it — Shape a moving masthead
+- [SplitFlap](https://rivetui.pratham.si/components/splitflap/) (Typography): Flip mechanical letter tiles for a departure board or location name. Try it — Edit a departure board destination
+- [GravityType](https://rivetui.pratham.si/components/gravitytype/) (Typography): Drop each letter onto a baseline at its own pace for a bold opening. Try it — Drop a title into an opening sequence
+- [OrbitType](https://rivetui.pratham.si/components/orbittype/) (Typography): Rotate characters around a seal for a compact maker mark. Try it — Proof a circular seal
+- [RibbonType](https://rivetui.pratham.si/components/ribbontype/) (Typography): Weave letters into a twisting print ribbon for a welcome. Try it — Design a welcome banner
+- [EchoType](https://rivetui.pratham.si/components/echotype/) (Typography): Trail offset afterimages behind a short word for a sound related title. Try it — Rehearse an echoed refrain
+- [StencilType](https://rivetui.pratham.si/components/stenciltype/) (Typography): Stamp individual blocks of type onto an industrial label. Try it — Proof a stencil stamp
+- [ConstellationType](https://rivetui.pratham.si/components/constellationtype/) (Typography): Connect letter stars to form a small constellation for a chapter title. Try it — Spell a night sky call sign
+- [HoloDeck](https://rivetui.pratham.si/components/holodeck/) (Spatial): Tilt a stack of projected planes to choose a viewing angle. Try it — Read projected dimensions of a parcel
+- [TunnelZoom](https://rivetui.pratham.si/components/tunnelzoom/) (Spatial): Move a vanishing point through a corridor of wire frames to adjust depth. Try it — Move toward a vanishing point
+- [ParallaxAtlas](https://rivetui.pratham.si/components/parallaxatlas/) (Spatial): Shift contour layers at different speeds to inspect an atlas. Try it — Inspect layers of a coastal map
+- [CubeNavigator](https://rivetui.pratham.si/components/cubenavigator/) (Spatial): Rotate a wire cube to choose one of three named faces. Try it — Choose a surface for a shipping label
+- [StackElevator](https://rivetui.pratham.si/components/stackelevator/) (Spatial): Raise a bright elevator through a ten story cutaway starting at ground level. Try it — Find a floor in a building directory
+- [FoldSpace](https://rivetui.pratham.si/components/foldspace/) (Spatial): Unpack a cube into its flat net to reveal dimensions. Try it — Calculate box volume from unfolded dimensions

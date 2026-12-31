@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Toggle } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Toggle label=\"Bold\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Toggle } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Toggle label=\"Bold\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Toggle } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Toggle label=\"Bold\" value={v} onValueChange={set} />\n      <span style={{ fontWeight: v ? \"900\" : \"400\", fontSize: 24 }}>\n        {\"The evening edition\"}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { ToggleTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Emphasize a headline",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Toggle } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Toggle label=\"Bold\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { Toggle } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Toggle label=\"Bold\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Toggle } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Toggle label=\"Bold\" value={v} onValueChange={set} />\n      <Text style={{ fontWeight: v ? \"900\" : \"400\", fontSize: 24 }}>\n        {\"The evening edition\"}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { ToggleTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

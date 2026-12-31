@@ -22,8 +22,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Waveform } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Waveform\n      label=\"Voice preview\"\n      onPress={() => console.log(\"Voice preview\")}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Waveform } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Waveform\n      label=\"Voice preview\"\n      onPress={() => console.log(\"Voice preview\")}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Progress, Waveform } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Waveform\n        label=\"Next sample\"\n        onPress={() => {\n          set((v + 1) % 4);\n        }}\n      />\n      <Progress aria-label=\"Peak\" value={[24, 87, 56, 12][v]} />\n      <span>{\"Peak · \" + [24, 87, 56, 12][v] + \"%\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { WaveformTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Inspect sample amplitudes",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Waveform } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Waveform\n      label=\"Voice preview\"\n      onPress={() => console.log(\"Voice preview\")}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { Waveform } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Waveform\n      label=\"Voice preview\"\n      onPress={() => console.log(\"Voice preview\")}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Progress, Waveform } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Waveform\n        label=\"Next sample\"\n        onPress={() => {\n          set((v + 1) % 4);\n        }}\n      />\n      <Progress label=\"Peak\" value={[24, 87, 56, 12][v]} />\n      <Text>{\"Peak · \" + [24, 87, 56, 12][v] + \"%\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { WaveformTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

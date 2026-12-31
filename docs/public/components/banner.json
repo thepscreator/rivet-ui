@@ -14,8 +14,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Banner } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Banner message=\"Version 0.2 is ready to install.\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Banner } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Banner message=\"Version 0.2 is ready to install.\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, Banner } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      {v ? (\n        <Banner\n          message=\"Maintenance at 22:00 UTC\"\n          onDismiss={() => set(false)}\n        />\n      ) : (\n        <Button\n          disabled={false}\n          onClick={() => {\n            set(true);\n          }}\n        >\n          {\"Show notice\"}\n        </Button>\n      )}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { BannerTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Dismiss a maintenance notice for this session",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -28,6 +31,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Banner } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Banner message=\"Version 0.2 is ready to install.\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { Banner } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Banner message=\"Version 0.2 is ready to install.\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, Banner } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      {v ? (\n        <Banner\n          message=\"Maintenance at 22:00 UTC\"\n          onDismiss={() => set(false)}\n        />\n      ) : (\n        <Button\n          disabled={false}\n          onPress={() => {\n            set(true);\n          }}\n        >\n          {\"Show notice\"}\n        </Button>\n      )}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { BannerTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

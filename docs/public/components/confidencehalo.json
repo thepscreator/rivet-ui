@@ -12,10 +12,17 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { ConfidenceHalo } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <ConfidenceHalo label=\"Confidence\" value={81} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ConfidenceHalo } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <ConfidenceHalo label=\"Confidence\" value={81} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { ChipGroup, ConfidenceHalo } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState([0, 1]);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <ConfidenceHalo\n        label=\"Agreement\"\n        value={20 * v.length}\n        valueText={v.length + \" of 5\"}\n      />\n      <ChipGroup\n        items={[\"A\", \"B\", \"C\", \"D\", \"E\"]}\n        value={v}\n        onValueChange={set}\n      />\n      <span>{v.length >= 4 ? \"Consensus\" : \"Needs review\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { ConfidenceHaloTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Measure agreement across five reviewers",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -26,8 +33,14 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { ConfidenceHalo } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <ConfidenceHalo label=\"Confidence\" value={81} />;\n}\n"
+    "example": "import React from \"react\";\nimport { ConfidenceHalo } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <ConfidenceHalo label=\"Confidence\" value={81} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { ChipGroup, ConfidenceHalo } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState([0, 1]);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <ConfidenceHalo\n        label=\"Agreement\"\n        value={20 * v.length}\n        valueText={v.length + \" of 5\"}\n      />\n      <ChipGroup\n        items={[\"A\", \"B\", \"C\", \"D\", \"E\"]}\n        value={v}\n        onValueChange={set}\n      />\n      <Text>{v.length >= 4 ? \"Consensus\" : \"Needs review\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { ConfidenceHaloTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

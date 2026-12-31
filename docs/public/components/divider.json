@@ -10,8 +10,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Divider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Divider label=\"or continue with\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Divider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Divider label=\"or continue with\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, Divider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <span>{\"10:40 · Morning brief\"}</span>\n      {v && <Divider label=\"Unread\" />}\n      <span>{\"12:00 · Lunch?\"}</span>\n      <Button\n        disabled={false}\n        onClick={() => {\n          set(!v);\n        }}\n      >\n        {v ? \"Mark read\" : \"Mark unread\"}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { DividerTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Separate unread messages from read history",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -20,6 +23,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Divider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Divider label=\"or continue with\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { Divider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Divider label=\"or continue with\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, Divider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Text>{\"10:40 · Morning brief\"}</Text>\n      {v && <Divider label=\"Unread\" />}\n      <Text>{\"12:00 · Lunch?\"}</Text>\n      <Button\n        disabled={false}\n        onPress={() => {\n          set(!v);\n        }}\n      >\n        {v ? \"Mark read\" : \"Mark unread\"}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { DividerTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

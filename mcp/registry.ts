@@ -7,10 +7,13 @@ type Binding = {
   import: string;
   props: Record<string, { type: string; required: boolean }>;
   example: string;
+  recipe: string;
+  recipeImport: string;
 };
 type Entry = {
   name: string;
   description: string;
+  task: string;
   group: string;
   web: Binding;
   native: Binding;
@@ -101,7 +104,10 @@ export function createRegistry(catalog: Catalog, version: string) {
       name: e.name,
       group: e.group,
       description: e.description,
-      docs: catalog.homepage + "/components/" + e.name.toLowerCase()+"/",
+      task: e.task,
+      recipe: b.recipe,
+      recipeImport: b.recipeImport,
+      docs: catalog.homepage + "/components/" + e.name.toLowerCase() + "/",
       props: b.props,
       example: b.example,
     };
@@ -117,6 +123,7 @@ export function createRegistry(catalog: Catalog, version: string) {
     name: z.string(),
     group: z.string(),
     description: z.string(),
+    task: z.string(),
   };
   const managers = {
     npm: "npm install --save-exact",
@@ -147,11 +154,16 @@ export function createRegistry(catalog: Catalog, version: string) {
       {
         title: "Discover Rivet components",
         description:
-          "List or search the offline catalog by name, group or description. Leave query empty to browse. Use nextOffset for more results.",
+          "List or search the offline catalog by name, task, group or description. Leave query empty to browse. Use nextOffset for more results.",
         inputSchema: z.strictObject({
           query: z.string().trim().max(120).default(""),
           group: z.enum(groups).optional(),
-          limit: z.number().int().min(1).max(catalog.components.length).default(20),
+          limit: z
+            .number()
+            .int()
+            .min(1)
+            .max(catalog.components.length)
+            .default(20),
           offset: z.number().int().min(0).default(0),
         }),
         outputSchema: {
@@ -171,7 +183,7 @@ export function createRegistry(catalog: Catalog, version: string) {
             (e) =>
               normalize(e.name).includes(q) ||
               terms.every((t) =>
-                (e.name + " " + e.group + " " + e.description)
+                (e.name + " " + e.group + " " + e.description + " " + e.task)
                   .toLowerCase()
                   .includes(t),
               ),
@@ -189,7 +201,8 @@ export function createRegistry(catalog: Catalog, version: string) {
             : {}),
           components: hits
             .slice(offset, offset + limit)
-            .map(({ name, group, description }) => ({
+            .map(({ name, group, description, task }) => ({
+              task,
               name,
               group,
               description,
@@ -202,13 +215,15 @@ export function createRegistry(catalog: Catalog, version: string) {
       {
         title: "Get Rivet props and usage",
         description:
-          "Fetch the platform-specific prop types, required fields, import path, setup instructions, docs and a complete TSX example.",
+          "Fetch the platform-specific prop types, required fields, import path, setup instructions, docs a minimal example, and a stateful task recipe in TSX.",
         inputSchema: z.strictObject({ name: component, platform }),
         outputSchema: {
           ...base,
           ...summary,
           docs: z.string(),
           example: z.string(),
+          recipe: z.string(),
+          recipeImport: z.string(),
           props: z.record(
             z.string(),
             z.object({ type: z.string(), required: z.boolean() }),
@@ -230,7 +245,11 @@ export function createRegistry(catalog: Catalog, version: string) {
         title: "Get Rivet examples",
         description:
           "Return a combined named import and separate runnable TSX examples. Use each example as its own module, then adapt callbacks and state.",
-        inputSchema: z.strictObject({ names, platform }),
+        inputSchema: z.strictObject({
+          names,
+          platform,
+          mode: z.enum(["example", "recipe"]).default("example"),
+        }),
         outputSchema: {
           ...base,
           imports: z.string(),
@@ -238,7 +257,7 @@ export function createRegistry(catalog: Catalog, version: string) {
         },
         annotations: read,
       },
-      ({ names, platform }) => {
+      ({ names, platform, mode }) => {
         try {
           const items = [...new Set(names.map(lookup))];
           const config = setup(platform);
@@ -246,13 +265,27 @@ export function createRegistry(catalog: Catalog, version: string) {
             ...config,
             imports:
               "import { " +
-              items.map((e) => e.name).join(", ") +
+              [
+                ...new Set(
+                  items.flatMap((e) =>
+                    mode === "example"
+                      ? [e.name]
+                      : (describe(e, platform)
+                          .recipe.match(
+                            /import \{([^}]+)\} from "@thepscreator/,
+                          )?.[1]
+                          .split(",")
+                          .map((n) => n.trim())
+                          .filter(Boolean) ?? [e.name]),
+                  ),
+                ),
+              ].join(", ") +
               ' } from "' +
               config.entry +
               '";',
             examples: items.map((e) => ({
               name: e.name,
-              tsx: describe(e, platform).example,
+              tsx: describe(e, platform)[mode],
             })),
           });
         } catch (e) {
@@ -379,7 +412,7 @@ export function createRegistry(catalog: Catalog, version: string) {
                   " project. Inspect current dependencies first. Ask before installing or changing versions. " +
                   record.guidance +
                   " Adapt the following TSX, wire up real callbacks and run relevant checks.\n" +
-                  record.example,
+                  record.recipe,
               },
             },
           ],

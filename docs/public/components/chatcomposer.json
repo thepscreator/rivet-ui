@@ -30,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { ChatComposer } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ChatComposer limit={240} onSend={(message) => console.log(message)} />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ChatComposer } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ChatComposer limit={240} onSend={(message) => console.log(message)} />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { ChatComposer } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState([] as string[]);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <span>{v.join(\"\\n\") || \"Local conversation\"}</span>\n      <ChatComposer limit={240} onSend={(msg) => set([...v, msg])} />\n    </div>\n  );\n}\n",
+    "recipeImport": "import { ChatComposerTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Build a local message thread",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -60,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { ChatComposer } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ChatComposer limit={240} onSend={(message) => console.log(message)} />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { ChatComposer } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ChatComposer limit={240} onSend={(message) => console.log(message)} />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { ChatComposer } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState([] as string[]);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Text>{v.join(\"\\n\") || \"Local conversation\"}</Text>\n      <ChatComposer limit={240} onSend={(msg) => set([...v, msg])} />\n    </View>\n  );\n}\n",
+    "recipeImport": "import { ChatComposerTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

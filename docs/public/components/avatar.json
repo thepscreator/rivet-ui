@@ -38,8 +38,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Avatar } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Avatar>JD</Avatar>;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Avatar } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Avatar>JD</Avatar>;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Avatar, Input } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"Ada Chen\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        aria-label=\"Display name\"\n        placeholder=\"Display name\"\n        value={v}\n        onChange={(e) => set(e.currentTarget.value)}\n      />\n      <Avatar>\n        {v\n          .trim()\n          .split(/\\s+/)\n          .slice(0, 2)\n          .map((s) => s.charAt(0))\n          .join(\"\")\n          .toUpperCase() || \"?\"}\n      </Avatar>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { AvatarTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Build initials from a display name",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Avatar } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Avatar>JD</Avatar>;\n}\n"
+    "example": "import React from \"react\";\nimport { Avatar } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Avatar>JD</Avatar>;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Avatar, Input } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"Ada Chen\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        accessibilityLabel=\"Display name\"\n        placeholder=\"Display name\"\n        value={v}\n        onChangeText={set}\n      />\n      <Avatar>\n        {v\n          .trim()\n          .split(/\\s+/)\n          .slice(0, 2)\n          .map((s) => s.charAt(0))\n          .join(\"\")\n          .toUpperCase() || \"?\"}\n      </Avatar>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { AvatarTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -9,6 +9,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -26,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { PendulumTempo } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PendulumTempo label=\"Tempo\" defaultValue={69} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { PendulumTempo } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PendulumTempo label=\"Tempo\" defaultValue={69} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { PendulumTempo } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(69);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <PendulumTempo\n        label=\"Tempo\"\n        value={v}\n        onValueChange={set}\n        valueText={60 + v + \" BPM\"}\n      />\n      <span>{Math.round(60000 / (60 + v)) + \" ms per beat\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { PendulumTempoTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Convert tempo to milliseconds per beat",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -35,6 +42,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -52,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { PendulumTempo } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PendulumTempo label=\"Tempo\" defaultValue={69} />;\n}\n"
+    "example": "import React from \"react\";\nimport { PendulumTempo } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PendulumTempo label=\"Tempo\" defaultValue={69} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { PendulumTempo } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(69);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <PendulumTempo\n        label=\"Tempo\"\n        value={v}\n        onValueChange={set}\n        valueText={60 + v + \" BPM\"}\n      />\n      <Text>{Math.round(60000 / (60 + v)) + \" ms per beat\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { PendulumTempoTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

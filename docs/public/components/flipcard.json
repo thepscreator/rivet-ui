@@ -30,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { FlipCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FlipCard front=\"What is Rivet?\" back=\"A Rust-powered UI library.\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { FlipCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FlipCard front=\"What is Rivet?\" back=\"A Rust-powered UI library.\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { FlipCard } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <FlipCard\n        front=\"What is Rivet?\"\n        back=\"A Rust-powered UI library.\"\n        value={v}\n        onValueChange={set}\n      />\n      <span>\n        {v\n          ? \"Remember · Rust generates the library\"\n          : \"Recall the answer before flipping\"}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { FlipCardTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Check an answer before continuing",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -60,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { FlipCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FlipCard front=\"What is Rivet?\" back=\"A Rust-powered UI library.\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { FlipCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FlipCard front=\"What is Rivet?\" back=\"A Rust-powered UI library.\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { FlipCard } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <FlipCard\n        front=\"What is Rivet?\"\n        back=\"A Rust-powered UI library.\"\n        value={v}\n        onValueChange={set}\n      />\n      <Text>\n        {v\n          ? \"Remember · Rust generates the library\"\n          : \"Recall the answer before flipping\"}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { FlipCardTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

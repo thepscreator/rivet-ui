@@ -58,8 +58,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Switch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Switch aria-label=\"Enabled\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Switch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Switch aria-label=\"Enabled\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Switch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Switch aria-label=\"Privacy\" checked={v} onChange={() => set(!v)} />\n      <span\n        style={{\n          backgroundColor: \"#212338\",\n          color: \"white\",\n          padding: 18,\n          borderRadius: 12,\n          fontSize: 18,\n          fontWeight: \"600\",\n        }}\n      >\n        {v ? \"••••••\" : \"$1,840.00\"}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { SwitchTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Mask a balance in privacy mode",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -92,6 +95,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Switch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [value, set] = React.useState(false);\n  return (\n    <Switch accessibilityLabel=\"Enabled\" value={value} onValueChange={set} />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { Switch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [value, set] = React.useState(false);\n  return (\n    <Switch accessibilityLabel=\"Enabled\" value={value} onValueChange={set} />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Switch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Switch accessibilityLabel=\"Privacy\" value={v} onValueChange={set} />\n      <Text\n        style={{\n          backgroundColor: \"#212338\",\n          color: \"white\",\n          padding: 18,\n          borderRadius: 12,\n          fontSize: 18,\n          fontWeight: \"600\",\n        }}\n      >\n        {v ? \"••••••\" : \"$1,840.00\"}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { SwitchTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

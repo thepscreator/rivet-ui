@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { MemoryReef } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <MemoryReef label=\"Remember preferences\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { MemoryReef } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <MemoryReef label=\"Remember preferences\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, Toggle, MemoryReef } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [compact, setCompact] = React.useState(false);\n  const [draft, newDraft] = React.useState(1);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <MemoryReef label=\"Remember preferences\" value={v} onValueChange={set} />\n      <Toggle\n        label=\"Compact layout\"\n        value={compact}\n        onValueChange={setCompact}\n      />\n      <Button\n        disabled={false}\n        onClick={() => {\n          newDraft((n) => n + 1);\n          if (!v) setCompact(false);\n        }}\n      >\n        {\"New draft\"}\n      </Button>\n      <span style={{ padding: compact ? 4 : 24 }}>{\"Draft \" + draft}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { MemoryReefTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Reuse a preference across local drafts",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { MemoryReef } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <MemoryReef label=\"Remember preferences\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { MemoryReef } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <MemoryReef label=\"Remember preferences\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, Toggle, MemoryReef } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [compact, setCompact] = React.useState(false);\n  const [draft, newDraft] = React.useState(1);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <MemoryReef label=\"Remember preferences\" value={v} onValueChange={set} />\n      <Toggle\n        label=\"Compact layout\"\n        value={compact}\n        onValueChange={setCompact}\n      />\n      <Button\n        disabled={false}\n        onPress={() => {\n          newDraft((n) => n + 1);\n          if (!v) setCompact(false);\n        }}\n      >\n        {\"New draft\"}\n      </Button>\n      <Text style={{ padding: compact ? 4 : 24 }}>{\"Draft \" + draft}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { MemoryReefTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

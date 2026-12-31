@@ -9,6 +9,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -26,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { StackElevator } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <StackElevator label=\"Floor\" defaultValue={4} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { StackElevator } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <StackElevator label=\"Floor\" defaultValue={4} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { StackElevator } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(4);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <StackElevator\n        label=\"Floor\"\n        value={v}\n        onValueChange={set}\n        valueText={v ? \"L\" + v : \"G\"}\n      />\n      <span>\n        {\n          [\n            \"Lobby\",\n            \"Café\",\n            \"Library\",\n            \"Studio\",\n            \"Lab\",\n            \"Garden\",\n            \"Cinema\",\n            \"Gallery\",\n            \"Lounge\",\n            \"Library annex\",\n            \"Roof\",\n          ][v]\n        }\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { StackElevatorTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Find a floor in a building directory",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -35,6 +42,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -52,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { StackElevator } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <StackElevator label=\"Floor\" defaultValue={4} />;\n}\n"
+    "example": "import React from \"react\";\nimport { StackElevator } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <StackElevator label=\"Floor\" defaultValue={4} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { StackElevator } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(4);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <StackElevator\n        label=\"Floor\"\n        value={v}\n        onValueChange={set}\n        valueText={v ? \"L\" + v : \"G\"}\n      />\n      <Text>\n        {\n          [\n            \"Lobby\",\n            \"Café\",\n            \"Library\",\n            \"Studio\",\n            \"Lab\",\n            \"Garden\",\n            \"Cinema\",\n            \"Gallery\",\n            \"Lounge\",\n            \"Library annex\",\n            \"Roof\",\n          ][v]\n        }\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { StackElevatorTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

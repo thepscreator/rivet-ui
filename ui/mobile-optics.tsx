@@ -47,10 +47,28 @@ const rim = {
   borderRadius: 60,
 } as const;
 const white = { color: "white", fontWeight: "600" } as const;
-export function Dusk({ label, value, set, disabled }: DuskProps) {
+export function Dusk({
+  label,
+  value,
+  set,
+  disabled,
+  onProgressChange,
+}: DuskProps) {
+  const progress = useRef(onProgressChange);
+  useEffect(() => {
+    progress.current = onProgressChange;
+  }, [onProgressChange]);
   const [w, width] = useState(300);
   const phase = useSlide(+value);
   const reduced = useReduced();
+  const watching = !!onProgressChange;
+  useEffect(() => {
+    if (!watching) return;
+    const id = phase.addListener(({ value: n }) =>
+      progress.current?.(Math.max(0, Math.min(1, n))),
+    );
+    return () => phase.removeListener(id);
+  }, [phase, watching]);
   const pos = useRef(+value);
   const live = useRef({ w, value, set, disabled, reduced });
   live.current = { w, value, set, disabled, reduced };
@@ -217,7 +235,7 @@ export function Dusk({ label, value, set, disabled }: DuskProps) {
     </View>
   );
 }
-export function Sky({ label, value, set, disabled }: SkyProps) {
+export function Sky({ label, value, set, disabled, valueText }: SkyProps) {
   const [w, width] = useState(300);
   const update = (n: number) => set(Math.max(0, Math.min(100, Math.round(n))));
   function move(e: GestureResponderEvent) {
@@ -228,7 +246,7 @@ export function Sky({ label, value, set, disabled }: SkyProps) {
       accessible
       accessibilityLabel={label}
       accessibilityRole="adjustable"
-      accessibilityValue={{ min: 0, max: 100, now: value }}
+      accessibilityValue={{ min: 0, max: 100, now: value, text: valueText }}
       accessibilityState={{ disabled }}
       accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
       onAccessibilityAction={(e) =>
@@ -247,7 +265,7 @@ export function Sky({ label, value, set, disabled }: SkyProps) {
     >
       <View pointerEvents="none" style={{ flex: 1 }}>
         <Text style={{ ...white, margin: 18 }}>
-          {label} · {value}
+          {label} · {valueText ?? value}
         </Text>
         <View
           style={{
@@ -361,6 +379,7 @@ export function Prism({ items, label, set, value, disabled }: PrismProps) {
   );
 }
 export function Bloom({
+  progress,
   label,
   status,
   value,
@@ -437,6 +456,10 @@ export function Bloom({
                 width: 39,
                 height: 72,
                 marginTop: 26 - spread * 24,
+                opacity:
+                  progress === undefined || i * 100 < count * progress
+                    ? 1
+                    : 0.18,
                 borderWidth: 1,
                 borderColor: color,
                 borderRadius: 36,
@@ -450,7 +473,12 @@ export function Bloom({
         {value ? detail : ""}
       </Text>
       <Text style={white}>
-        {label} <Text style={{ color }}>{status}</Text> {value ? "−" : "+"}
+        {label}{" "}
+        <Text style={{ color }}>
+          {status}
+          {progress !== undefined && " " + progress + "%"}
+        </Text>{" "}
+        {value ? "−" : "+"}
       </Text>
     </Pressable>
   );

@@ -14,8 +14,11 @@
         "required": true
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Breadcrumbs } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Breadcrumbs\n      items={[\"Home\", \"Projects\", \"Rivet\"]}\n      onSelect={(i) => console.log(i)}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Breadcrumbs } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Breadcrumbs\n      items={[\"Home\", \"Projects\", \"Rivet\"]}\n      onSelect={(i) => console.log(i)}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Breadcrumbs } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(2);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Breadcrumbs items={[\"Home\", \"Photos\", \"July\"]} onSelect={set} />\n      <span>{[\"Photos · Notes\", \"June · July\", \"Lake.jpg · Pine.jpg\"][v]}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { BreadcrumbsTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Jump between folder levels",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -28,6 +31,8 @@
         "required": true
       }
     },
-    "example": "import React from \"react\";\nimport { Breadcrumbs } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Breadcrumbs\n      items={[\"Home\", \"Projects\", \"Rivet\"]}\n      onSelect={(i) => console.log(i)}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { Breadcrumbs } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Breadcrumbs\n      items={[\"Home\", \"Projects\", \"Rivet\"]}\n      onSelect={(i) => console.log(i)}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Breadcrumbs } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(2);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Breadcrumbs items={[\"Home\", \"Photos\", \"July\"]} onSelect={set} />\n      <Text>{[\"Photos · Notes\", \"June · July\", \"Lake.jpg · Pine.jpg\"][v]}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { BreadcrumbsTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

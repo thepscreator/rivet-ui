@@ -12,10 +12,17 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { StreamRibbon } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <StreamRibbon label=\"Throughput\" value={67} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { StreamRibbon } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <StreamRibbon label=\"Throughput\" value={67} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, Input, StreamRibbon } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  const [start, begin] = React.useState(0);\n  const [done, finish] = React.useState(false);\n  React.useEffect(() => {\n    if (start) {\n      const id = setTimeout(() => finish(true), 10000);\n      return () => clearTimeout(id);\n    }\n  }, [start]);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        aria-label=\"Start typing\"\n        placeholder=\"Start typing\"\n        value={v}\n        onChange={(e) =>\n          ((x) => {\n            if (!start) begin(Date.now());\n            set(x);\n          })(e.currentTarget.value)\n        }\n        disabled={done}\n      />\n      <StreamRibbon\n        label=\"Typing\"\n        value={Math.min(100, v.length)}\n        valueText={\n          done ? (v.length / 10).toFixed(1) + \" chars/s\" : v.length + \" chars\"\n        }\n      />\n      <Button\n        disabled={false}\n        onClick={() => {\n          set(\"\");\n          begin(0);\n          finish(false);\n        }}\n      >\n        {\"Reset sample\"}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { StreamRibbonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Measure typing throughput in a ten second window",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -26,8 +33,14 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { StreamRibbon } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <StreamRibbon label=\"Throughput\" value={67} />;\n}\n"
+    "example": "import React from \"react\";\nimport { StreamRibbon } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <StreamRibbon label=\"Throughput\" value={67} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, Input, StreamRibbon } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  const [start, begin] = React.useState(0);\n  const [done, finish] = React.useState(false);\n  React.useEffect(() => {\n    if (start) {\n      const id = setTimeout(() => finish(true), 10000);\n      return () => clearTimeout(id);\n    }\n  }, [start]);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        accessibilityLabel=\"Start typing\"\n        placeholder=\"Start typing\"\n        value={v}\n        onChangeText={(x) => {\n          if (!start) begin(Date.now());\n          set(x);\n        }}\n        editable={!done}\n      />\n      <StreamRibbon\n        label=\"Typing\"\n        value={Math.min(100, v.length)}\n        valueText={\n          done ? (v.length / 10).toFixed(1) + \" chars/s\" : v.length + \" chars\"\n        }\n      />\n      <Button\n        disabled={false}\n        onPress={() => {\n          set(\"\");\n          begin(0);\n          finish(false);\n        }}\n      >\n        {\"Reset sample\"}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { StreamRibbonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

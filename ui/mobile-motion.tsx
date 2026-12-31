@@ -299,7 +299,7 @@ export function Track(p: TrackProps) {
       accessible
       accessibilityRole="adjustable"
       accessibilityLabel={p.label}
-      accessibilityValue={{ min: 0, max: 100, now: p.value }}
+      accessibilityValue={{ min: 0, max: 100, now: p.value, text: p.valueText }}
       accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
       accessibilityState={{ disabled: p.disabled }}
       onAccessibilityAction={(e) =>

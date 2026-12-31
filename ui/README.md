@@ -158,9 +158,40 @@ For native Checkbox, Switch and Slider, pass value and onValueChange. Native Sel
 
 Use DuskSwitch as a controlled theme selector. Pass the current dark-mode boolean as `value` and the app's theme setter as `onValueChange`. Tap or drag the sky. The web switch supports Space and Enter. A drag previews the change until release.
 
+Use the optional `onProgressChange` callback for a continuous preview. It follows the visible position from day (0) to night (1), including the settling animation. On web, set a CSS variable on your own container. On mobile, use the same normalized progress to interpolate colors. Save the preference in `onValueChange` only.
+
+```tsx
+<DuskSwitch
+  label="Dark mode"
+  value={dark}
+  onValueChange={setDark}
+  onProgressChange={t => page.current?.style.setProperty("--night", String(t))}
+/>
+```
+
+```css
+.page {
+  background: linear-gradient(90deg, #090b1b calc(var(--night, 0) * 120% - 20%),
+    #f5efe5 calc(var(--night, 0) * 120%));
+}
+```
+
 HorizonDial emits whole numbers from 0 to 100. Convert the result to your model's supported range. PrismSwitch takes three short labels and returns their zero-based index. Drive AgentBloom with actual `idle`, `working`, `waiting`, `complete` or `error` events. Its boolean value controls whether the public summary is expanded. Keep private reasoning and credentials out of that summary.
 
 Web uses canvas, SVG and CSS. React Native uses layered views and Animated with simplified scenery. Motion follows the device's reduced-motion setting.
+
+#### Show what a control changes
+
+Pass `valueText` to HorizonDial when the displayed unit differs from the 0–100 control position. The same text is available to assistive technology. PrismSwitch takes three short mode names and a zero-based index. On the web, use the left and right arrow keys to change the selected mode.
+
+AgentBloom accepts optional measured `progress` from 0 to 100. The petals and percentage show the same value. Omit progress when the total is unknown. Use explicit status events to indicate completion or errors.
+
+```tsx
+<HorizonDial label="Detail" value={density} valueText={lines + " lines"} onValueChange={setDensity} />
+<PrismSwitch label="Pattern" items={["Waves","Bloom","Orbit"]} value={mode} onValueChange={setMode} />
+<AgentBloom label="Drawing" status={drawn === lines ? "complete" : "working"}
+  progress={lines ? 100 * drawn / lines : undefined} detail={drawn + " of " + lines + " lines"} />
+```
 
 ### Illustrated controls in 0.4.0
 
@@ -170,3 +201,20 @@ Use one expressive control for the most important interaction on a screen. Pair 
 - Set `completed` to the count of finished steps, from 0 to 3. Use real measurements for the AI Native signals. For example, pass `Math.round(100 * used / capacity)` to TokenGarden when capacity is positive.
 - Connect `onPress` to your actual action. OrigamiUpload requests your file picker. BlackHoleDelete needs your confirmation or undo logic. Neither performs file operations by itself.
 - For illustrated typography, use short display copy up to 16 characters. Press to replay the animation. Keep longer text in a selectable heading nearby.
+
+### Task recipes in 0.5.0
+
+Each of the 200 components has an optional, self-contained task. On a component page, open the task below the preview. Try the interaction, reset it, or take the web or native code. The examples keep state local. Connect your own data, authentication, file picker and backend when adapting them. Sample meters illustrate input ranges and do not query a model or microphone.
+
+```tsx
+"use client";
+import { CartButtonTask } from "@thepscreator/rivet-ui/recipes";
+
+export default function Prints() {
+  return <CartButtonTask />;
+}
+```
+
+Use the same named import from `@thepscreator/rivet-ui/native/recipes` on React Native. The regular component entries stay independent. Use `rivet-ui TemperatureFlame native recipe` to retrieve editable TSX, or read `task`, `native.recipeImport` and `native.recipe` from the component record.
+
+Pass `valueText` to illustrated sliders, counters and gauges to present domain units. Countdown calls `onComplete` once when it finishes. Stopwatch passes elapsed milliseconds to `onLap`. Illustrated titles accept `onReplay` for the replay gesture. Handle completion separately from a button press for asynchronous work.

@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Keypad } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Keypad maxDigits={6} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Keypad } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Keypad maxDigits={6} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Keypad } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Keypad maxDigits={6} value={v} onValueChange={set} />\n      <span>{\"$\" + (Number(v) / 100).toFixed(2)}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { KeypadTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Enter a donation in cents",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Keypad } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Keypad maxDigits={6} />;\n}\n"
+    "example": "import React from \"react\";\nimport { Keypad } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Keypad maxDigits={6} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Keypad } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Keypad maxDigits={6} value={v} onValueChange={set} />\n      <Text>{\"$\" + (Number(v) / 100).toFixed(2)}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { KeypadTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

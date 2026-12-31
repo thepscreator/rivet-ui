@@ -18,8 +18,11 @@
         "required": true
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { ReasoningLoom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ReasoningLoom\n      label=\"Workflow\"\n      items={[\"Outline\", \"Draft\", \"Review\"]}\n      completed={2}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ReasoningLoom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ReasoningLoom\n      label=\"Workflow\"\n      items={[\"Outline\", \"Draft\", \"Review\"]}\n      completed={2}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, ReasoningLoom } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState([] as number[]);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <ReasoningLoom\n        items={[\"Outline\", \"Draft\", \"Review\"]}\n        completed={v.length}\n        label=\"Editorial desk\"\n      />\n      <Button\n        disabled={false}\n        onClick={() => {\n          set(v.length === 3 ? [] : [...v, v.length]);\n        }}\n      >\n        {[\"Finish outline\", \"Finish draft\", \"Approve\", \"Reset\"][v.length]}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { ReasoningLoomTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Track a writing workflow as steps are checked",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -36,6 +39,8 @@
         "required": true
       }
     },
-    "example": "import React from \"react\";\nimport { ReasoningLoom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ReasoningLoom\n      label=\"Workflow\"\n      items={[\"Outline\", \"Draft\", \"Review\"]}\n      completed={2}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { ReasoningLoom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ReasoningLoom\n      label=\"Workflow\"\n      items={[\"Outline\", \"Draft\", \"Review\"]}\n      completed={2}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, ReasoningLoom } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState([] as number[]);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <ReasoningLoom\n        items={[\"Outline\", \"Draft\", \"Review\"]}\n        completed={v.length}\n        label=\"Editorial desk\"\n      />\n      <Button\n        disabled={false}\n        onPress={() => {\n          set(v.length === 3 ? [] : [...v, v.length]);\n        }}\n      >\n        {[\"Finish outline\", \"Finish draft\", \"Approve\", \"Reset\"][v.length]}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { ReasoningLoomTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

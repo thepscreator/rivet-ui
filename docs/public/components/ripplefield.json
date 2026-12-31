@@ -22,8 +22,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { RippleField } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <RippleField\n      label=\"Send a signal\"\n      onPress={() => console.log(\"Send a signal\")}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { RippleField } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <RippleField\n      label=\"Send a signal\"\n      onPress={() => console.log(\"Send a signal\")}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Progress, RippleField } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <RippleField\n        label=\"Send pulse\"\n        onPress={() => {\n          set((v + 1) % 5);\n        }}\n      />\n      <Progress aria-label=\"Receivers\" value={25 * v} />\n      <span>{\"● \".repeat(v) + \"○ \".repeat(4 - v)}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { RippleFieldTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Propagate a signal across local nodes",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { RippleField } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <RippleField\n      label=\"Send a signal\"\n      onPress={() => console.log(\"Send a signal\")}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { RippleField } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <RippleField\n      label=\"Send a signal\"\n      onPress={() => console.log(\"Send a signal\")}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Progress, RippleField } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <RippleField\n        label=\"Send pulse\"\n        onPress={() => {\n          set((v + 1) % 5);\n        }}\n      />\n      <Progress label=\"Receivers\" value={25 * v} />\n      <Text>{\"● \".repeat(v) + \"○ \".repeat(4 - v)}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { RippleFieldTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

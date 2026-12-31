@@ -603,3 +603,54 @@ pre {
   overflow-wrap: anywhere;
 }
 .usage-intro a { color: var(--orange); text-decoration: underline; }
+
+.task {
+  margin: 26px 0;
+  border-block: 1px solid var(--line);
+}
+.task summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 0;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 550;
+  line-height: 1.5;
+}
+.task summary::-webkit-details-marker { display: none }
+.task summary::before {
+  content: "↗";
+  color: var(--orange);
+  font-size: 20px;
+}
+.task summary::after { content: "+"; margin-left: auto; font-size: 20px }
+.task[open] summary::after { content: "−" }
+.task-modes { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:14px }
+.task-modes button {
+  padding: 9px 12px;
+  color: var(--sub);
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 7px;
+}
+.task-modes [aria-pressed=true] { background:var(--soft); color:var(--fg) }
+.task-modes button:not([aria-pressed]) { margin-left:auto }
+.task-view {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:240px;
+  background:var(--side);
+  padding:clamp(12px, 3vw, 42px);
+  border:1px solid var(--line);
+  margin-bottom:24px;
+  border-radius:14px;
+  overflow-wrap:anywhere;
+}
+.task-view > div {min-width:0}
+.task-view > div > span {white-space:pre-wrap}
+.task .block pre {max-height:480px;overflow:auto}

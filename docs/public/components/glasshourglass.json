@@ -12,10 +12,17 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { GlassHourglass } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GlassHourglass label=\"Time elapsed\" value={57} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { GlassHourglass } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GlassHourglass label=\"Time elapsed\" value={57} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, GlassHourglass } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  const [at, start] = React.useState(0);\n  React.useEffect(() => {\n    if (!at) return;\n    const id = setInterval(() => {\n      const s = Math.min(5, Math.floor((Date.now() - at) / 1000));\n      set(s);\n      if (s === 5) clearInterval(id);\n    }, 200);\n    return () => clearInterval(id);\n  }, [at]);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <GlassHourglass\n        label=\"Exhale\"\n        value={v * 20}\n        valueText={5 - v + \" s left\"}\n      />\n      <Button\n        disabled={false}\n        onClick={() => {\n          start(Date.now());\n          set(0);\n        }}\n      >\n        {at ? \"Restart\" : \"Start\"}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { GlassHourglassTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Time a five second breathing break",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -26,8 +33,14 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { GlassHourglass } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GlassHourglass label=\"Time elapsed\" value={57} />;\n}\n"
+    "example": "import React from \"react\";\nimport { GlassHourglass } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GlassHourglass label=\"Time elapsed\" value={57} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, GlassHourglass } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  const [at, start] = React.useState(0);\n  React.useEffect(() => {\n    if (!at) return;\n    const id = setInterval(() => {\n      const s = Math.min(5, Math.floor((Date.now() - at) / 1000));\n      set(s);\n      if (s === 5) clearInterval(id);\n    }, 200);\n    return () => clearInterval(id);\n  }, [at]);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <GlassHourglass\n        label=\"Exhale\"\n        value={v * 20}\n        valueText={5 - v + \" s left\"}\n      />\n      <Button\n        disabled={false}\n        onPress={() => {\n          start(Date.now());\n          set(0);\n        }}\n      >\n        {at ? \"Restart\" : \"Start\"}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { GlassHourglassTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

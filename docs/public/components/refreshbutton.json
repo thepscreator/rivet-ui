@@ -22,8 +22,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { RefreshButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <RefreshButton label=\"Refresh\" onPress={() => console.log(\"Refresh\")} />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { RefreshButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <RefreshButton label=\"Refresh\" onPress={() => console.log(\"Refresh\")} />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { RefreshButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <RefreshButton\n        label=\"Read clock\"\n        onPress={() => {\n          set(new Date().toLocaleTimeString());\n        }}\n      />\n      <span>{v || \"Clock paused\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { RefreshButtonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Refresh a local clock",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { RefreshButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <RefreshButton label=\"Refresh\" onPress={() => console.log(\"Refresh\")} />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { RefreshButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <RefreshButton label=\"Refresh\" onPress={() => console.log(\"Refresh\")} />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { RefreshButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <RefreshButton\n        label=\"Read clock\"\n        onPress={() => {\n          set(new Date().toLocaleTimeString());\n        }}\n      />\n      <Text>{v || \"Clock paused\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { RefreshButtonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

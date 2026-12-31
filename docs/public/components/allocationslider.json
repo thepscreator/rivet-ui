@@ -30,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { AllocationSlider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <AllocationSlider left=\"Save\" right=\"Spend\" defaultValue={35} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { AllocationSlider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <AllocationSlider left=\"Save\" right=\"Spend\" defaultValue={35} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { AllocationSlider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(35);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <AllocationSlider\n        left=\"Save\"\n        right=\"Spend\"\n        value={v}\n        onValueChange={set}\n      />\n      <span>{\"$\" + 6 * v + \" saved · $\" + (600 - 6 * v) + \" available\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { AllocationSliderTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Split a $600 budget between saving and spending",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -60,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { AllocationSlider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <AllocationSlider left=\"Save\" right=\"Spend\" defaultValue={35} />;\n}\n"
+    "example": "import React from \"react\";\nimport { AllocationSlider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <AllocationSlider left=\"Save\" right=\"Spend\" defaultValue={35} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { AllocationSlider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(35);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <AllocationSlider\n        left=\"Save\"\n        right=\"Spend\"\n        value={v}\n        onValueChange={set}\n      />\n      <Text>{\"$\" + 6 * v + \" saved · $\" + (600 - 6 * v) + \" available\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { AllocationSliderTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

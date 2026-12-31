@@ -14,8 +14,11 @@
         "required": true
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Tooltip } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Tooltip label=\"What is a seat?\" message=\"One seat per team member.\" />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Tooltip } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Tooltip label=\"What is a seat?\" message=\"One seat per team member.\" />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { NumberInput, Tooltip } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(2);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <NumberInput\n        label=\"Seats\"\n        min={1}\n        max={10}\n        value={v}\n        onValueChange={set}\n      />\n      <Tooltip\n        label={\"Why $\" + v * 5 + \"?\"}\n        message={v + \" seats at $5 each\"}\n      />\n    </div>\n  );\n}\n",
+    "recipeImport": "import { TooltipTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Explain a per seat estimate",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -28,6 +31,8 @@
         "required": true
       }
     },
-    "example": "import React from \"react\";\nimport { Tooltip } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Tooltip label=\"What is a seat?\" message=\"One seat per team member.\" />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { Tooltip } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Tooltip label=\"What is a seat?\" message=\"One seat per team member.\" />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { NumberInput, Tooltip } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(2);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <NumberInput\n        label=\"Seats\"\n        min={1}\n        max={10}\n        value={v}\n        onValueChange={set}\n      />\n      <Tooltip\n        label={\"Why $\" + v * 5 + \"?\"}\n        message={v + \" seats at $5 each\"}\n      />\n    </View>\n  );\n}\n",
+    "recipeImport": "import { TooltipTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

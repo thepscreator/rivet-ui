@@ -12,10 +12,17 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { PressureGauge } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PressureGauge label=\"Pressure\" value={58} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { PressureGauge } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PressureGauge label=\"Pressure\" value={58} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, PressureGauge } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(40);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <PressureGauge\n        label=\"Pump\"\n        value={(100 * v) / 100}\n        valueText={v + \" / 100 kPa\"}\n      />\n      <Button\n        disabled={v >= 100}\n        onClick={() => {\n          set(Math.min(100, v + 5));\n        }}\n      >\n        {\"Pump\"}\n      </Button>\n      <Button\n        disabled={v === 0}\n        onClick={() => {\n          set(Math.max(0, v - 5));\n        }}\n      >\n        {\"Vent\"}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { PressureGaugeTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Adjust sample pump pressure",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -26,8 +33,14 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { PressureGauge } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PressureGauge label=\"Pressure\" value={58} />;\n}\n"
+    "example": "import React from \"react\";\nimport { PressureGauge } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PressureGauge label=\"Pressure\" value={58} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, PressureGauge } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(40);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <PressureGauge\n        label=\"Pump\"\n        value={(100 * v) / 100}\n        valueText={v + \" / 100 kPa\"}\n      />\n      <Button\n        disabled={v >= 100}\n        onPress={() => {\n          set(Math.min(100, v + 5));\n        }}\n      >\n        {\"Pump\"}\n      </Button>\n      <Button\n        disabled={v === 0}\n        onPress={() => {\n          set(Math.max(0, v - 5));\n        }}\n      >\n        {\"Vent\"}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { PressureGaugeTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -30,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { StarlightTicket } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <StarlightTicket label=\"Admit one\" detail=\"Row G · Seat 14 · Screen 3\" />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { StarlightTicket } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <StarlightTicket label=\"Admit one\" detail=\"Row G · Seat 14 · Screen 3\" />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { StarlightTicket } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <StarlightTicket\n        label=\"Admit one\"\n        detail=\"Row G · Seat 14 · Screen 3\"\n        value={v}\n        onValueChange={set}\n      />\n      {v && (\n        <span\n          style={{\n            backgroundColor: \"#212338\",\n            color: \"white\",\n            padding: 18,\n            borderRadius: 12,\n            fontSize: 18,\n            fontWeight: \"600\",\n          }}\n        >\n          {\"○ ○ ○ ● ○   ·   G14\"}\n        </span>\n      )}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { StarlightTicketTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Reveal a cinema ticket and seat coordinates",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -60,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { StarlightTicket } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <StarlightTicket label=\"Admit one\" detail=\"Row G · Seat 14 · Screen 3\" />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { StarlightTicket } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <StarlightTicket label=\"Admit one\" detail=\"Row G · Seat 14 · Screen 3\" />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { StarlightTicket } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <StarlightTicket\n        label=\"Admit one\"\n        detail=\"Row G · Seat 14 · Screen 3\"\n        value={v}\n        onValueChange={set}\n      />\n      {v && (\n        <Text\n          style={{\n            backgroundColor: \"#212338\",\n            color: \"white\",\n            padding: 18,\n            borderRadius: 12,\n            fontSize: 18,\n            fontWeight: \"600\",\n          }}\n        >\n          {\"○ ○ ○ ● ○   ·   G14\"}\n        </Text>\n      )}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { StarlightTicketTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

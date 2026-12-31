@@ -12,10 +12,17 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { EclipseLoader } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <EclipseLoader label=\"Rendering\" value={68} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { EclipseLoader } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <EclipseLoader label=\"Rendering\" value={68} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, EclipseLoader } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <EclipseLoader\n        label=\"Labels\"\n        value={(100 * v) / 12}\n        valueText={v + \"/12\"}\n      />\n      <Button\n        disabled={false}\n        onClick={() => {\n          set((v + 1) % 13);\n        }}\n      >\n        {v === 12 ? \"Clear labels\" : \"Create label\"}\n      </Button>\n      <span>\n        {Array.from({ length: v }, (_, i) => \"A\" + (i + 1)).join(\"  \")}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { EclipseLoaderTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Measure a local batch of 12 labels",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -26,8 +33,14 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { EclipseLoader } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <EclipseLoader label=\"Rendering\" value={68} />;\n}\n"
+    "example": "import React from \"react\";\nimport { EclipseLoader } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <EclipseLoader label=\"Rendering\" value={68} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, EclipseLoader } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <EclipseLoader\n        label=\"Labels\"\n        value={(100 * v) / 12}\n        valueText={v + \"/12\"}\n      />\n      <Button\n        disabled={false}\n        onPress={() => {\n          set((v + 1) % 13);\n        }}\n      >\n        {v === 12 ? \"Clear labels\" : \"Create label\"}\n      </Button>\n      <Text>\n        {Array.from({ length: v }, (_, i) => \"A\" + (i + 1)).join(\"  \")}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { EclipseLoaderTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

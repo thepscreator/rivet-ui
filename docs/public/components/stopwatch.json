@@ -8,18 +8,31 @@
       "label": {
         "type": "string",
         "required": true
+      },
+      "onLap": {
+        "type": "((milliseconds: number) => void) | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Stopwatch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Stopwatch label=\"Session\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Stopwatch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Stopwatch label=\"Session\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Stopwatch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Stopwatch label=\"Sprint\" onLap={set} />\n      <span>{v ? \"Last mark · \" + v + \" ms\" : \"Record a mark\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { StopwatchTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Measure a practice split in milliseconds",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
       "label": {
         "type": "string",
         "required": true
+      },
+      "onLap": {
+        "type": "((milliseconds: number) => void) | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Stopwatch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Stopwatch label=\"Session\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { Stopwatch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Stopwatch label=\"Session\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Stopwatch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Stopwatch label=\"Sprint\" onLap={set} />\n      <Text>{v ? \"Last mark · \" + v + \" ms\" : \"Record a mark\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { StopwatchTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -30,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { FoldSpace } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FoldSpace label=\"Dimensions\" detail=\"24 × 18 × 12 cm\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { FoldSpace } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FoldSpace label=\"Dimensions\" detail=\"24 × 18 × 12 cm\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { FoldSpace } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <FoldSpace\n        label=\"Dimensions\"\n        detail=\"24 × 18 × 12 cm\"\n        value={v}\n        onValueChange={set}\n      />\n      {v && <span>{24 * 18 * 12 + \" cm³\"}</span>}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { FoldSpaceTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Calculate box volume from unfolded dimensions",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -60,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { FoldSpace } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FoldSpace label=\"Dimensions\" detail=\"24 × 18 × 12 cm\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { FoldSpace } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FoldSpace label=\"Dimensions\" detail=\"24 × 18 × 12 cm\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { FoldSpace } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <FoldSpace\n        label=\"Dimensions\"\n        detail=\"24 × 18 × 12 cm\"\n        value={v}\n        onValueChange={set}\n      />\n      {v && <Text>{24 * 18 * 12 + \" cm³\"}</Text>}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { FoldSpaceTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

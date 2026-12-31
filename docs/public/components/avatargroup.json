@@ -14,8 +14,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { AvatarGroup } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <AvatarGroup\n      names={[\"Ada Lee\", \"Kai Yu\", \"Maya Roy\", \"Sam Fox\"]}\n      limit={3}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { AvatarGroup } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <AvatarGroup\n      names={[\"Ada Lee\", \"Kai Yu\", \"Maya Roy\", \"Sam Fox\"]}\n      limit={3}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, AvatarGroup } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <AvatarGroup\n        names={[\"Ada Lee\", \"Kai Yu\", \"Maya Roy\", \"Sam Fox\"]}\n        limit={v ? 4 : 2}\n      />\n      <Button\n        disabled={false}\n        onClick={() => {\n          set(!v);\n        }}\n      >\n        {v ? \"Collapse\" : \"See everyone\"}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { AvatarGroupTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Expand the full attendance list",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -28,6 +31,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { AvatarGroup } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <AvatarGroup\n      names={[\"Ada Lee\", \"Kai Yu\", \"Maya Roy\", \"Sam Fox\"]}\n      limit={3}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { AvatarGroup } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <AvatarGroup\n      names={[\"Ada Lee\", \"Kai Yu\", \"Maya Roy\", \"Sam Fox\"]}\n      limit={3}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, AvatarGroup } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <AvatarGroup\n        names={[\"Ada Lee\", \"Kai Yu\", \"Maya Roy\", \"Sam Fox\"]}\n        limit={v ? 4 : 2}\n      />\n      <Button\n        disabled={false}\n        onPress={() => {\n          set(!v);\n        }}\n      >\n        {v ? \"Collapse\" : \"See everyone\"}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { AvatarGroupTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

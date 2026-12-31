@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { NotificationStack } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <NotificationStack\n      title=\"Updates\"\n      defaultValue={[\"Build passed\", \"Preview ready\"]}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { NotificationStack } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <NotificationStack\n      title=\"Updates\"\n      defaultValue={[\"Build passed\", \"Preview ready\"]}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { NotificationStack } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState([\"Build passed\", \"Preview ready\"]);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <NotificationStack title=\"Updates\" value={v} onValueChange={set} />\n      <span>{v.length ? v.length + \" unread\" : \"All caught up\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { NotificationStackTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Keep unread count in sync with dismissals",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { NotificationStack } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <NotificationStack\n      title=\"Updates\"\n      defaultValue={[\"Build passed\", \"Preview ready\"]}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { NotificationStack } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <NotificationStack\n      title=\"Updates\"\n      defaultValue={[\"Build passed\", \"Preview ready\"]}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { NotificationStack } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState([\"Build passed\", \"Preview ready\"]);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <NotificationStack title=\"Updates\" value={v} onValueChange={set} />\n      <Text>{v.length ? v.length + \" unread\" : \"All caught up\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { NotificationStackTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

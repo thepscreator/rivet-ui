@@ -22,8 +22,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Aperture } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Aperture label=\"Capture\" onPress={() => console.log(\"Capture\")} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Aperture } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Aperture label=\"Capture\" onPress={() => console.log(\"Capture\")} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Input, Aperture } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"Blue hour\");\n  const [shot, save] = React.useState(\"\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        aria-label=\"Caption\"\n        placeholder=\"Caption\"\n        value={v}\n        onChange={(e) => set(e.currentTarget.value)}\n      />\n      <Aperture label=\"Capture\" onPress={() => save(v)} />\n      <span\n        style={{\n          backgroundColor: \"#212338\",\n          color: \"white\",\n          padding: 18,\n          borderRadius: 12,\n          fontSize: 18,\n          fontWeight: \"600\",\n        }}\n      >\n        {shot || \"No snapshot\"}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { ApertureTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Freeze a live caption as a snapshot",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Aperture } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Aperture label=\"Capture\" onPress={() => console.log(\"Capture\")} />;\n}\n"
+    "example": "import React from \"react\";\nimport { Aperture } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Aperture label=\"Capture\" onPress={() => console.log(\"Capture\")} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Input, Aperture } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"Blue hour\");\n  const [shot, save] = React.useState(\"\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        accessibilityLabel=\"Caption\"\n        placeholder=\"Caption\"\n        value={v}\n        onChangeText={set}\n      />\n      <Aperture label=\"Capture\" onPress={() => save(v)} />\n      <Text\n        style={{\n          backgroundColor: \"#212338\",\n          color: \"white\",\n          padding: 18,\n          borderRadius: 12,\n          fontSize: 18,\n          fontWeight: \"600\",\n        }}\n      >\n        {shot || \"No snapshot\"}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { ApertureTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -14,8 +14,11 @@
         "required": true
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { NotificationBell } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <NotificationBell count={3} onPress={() => console.log(\"Inbox\")} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { NotificationBell } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <NotificationBell count={3} onPress={() => console.log(\"Inbox\")} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { NotificationBell } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(3);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <NotificationBell count={v} onPress={() => set(0)} />\n      {v === 0 && <span>{\"Read · New reply · Draft saved · Print ready\"}</span>}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { NotificationBellTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Read and clear the latest updates",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -28,6 +31,8 @@
         "required": true
       }
     },
-    "example": "import React from \"react\";\nimport { NotificationBell } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <NotificationBell count={3} onPress={() => console.log(\"Inbox\")} />;\n}\n"
+    "example": "import React from \"react\";\nimport { NotificationBell } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <NotificationBell count={3} onPress={() => console.log(\"Inbox\")} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { NotificationBell } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(3);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <NotificationBell count={v} onPress={() => set(0)} />\n      {v === 0 && <Text>{\"Read · New reply · Draft saved · Print ready\"}</Text>}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { NotificationBellTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

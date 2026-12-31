@@ -118,6 +118,7 @@ export function Track(p: TrackProps) {
     <input
       className="rv-slider"
       type="range"
+      aria-valuetext={p.valueText}
       min={0}
       max={100}
       value={p.value}

@@ -51,6 +51,10 @@ test("Streamable HTTP accepts independent clients and serves the full public cat
     catalog.components.find((c) => c.name === "Slider").native.example,
   );
   assert.equal(examples.examples.length, 2);
+  assert.match(record.recipeImport, /native\/recipes/);
+  assert.match(record.recipe, /Letterpress/);
+  const byTask = await call(a, "search_components", { query: "cart subtotal" });
+  assert.equal(byTask.components[0].name, "CartButton");
   assert.equal(plan.canApply, false);
   assert.equal(plan.status, "preview");
   assert.ok(
@@ -61,7 +65,10 @@ test("Streamable HTTP accepts independent clients and serves the full public cat
       })
     ).isError,
   );
-  assert.equal((await b.listResources()).resources.length, catalog.components.length + 1);
+  assert.equal(
+    (await b.listResources()).resources.length,
+    catalog.components.length + 1,
+  );
   const data = await b.readResource({ uri: "rivet://ui/catalog" });
   assert.deepEqual(JSON.parse(data.contents[0].text), catalog);
   const prompt = await a.getPrompt({

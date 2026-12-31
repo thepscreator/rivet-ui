@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { InkSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <InkSwitch label=\"Ink mode\" defaultValue />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { InkSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <InkSwitch label=\"Ink mode\" defaultValue />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { InkSwitch } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <InkSwitch label=\"Ink mode\" value={v} onValueChange={set} />\n      <span\n        style={{\n          backgroundColor: v ? \"#191919\" : \"#2064ad\",\n          color: \"white\",\n          padding: 18,\n          borderRadius: 12,\n          fontSize: 18,\n          fontWeight: \"600\",\n        }}\n      >\n        {\"Edition 01 · Ocean\"}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { InkSwitchTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Soft proof a print in monochrome",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { InkSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <InkSwitch label=\"Ink mode\" defaultValue />;\n}\n"
+    "example": "import React from \"react\";\nimport { InkSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <InkSwitch label=\"Ink mode\" defaultValue />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { InkSwitch } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <InkSwitch label=\"Ink mode\" value={v} onValueChange={set} />\n      <Text\n        style={{\n          backgroundColor: v ? \"#191919\" : \"#2064ad\",\n          color: \"white\",\n          padding: 18,\n          borderRadius: 12,\n          fontSize: 18,\n          fontWeight: \"600\",\n        }}\n      >\n        {\"Edition 01 · Ocean\"}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { InkSwitchTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

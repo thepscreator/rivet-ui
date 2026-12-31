@@ -58,8 +58,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Slider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Slider aria-label=\"Volume\" defaultValue={40} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Slider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Slider aria-label=\"Volume\" defaultValue={40} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Slider } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(40);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Slider\n        aria-label=\"Text size\"\n        value={v}\n        onChange={(e) => set(+e.target.value)}\n      />\n      <span style={{ fontSize: 14 + v * 0.26 }}>{\"Letterpress\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { SliderTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Scale a reading sample",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -92,6 +95,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Slider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [value, set] = React.useState(40);\n  return <Slider label=\"Volume\" value={value} onValueChange={set} />;\n}\n"
+    "example": "import React from \"react\";\nimport { Slider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [value, set] = React.useState(40);\n  return <Slider label=\"Volume\" value={value} onValueChange={set} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Slider } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(40);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Slider label=\"Text size\" value={v} onValueChange={set} />\n      <Text style={{ fontSize: 14 + v * 0.26 }}>{\"Letterpress\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { SliderTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

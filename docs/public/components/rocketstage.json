@@ -12,10 +12,17 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { RocketStage } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <RocketStage label=\"Ascent\" value={35} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { RocketStage } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <RocketStage label=\"Ascent\" value={35} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, RocketStage } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <RocketStage\n        label=\"Launch rehearsal\"\n        value={(100 * v) / 5}\n        valueText={v + \" / 5 checks\"}\n      />\n      <Button\n        disabled={v >= 5}\n        onClick={() => {\n          set(Math.min(5, v + 1));\n        }}\n      >\n        {\"Pass check\"}\n      </Button>\n      <Button\n        disabled={v === 0}\n        onClick={() => {\n          set(Math.max(0, v - 1));\n        }}\n      >\n        {\"Reopen check\"}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { RocketStageTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Rehearse a launch checklist",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -26,8 +33,14 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { RocketStage } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <RocketStage label=\"Ascent\" value={35} />;\n}\n"
+    "example": "import React from \"react\";\nimport { RocketStage } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <RocketStage label=\"Ascent\" value={35} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, RocketStage } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <RocketStage\n        label=\"Launch rehearsal\"\n        value={(100 * v) / 5}\n        valueText={v + \" / 5 checks\"}\n      />\n      <Button\n        disabled={v >= 5}\n        onPress={() => {\n          set(Math.min(5, v + 1));\n        }}\n      >\n        {\"Pass check\"}\n      </Button>\n      <Button\n        disabled={v === 0}\n        onPress={() => {\n          set(Math.max(0, v - 1));\n        }}\n      >\n        {\"Reopen check\"}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { RocketStageTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

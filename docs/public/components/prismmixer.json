@@ -9,6 +9,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -26,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { PrismMixer } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PrismMixer label=\"Warmth\" defaultValue={38} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { PrismMixer } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PrismMixer label=\"Warmth\" defaultValue={38} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { PrismMixer } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(38);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <PrismMixer label=\"Warmth\" value={v} onValueChange={set} />\n      <span\n        style={{\n          backgroundColor: \"rgb(\" + (34 + v) + \",68,\" + (159 - v) + \")\",\n          color: \"white\",\n          padding: 18,\n          borderRadius: 12,\n          fontSize: 18,\n          fontWeight: \"600\",\n        }}\n      >\n        {v > 50 ? \"Ember\" : \"Glacier\"}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { PrismMixerTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Proof a warm or cool color wash",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -35,6 +42,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -52,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { PrismMixer } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PrismMixer label=\"Warmth\" defaultValue={38} />;\n}\n"
+    "example": "import React from \"react\";\nimport { PrismMixer } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PrismMixer label=\"Warmth\" defaultValue={38} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { PrismMixer } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(38);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <PrismMixer label=\"Warmth\" value={v} onValueChange={set} />\n      <Text\n        style={{\n          backgroundColor: \"rgb(\" + (34 + v) + \",68,\" + (159 - v) + \")\",\n          color: \"white\",\n          padding: 18,\n          borderRadius: 12,\n          fontSize: 18,\n          fontWeight: \"600\",\n        }}\n      >\n        {v > 50 ? \"Ember\" : \"Glacier\"}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { PrismMixerTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

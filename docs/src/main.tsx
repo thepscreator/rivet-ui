@@ -1,4 +1,5 @@
-import { DuskSwitch } from "@thepscreator/rivet-ui";
+import "./print-studio.css";
+import { ThemeSwitch } from "./theme-switch";
 import { Landing } from "./landing";
 import React, { useState, useEffect, useRef } from "react";
 import { pages, link } from "./routes";
@@ -70,7 +71,7 @@ import {
   FormInput,
   Info,
 } from "lucide-react";
-import registry from "../../ui/catalog.json";
+import registry from "./generated/catalog.json";
 import { examples } from "./examples";
 import { QuickConnect } from "./quick-connect";
 import { projectConfigs } from "./project-install";
@@ -193,7 +194,7 @@ function MCPGuide() {
   const url = registry.homepage + "/mcp";
   const args = [
     "-y",
-    "@thepscreator/rivet-ui-mcp@1.1.0",
+    "@thepscreator/rivet-ui-mcp@1.2.0",
     ...(direct ? ["--project", "/absolute/path/to/app"] : []),
   ];
   const command = "npx " + args.join(" ");
@@ -247,7 +248,7 @@ function MCPGuide() {
           </p>
           <div className="resources">
             <a href="https://www.npmjs.com/package/@thepscreator/rivet-ui-mcp">
-              npm · v1.1.0 <ArrowUpRight />
+              npm · v1.2.0 <ArrowUpRight />
             </a>
             <a href="https://github.com/thepscreator/rivet-ui/tree/main/mcp">
               Source <ArrowUpRight />
@@ -399,12 +400,12 @@ function MCPGuide() {
           ],
           [
             "rivet_get_component",
-            "Read prop types, setup guidance and one complete example.",
+            "Read props, setup guidance, a minimal example and a stateful recipe. Search by task, such as cart subtotal.",
             { name: "TiltCard", platform: "next" },
           ],
           [
             "rivet_get_examples",
-            "Get a combined import and separate examples for up to 20 components.",
+            "Get up to 20 examples. Set mode to recipe for stateful tasks with their own imports.",
             { names: ["Button", "Slider"], platform: "native" },
           ],
           [
@@ -445,7 +446,7 @@ function MCPGuide() {
             To check the executable, run the version command below. Without a
             flag, the server waits for an MCP client.
           </p>
-          <Block text="npx -y @thepscreator/rivet-ui-mcp@1.1.0 --version" />
+          <Block text="npx -y @thepscreator/rivet-ui-mcp@1.2.0 --version" />
         </>
       )}
     </>
@@ -495,7 +496,7 @@ function Guide({ page }: { page: string }) {
           <Block
             text={`const catalog = require("@thepscreator/rivet-ui/catalog.json");
 const item = catalog.components.find(c => c.name === "Rating");
-console.log(item.native.example);`}
+console.log(item.task, item.native.recipe);`}
           />
         </>
       ) : page === "Introduction" ? (
@@ -959,9 +960,11 @@ function Example({ name }: { name: Name }) {
   );
 }
 
+const Task = React.lazy(()=>import("./task"));
 function Usage({ name, source }: { name: string; source?: string }) {
   const [native, set] = useState(false);
   const entry = byName.get(name)!;
+  const [showTask,openTask]=useState(false);
   const platform = native ? entry.native : entry.web;
   const props = Object.entries(platform.props) as [
     string,
@@ -969,6 +972,12 @@ function Usage({ name, source }: { name: string; source?: string }) {
   ][];
   return (
     <>
+      <details className="task" onToggle={e=>openTask(e.currentTarget.open)}>
+        <summary>{entry.task}</summary>
+        {showTask && <React.Suspense fallback={<p>Loading example…</p>}>
+          <Task name={name as keyof typeof examples} block={text=><Block text={text}/>}/>
+        </React.Suspense>}
+      </details>
       <h2>Usage</h2>
       <p className="usage-intro">
         Import <code>{name}</code> from <code>{platform.import}</code>.
@@ -1003,12 +1012,15 @@ function Usage({ name, source }: { name: string; source?: string }) {
     </>
   );
 }
+const PrintStudio = React.lazy(() => import("./print-studio").then(m=>({default:m.PrintStudio})));
+const studioControls = ["HorizonDial","PrismSwitch","AgentBloom","InkSwitch","PrismMixer","DownloadButton"];
 function Extra({ name, dark, theme }: { name: keyof typeof examples; dark:boolean; theme:(v:boolean)=>void }) {
   const [code, set] = useState(false),
     [tick, reset] = useState(0);
   const entry = byName.get(name)!;
   const [notice, notify] = useState("");
   const Demo = examples[name];
+  const [studio, openStudio] = useState(false);
   const sampleProp = entry.web.example.match(/ (value|completed)=\{(\d+)\}/);
   const [sample, setSample] = useState<number>();
   const snippet = sampleProp && sample !== undefined
@@ -1051,7 +1063,7 @@ function Extra({ name, dark, theme }: { name: keyof typeof examples; dark:boolea
         ) : (
           <div key={tick} className="stage">
             {name === "DuskSwitch" ? (
-              <DuskSwitch label="Dark mode" value={dark} onValueChange={theme} />
+              <ThemeSwitch dark={dark} theme={theme} />
             ) : <Demo sample={sample}
               onAction={(v) =>
                 notify(
@@ -1069,6 +1081,12 @@ function Extra({ name, dark, theme }: { name: keyof typeof examples; dark:boolea
           </div>
         )}
       </div>
+      {studioControls.includes(name) && (
+        <details onToggle={e=>openStudio(e.currentTarget.open)} style={{marginTop:24}}>
+          <summary style={{cursor:"pointer"}}>Try {name} in the print studio</summary>
+          {studio && <React.Suspense fallback={<p>Loading studio…</p>}><PrintStudio/></React.Suspense>}
+        </details>
+      )}
       <Usage name={name} source={snippet} />
     </>
   );
@@ -1110,7 +1128,7 @@ export function App({page}: {page:string}) {
       " " +
       (byName.get(p)?.group ?? "") +
       " " +
-      (byName.get(p)?.description ?? "")
+      (byName.get(p)?.description ?? "") + " " + (byName.get(p)?.task ?? "")
     )
       .toLowerCase()
       .replace(/\s/g, "")
@@ -1248,7 +1266,7 @@ export function App({page}: {page:string}) {
         </aside>
       )}
       {home ? (
-        <Gallery find={find} />
+        <Gallery find={find} dark={dark} theme={theme} />
       ) : (
         <main>
           <article>

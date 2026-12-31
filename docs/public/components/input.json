@@ -62,8 +62,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Input } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Input aria-label=\"Name\" placeholder=\"Name\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Input } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Input aria-label=\"Name\" placeholder=\"Name\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Input } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"Ari Lane\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        aria-label=\"Name\"\n        placeholder=\"Name\"\n        value={v}\n        onChange={(e) => set(e.currentTarget.value)}\n      />\n      <span>\n        {\"people/\" +\n          v\n            .trim()\n            .toLowerCase()\n            .replace(/[^a-z0-9]+/g, \"-\")}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { InputTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Preview a public profile URL",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -112,6 +115,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Input } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Input accessibilityLabel=\"Name\" placeholder=\"Name\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { Input } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Input accessibilityLabel=\"Name\" placeholder=\"Name\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Input } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"Ari Lane\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        accessibilityLabel=\"Name\"\n        placeholder=\"Name\"\n        value={v}\n        onChangeText={set}\n      />\n      <Text>\n        {\"people/\" +\n          v\n            .trim()\n            .toLowerCase()\n            .replace(/[^a-z0-9]+/g, \"-\")}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { InputTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

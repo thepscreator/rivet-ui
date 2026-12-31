@@ -30,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { PagedList } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PagedList items={[\"Design\", \"Build\", \"Deploy\"]} pageSize={2} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { PagedList } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <PagedList items={[\"Design\", \"Build\", \"Deploy\"]} pageSize={2} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { PagedList } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <PagedList\n        items={[\"Design\", \"Build\", \"Deploy\"]}\n        pageSize={2}\n        value={v}\n        onValueChange={set}\n      />\n      <span>{v ? \"Showing 3 of 3\" : \"Showing 1–2 of 3\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { PagedListTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Track the visible slice of a short list",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -60,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { PagedList } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PagedList items={[\"Design\", \"Build\", \"Deploy\"]} pageSize={2} />;\n}\n"
+    "example": "import React from \"react\";\nimport { PagedList } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <PagedList items={[\"Design\", \"Build\", \"Deploy\"]} pageSize={2} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { PagedList } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <PagedList\n        items={[\"Design\", \"Build\", \"Deploy\"]}\n        pageSize={2}\n        value={v}\n        onValueChange={set}\n      />\n      <Text>{v ? \"Showing 3 of 3\" : \"Showing 1–2 of 3\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { PagedListTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

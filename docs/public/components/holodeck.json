@@ -30,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { HoloDeck } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <HoloDeck label=\"View\" items={[\"Top\", \"Side\", \"Iso\"]} defaultValue={1} />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { HoloDeck } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <HoloDeck label=\"View\" items={[\"Top\", \"Side\", \"Iso\"]} defaultValue={1} />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { HoloDeck } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(1);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <HoloDeck\n        label=\"View\"\n        items={[\"Top\", \"Side\", \"Iso\"]}\n        value={v}\n        onValueChange={set}\n      />\n      <span>\n        {[\"Top · 24 × 18 cm\", \"Side · 18 × 12 cm\", \"Iso · 24 × 18 × 12 cm\"][v]}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { HoloDeckTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Read projected dimensions of a parcel",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -60,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { HoloDeck } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <HoloDeck label=\"View\" items={[\"Top\", \"Side\", \"Iso\"]} defaultValue={1} />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { HoloDeck } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <HoloDeck label=\"View\" items={[\"Top\", \"Side\", \"Iso\"]} defaultValue={1} />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { HoloDeck } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(1);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <HoloDeck\n        label=\"View\"\n        items={[\"Top\", \"Side\", \"Iso\"]}\n        value={v}\n        onValueChange={set}\n      />\n      <Text>\n        {[\"Top · 24 × 18 cm\", \"Side · 18 × 12 cm\", \"Iso · 24 × 18 × 12 cm\"][v]}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { HoloDeckTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

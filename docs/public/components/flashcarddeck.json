@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { FlashcardDeck } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <FlashcardDeck\n      cards={[\n        { front: \"Capital of Japan?\", back: \"Tokyo\" },\n        { front: \"Capital of France?\", back: \"Paris\" },\n      ]}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { FlashcardDeck } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <FlashcardDeck\n      cards={[\n        { front: \"Capital of Japan?\", back: \"Tokyo\" },\n        { front: \"Capital of France?\", back: \"Paris\" },\n      ]}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, Progress, FlashcardDeck } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  const [seen, mark] = React.useState<number[]>([]);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <FlashcardDeck\n        cards={[\n          { front: \"Capital of Japan?\", back: \"Tokyo\" },\n          { front: \"Capital of France?\", back: \"Paris\" },\n        ]}\n        value={v}\n        onValueChange={set}\n      />\n      <Button\n        disabled={seen.includes(v)}\n        onClick={() => {\n          mark([...seen, v]);\n        }}\n      >\n        {seen.includes(v) ? \"Learned\" : \"Mark learned\"}\n      </Button>\n      <Progress aria-label=\"Completion\" value={seen.length * 50} />\n    </div>\n  );\n}\n",
+    "recipeImport": "import { FlashcardDeckTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Track geography revision across cards",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { FlashcardDeck } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <FlashcardDeck\n      cards={[\n        { front: \"Capital of Japan?\", back: \"Tokyo\" },\n        { front: \"Capital of France?\", back: \"Paris\" },\n      ]}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { FlashcardDeck } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <FlashcardDeck\n      cards={[\n        { front: \"Capital of Japan?\", back: \"Tokyo\" },\n        { front: \"Capital of France?\", back: \"Paris\" },\n      ]}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, Progress, FlashcardDeck } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  const [seen, mark] = React.useState<number[]>([]);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <FlashcardDeck\n        cards={[\n          { front: \"Capital of Japan?\", back: \"Tokyo\" },\n          { front: \"Capital of France?\", back: \"Paris\" },\n        ]}\n        value={v}\n        onValueChange={set}\n      />\n      <Button\n        disabled={seen.includes(v)}\n        onPress={() => {\n          mark([...seen, v]);\n        }}\n      >\n        {seen.includes(v) ? \"Learned\" : \"Mark learned\"}\n      </Button>\n      <Progress label=\"Completion\" value={seen.length * 50} />\n    </View>\n  );\n}\n",
+    "recipeImport": "import { FlashcardDeckTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

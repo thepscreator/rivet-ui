@@ -18,8 +18,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { RipplePond } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <RipplePond label=\"Send ripple\" onPress={() => console.log(\"Tap\")} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { RipplePond } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <RipplePond label=\"Send ripple\" onPress={() => console.log(\"Tap\")} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { RipplePond } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <RipplePond\n        label=\"Skip stone\"\n        onPress={() => {\n          set(v + 1);\n        }}\n      />\n      <span>{\"◎ \".repeat(v % 6) + \" · \" + v + \" skips\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { RipplePondTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Count stones skipped across a pond",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -36,6 +39,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { RipplePond } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <RipplePond label=\"Send ripple\" onPress={() => console.log(\"Tap\")} />;\n}\n"
+    "example": "import React from \"react\";\nimport { RipplePond } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <RipplePond label=\"Send ripple\" onPress={() => console.log(\"Tap\")} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { RipplePond } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <RipplePond\n        label=\"Skip stone\"\n        onPress={() => {\n          set(v + 1);\n        }}\n      />\n      <Text>{\"◎ \".repeat(v % 6) + \" · \" + v + \" skips\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { RipplePondTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -22,8 +22,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { SendButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SendButton label=\"Send\" onPress={() => console.log(\"Send\")} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { SendButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SendButton label=\"Send\" onPress={() => console.log(\"Send\")} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Input, SendButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  const [last, send] = React.useState(\"\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        aria-label=\"Message\"\n        placeholder=\"Message\"\n        value={v}\n        onChange={(e) => set(e.currentTarget.value)}\n      />\n      <SendButton\n        label=\"Send locally\"\n        disabled={!v.trim()}\n        onPress={() => {\n          send(v.trim());\n          set(\"\");\n        }}\n      />\n      <span>{last ? \"Last message · \" + last : \"No transmissions\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { SendButtonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Send a message into a local outbox",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { SendButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SendButton label=\"Send\" onPress={() => console.log(\"Send\")} />;\n}\n"
+    "example": "import React from \"react\";\nimport { SendButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SendButton label=\"Send\" onPress={() => console.log(\"Send\")} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Input, SendButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  const [last, send] = React.useState(\"\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        accessibilityLabel=\"Message\"\n        placeholder=\"Message\"\n        value={v}\n        onChangeText={set}\n      />\n      <SendButton\n        label=\"Send locally\"\n        disabled={!v.trim()}\n        onPress={() => {\n          send(v.trim());\n          set(\"\");\n        }}\n      />\n      <Text>{last ? \"Last message · \" + last : \"No transmissions\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { SendButtonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

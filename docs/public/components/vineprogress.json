@@ -12,10 +12,17 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { VineProgress } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <VineProgress label=\"Growth\" value={60} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { VineProgress } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <VineProgress label=\"Growth\" value={60} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Checklist, VineProgress } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState([0]);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <VineProgress\n        label=\"Today\"\n        value={v.length * 25}\n        valueText={v.length + \"/4\"}\n      />\n      <Checklist\n        items={[\"Walk\", \"Read\", \"Water\", \"Journal\"]}\n        value={v}\n        onValueChange={set}\n      />\n    </div>\n  );\n}\n",
+    "recipeImport": "import { VineProgressTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Grow a vine as habits are completed",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -26,8 +33,14 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { VineProgress } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <VineProgress label=\"Growth\" value={60} />;\n}\n"
+    "example": "import React from \"react\";\nimport { VineProgress } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <VineProgress label=\"Growth\" value={60} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Checklist, VineProgress } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState([0]);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <VineProgress\n        label=\"Today\"\n        value={v.length * 25}\n        valueText={v.length + \"/4\"}\n      />\n      <Checklist\n        items={[\"Walk\", \"Read\", \"Water\", \"Journal\"]}\n        value={v}\n        onValueChange={set}\n      />\n    </View>\n  );\n}\n",
+    "recipeImport": "import { VineProgressTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -46,8 +46,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Select } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Select aria-label=\"Role\">\n      <option>Editor</option>\n      <option>Viewer</option>\n    </Select>\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Select } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Select aria-label=\"Role\">\n      <option>Editor</option>\n      <option>Viewer</option>\n    </Select>\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Input, Select } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  const [note, edit] = React.useState(\"Meeting at noon\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Select\n        aria-label=\"Role\"\n        value={v}\n        onChange={(e) => set(+e.target.value)}\n      >\n        <option value={0}>Editor</option>\n        <option value={1}>Viewer</option>\n      </Select>\n      <Input\n        aria-label=\"Shared note\"\n        placeholder=\"Shared note\"\n        value={note}\n        onChange={(e) => edit(e.currentTarget.value)}\n        disabled={!!v}\n      />\n    </div>\n  );\n}\n",
+    "recipeImport": "import { SelectTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Set team permissions",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -72,6 +75,8 @@
         "required": true
       }
     },
-    "example": "import React from \"react\";\nimport { Select } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [value, set] = React.useState(0);\n  return (\n    <Select\n      label=\"Role\"\n      items={[\"Editor\", \"Viewer\"]}\n      value={value}\n      onChange={set}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { Select } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [value, set] = React.useState(0);\n  return (\n    <Select\n      label=\"Role\"\n      items={[\"Editor\", \"Viewer\"]}\n      value={value}\n      onChange={set}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Input, Select } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  const [note, edit] = React.useState(\"Meeting at noon\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Select\n        label=\"Role\"\n        items={[\"Editor\", \"Viewer\"]}\n        value={v}\n        onChange={set}\n      />\n      <Input\n        accessibilityLabel=\"Shared note\"\n        placeholder=\"Shared note\"\n        value={note}\n        onChangeText={edit}\n        editable={!v}\n      />\n    </View>\n  );\n}\n",
+    "recipeImport": "import { SelectTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

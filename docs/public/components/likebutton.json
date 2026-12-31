@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { LikeButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <LikeButton label=\"Like\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { LikeButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <LikeButton label=\"Like\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { LikeButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <LikeButton label=\"Like\" value={v} onValueChange={set} />\n      <span>{128 + Number(v) + \" likes\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { LikeButtonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Update a local applause count",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { LikeButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <LikeButton label=\"Like\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { LikeButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <LikeButton label=\"Like\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { LikeButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <LikeButton label=\"Like\" value={v} onValueChange={set} />\n      <Text>{128 + Number(v) + \" likes\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { LikeButtonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

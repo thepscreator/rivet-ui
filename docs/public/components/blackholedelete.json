@@ -18,8 +18,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { BlackHoleDelete } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <BlackHoleDelete\n      label=\"Discard draft\"\n      onPress={() => console.log(\"Discard\")}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { BlackHoleDelete } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <BlackHoleDelete\n      label=\"Discard draft\"\n      onPress={() => console.log(\"Discard\")}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Card, UndoToast, BlackHoleDelete } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      {v ? (\n        <>\n          <Card>Draft · Blue hour</Card>\n          <BlackHoleDelete label=\"Discard draft\" onPress={() => set(false)} />\n        </>\n      ) : (\n        <UndoToast message=\"Draft discarded\" onUndo={() => set(true)} />\n      )}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { BlackHoleDeleteTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Discard a draft with a recovery path",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -36,6 +39,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { BlackHoleDelete } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <BlackHoleDelete\n      label=\"Discard draft\"\n      onPress={() => console.log(\"Discard\")}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { BlackHoleDelete } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <BlackHoleDelete\n      label=\"Discard draft\"\n      onPress={() => console.log(\"Discard\")}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport {\n  Card,\n  UndoToast,\n  BlackHoleDelete,\n} from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      {v ? (\n        <>\n          <Card>Draft · Blue hour</Card>\n          <BlackHoleDelete label=\"Discard draft\" onPress={() => set(false)} />\n        </>\n      ) : (\n        <UndoToast message=\"Draft discarded\" onUndo={() => set(true)} />\n      )}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { BlackHoleDeleteTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

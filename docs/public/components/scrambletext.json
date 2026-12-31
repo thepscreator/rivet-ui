@@ -14,8 +14,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { ScrambleText } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <ScrambleText text=\"Signal acquired\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ScrambleText } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <ScrambleText text=\"Signal acquired\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, Input, ScrambleText } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"STATION NINE\");\n  const [script, play] = React.useState(v);\n  const [take, next] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        aria-label=\"Script\"\n        placeholder=\"Script\"\n        value={v}\n        onChange={(e) => set(e.currentTarget.value)}\n      />\n      <Button\n        disabled={!v.trim()}\n        onClick={() => {\n          play(v);\n          next((i) => i + 1);\n        }}\n      >\n        {\"Play line\"}\n      </Button>\n      <ScrambleText key={take} text={script} />\n    </div>\n  );\n}\n",
+    "recipeImport": "import { ScrambleTextTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Decode a custom call sign",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -28,6 +31,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { ScrambleText } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <ScrambleText text=\"Signal acquired\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { ScrambleText } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <ScrambleText text=\"Signal acquired\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, Input, ScrambleText } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"STATION NINE\");\n  const [script, play] = React.useState(v);\n  const [take, next] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        accessibilityLabel=\"Script\"\n        placeholder=\"Script\"\n        value={v}\n        onChangeText={set}\n      />\n      <Button\n        disabled={!v.trim()}\n        onPress={() => {\n          play(v);\n          next((i) => i + 1);\n        }}\n      >\n        {\"Play line\"}\n      </Button>\n      <ScrambleText key={take} text={script} />\n    </View>\n  );\n}\n",
+    "recipeImport": "import { ScrambleTextTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

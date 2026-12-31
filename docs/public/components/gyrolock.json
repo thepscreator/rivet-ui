@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { GyroLock } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GyroLock label=\"Lock rotation\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { GyroLock } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GyroLock label=\"Lock rotation\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, GyroLock } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [angle, turn] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <GyroLock label=\"Lock rotation\" value={v} onValueChange={set} />\n      <Button\n        disabled={v}\n        onClick={() => {\n          turn((angle + 90) % 360);\n        }}\n      >\n        {\"Rotate 90°\"}\n      </Button>\n      <span style={{ fontSize: 36 }}>{[\"↑\", \"→\", \"↓\", \"←\"][angle / 90]}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { GyroLockTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Lock a photo rotation tool",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { GyroLock } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GyroLock label=\"Lock rotation\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { GyroLock } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GyroLock label=\"Lock rotation\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, GyroLock } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [angle, turn] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <GyroLock label=\"Lock rotation\" value={v} onValueChange={set} />\n      <Button\n        disabled={v}\n        onPress={() => {\n          turn((angle + 90) % 360);\n        }}\n      >\n        {\"Rotate 90°\"}\n      </Button>\n      <Text style={{ fontSize: 36 }}>{[\"↑\", \"→\", \"↓\", \"←\"][angle / 90]}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { GyroLockTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

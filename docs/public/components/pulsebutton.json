@@ -14,8 +14,11 @@
         "required": true
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { PulseButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PulseButton label=\"Launch project\" onPress={() => console.log(\"Launch\")} />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { PulseButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <PulseButton label=\"Launch project\" onPress={() => console.log(\"Launch\")} />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { PulseButton, Countdown } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <PulseButton\n        label=\"Start launch\"\n        onPress={() => {\n          set(v + 1);\n        }}\n      />\n      {v > 0 && <Countdown key={v} seconds={3} />}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { PulseButtonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Launch a three second countdown",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -28,6 +31,8 @@
         "required": true
       }
     },
-    "example": "import React from \"react\";\nimport { PulseButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PulseButton label=\"Launch project\" onPress={() => console.log(\"Launch\")} />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { PulseButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <PulseButton label=\"Launch project\" onPress={() => console.log(\"Launch\")} />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { PulseButton, Countdown } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <PulseButton\n        label=\"Start launch\"\n        onPress={() => {\n          set(v + 1);\n        }}\n      />\n      {v > 0 && <Countdown key={v} seconds={3} />}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { PulseButtonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

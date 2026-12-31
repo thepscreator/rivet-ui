@@ -18,8 +18,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { BouncePad } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <BouncePad label=\"Replay\" onPress={() => console.log(\"Bounce\")} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { BouncePad } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <BouncePad label=\"Replay\" onPress={() => console.log(\"Bounce\")} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Stopwatch, BouncePad } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <BouncePad\n        label=\"Try again\"\n        onPress={() => {\n          set(v + 1);\n        }}\n      />\n      <Stopwatch key={v} label={\"Attempt \" + (v + 1)} />\n    </div>\n  );\n}\n",
+    "recipeImport": "import { BouncePadTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Restart a practice attempt",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -36,6 +39,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { BouncePad } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <BouncePad label=\"Replay\" onPress={() => console.log(\"Bounce\")} />;\n}\n"
+    "example": "import React from \"react\";\nimport { BouncePad } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <BouncePad label=\"Replay\" onPress={() => console.log(\"Bounce\")} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Stopwatch, BouncePad } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <BouncePad\n        label=\"Try again\"\n        onPress={() => {\n          set(v + 1);\n        }}\n      />\n      <Stopwatch key={v} label={\"Attempt \" + (v + 1)} />\n    </View>\n  );\n}\n",
+    "recipeImport": "import { BouncePadTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

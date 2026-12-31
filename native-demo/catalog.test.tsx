@@ -197,3 +197,38 @@ test("illustrated controls report choice, step, consent, detail and telemetry", 
     100,
   );
 });
+test("Optics exposes the mapped value and measured completion", () => {
+  render(
+    <>
+      <library.HorizonDial label="Detail" value={65} valueText="58 lines" />
+      <library.AgentBloom
+        label="Drawing"
+        status="working"
+        progress={48.6}
+        detail="28 of 58 lines"
+      />
+    </>,
+  );
+  expect(screen.getByRole("adjustable").props.accessibilityValue.text).toBe(
+    "58 lines",
+  );
+  expect(screen.getByText(/working 49%/)).toBeTruthy();
+  fireEvent.press(screen.getByText(/Drawing/));
+  expect(screen.getByText("28 of 58 lines")).toBeTruthy();
+});
+
+import { recipes } from "./generated/recipes";
+test.each(Object.entries(recipes))("renders task %s", (_, Demo) => {
+  expect(render(<Demo />).toJSON()).toBeTruthy();
+});
+test("adding a print changes the order total",()=>{
+ render(<recipes.CartButton/>);
+ fireEvent.press(screen.getByLabelText("Add print"));
+ expect(screen.getByText(/1 print · \$18/)).toBeTruthy();
+});
+test("a measured temperature updates its accessible units",()=>{
+ render(<recipes.TemperatureFlame/>);
+ const slider=screen.getByRole("adjustable");
+ fireEvent(slider,"accessibilityAction",{nativeEvent:{actionName:"increment"}});
+ expect(slider.props.accessibilityValue.text).toBe("1.38");
+});

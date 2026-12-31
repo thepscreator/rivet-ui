@@ -22,8 +22,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { DownloadButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <DownloadButton label=\"Download\" onPress={() => console.log(\"Download\")} />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { DownloadButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <DownloadButton label=\"Download\" onPress={() => console.log(\"Download\")} />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Input, DownloadButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"Field notes\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        aria-label=\"Note\"\n        placeholder=\"Note\"\n        value={v}\n        onChange={(e) => set(e.currentTarget.value)}\n      />\n      <DownloadButton\n        label=\"Download note\"\n        onPress={() => {\n          const a = document.createElement(\"a\");\n          a.href = \"data:text/plain;charset=utf-8,\" + encodeURIComponent(v);\n          a.download = \"note.txt\";\n          a.click();\n        }}\n      />\n    </div>\n  );\n}\n",
+    "recipeImport": "import { DownloadButtonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Export a note as a text file",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { DownloadButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <DownloadButton label=\"Download\" onPress={() => console.log(\"Download\")} />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { DownloadButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <DownloadButton label=\"Download\" onPress={() => console.log(\"Download\")} />\n  );\n}\n",
+    "recipe": "import { Text, View, Share } from \"react-native\";\nimport React from \"react\";\nimport { Input, DownloadButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"Field notes\");\n  const [error, fail] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        accessibilityLabel=\"Note\"\n        placeholder=\"Note\"\n        value={v}\n        onChangeText={set}\n      />\n      <DownloadButton\n        label=\"Share note\"\n        onPress={() => {\n          void Share.share({ message: v }).catch(() => fail(true));\n        }}\n      />\n      {error && <Text>Sharing unavailable</Text>}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { DownloadButtonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { DewCheckbox } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <DewCheckbox label=\"Keep a copy\" defaultValue />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { DewCheckbox } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <DewCheckbox label=\"Keep a copy\" defaultValue />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, Input, DewCheckbox } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  const [note, edit] = React.useState(\"Notes for tomorrow\");\n  const [copy, save] = React.useState(\"\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <DewCheckbox label=\"Keep a copy\" value={v} onValueChange={set} />\n      <Input\n        aria-label=\"Note\"\n        placeholder=\"Note\"\n        value={note}\n        onChange={(e) => edit(e.currentTarget.value)}\n      />\n      <Button\n        disabled={!note}\n        onClick={() => {\n          if (v) save(note);\n          edit(\"\");\n        }}\n      >\n        {\"Clear editor\"}\n      </Button>\n      <span>{copy ? \"Backup · \" + copy : \"No backup\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { DewCheckboxTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Keep a copy after clearing the editor",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { DewCheckbox } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <DewCheckbox label=\"Keep a copy\" defaultValue />;\n}\n"
+    "example": "import React from \"react\";\nimport { DewCheckbox } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <DewCheckbox label=\"Keep a copy\" defaultValue />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, Input, DewCheckbox } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  const [note, edit] = React.useState(\"Notes for tomorrow\");\n  const [copy, save] = React.useState(\"\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <DewCheckbox label=\"Keep a copy\" value={v} onValueChange={set} />\n      <Input\n        accessibilityLabel=\"Note\"\n        placeholder=\"Note\"\n        value={note}\n        onChangeText={edit}\n      />\n      <Button\n        disabled={!note}\n        onPress={() => {\n          if (v) save(note);\n          edit(\"\");\n        }}\n      >\n        {\"Clear editor\"}\n      </Button>\n      <Text>{copy ? \"Backup · \" + copy : \"No backup\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { DewCheckboxTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

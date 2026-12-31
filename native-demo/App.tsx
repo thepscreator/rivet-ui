@@ -48,11 +48,13 @@ function Project() {
   );
 }
 
+import { recipes } from "./generated/recipes";
 import { examples } from "./examples";
 import { ScrollView } from "react-native";
 function Catalog() {
   const [index, set] = useState(0);
-  const list = Object.entries(examples);
+  const [task,show]=useState(false);
+  const list = Object.entries(task?recipes:examples);
   const [name, Demo] = list[index];
   return (
     <ScrollView contentContainerStyle={{ padding: 20, gap: 20 }}>
@@ -73,6 +75,7 @@ function Catalog() {
       <Text style={{ fontSize: 22 }}>
         {name} · {index + 1}/{list.length}
       </Text>
+      <Button variant="outline" onPress={()=>show(!task)}>{task?"Basic example":"Try a task"}</Button>
       <Demo />
     </ScrollView>
   );

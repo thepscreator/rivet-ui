@@ -6,7 +6,7 @@ import {
   type BloomProps,
 } from "./optics.js";
 
-export function Sky({ label, value, set, disabled }: SkyProps) {
+export function Sky({ label, value, set, disabled, valueText }: SkyProps) {
   return (
     <label
       className="rv-sky"
@@ -16,7 +16,7 @@ export function Sky({ label, value, set, disabled }: SkyProps) {
       <span aria-hidden className="rv-tide" />
       <span className="rv-readout">
         <span>{label}</span>
-        <b aria-hidden>{value}</b>
+        <b aria-hidden>{valueText ?? value}</b>
       </span>
       <span className="rv-track" aria-hidden>
         <i />
@@ -27,6 +27,7 @@ export function Sky({ label, value, set, disabled }: SkyProps) {
         max={100}
         value={value}
         aria-label={label}
+        aria-valuetext={valueText}
         disabled={disabled}
         onChange={(e) => set(e.currentTarget.valueAsNumber)}
       />
@@ -49,6 +50,17 @@ export function Prism({ label, items, value, set, disabled }: PrismProps) {
           key={i}
           disabled={disabled}
           aria-pressed={i === value}
+          onKeyDown={(e) => {
+            const direction =
+              e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+            if (!direction) return;
+            e.preventDefault();
+            const next = (i + direction + items.length) % items.length;
+            e.currentTarget.parentElement
+              ?.querySelectorAll("button")
+              [next]?.focus();
+            set(next);
+          }}
           onClick={() => set(i)}
         >
           {item}
@@ -58,6 +70,7 @@ export function Prism({ label, items, value, set, disabled }: PrismProps) {
   );
 }
 export function Bloom({
+  progress,
   label,
   status,
   detail,
@@ -79,7 +92,13 @@ export function Bloom({
       <svg viewBox="-80 -80 160 160" aria-hidden>
         <g key={status}>
           {Array.from({ length: count }, (_, i) => (
-            <g key={i} transform={`rotate(${(360 * i) / count})`}>
+            <g
+              key={i}
+              opacity={
+                progress === undefined || i * 100 < count * progress ? 1 : 0.18
+              }
+              transform={`rotate(${(360 * i) / count})`}
+            >
               <ellipse
                 cx="0"
                 cy={-30 * spread}
@@ -95,7 +114,10 @@ export function Bloom({
       </svg>
       <span className="rv-bloom-title">
         {label}
-        <small>{status}</small>
+        <small aria-live="polite">
+          {status}
+          {progress !== undefined && " " + progress + "%"}
+        </small>
       </span>
       <span className="rv-bloom-detail" aria-hidden={!value}>
         {value ? detail : null}

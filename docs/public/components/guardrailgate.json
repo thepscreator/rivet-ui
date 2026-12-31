@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { GuardrailGate } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GuardrailGate label=\"Allow tool access\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { GuardrailGate } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GuardrailGate label=\"Allow tool access\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, Input, GuardrailGate } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [text, edit] = React.useState(\"Local text\");\n  const [n, count] = React.useState(-1);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <GuardrailGate label=\"Allow tool access\" value={v} onValueChange={set} />\n      <Input\n        aria-label=\"Sample\"\n        placeholder=\"Sample\"\n        value={text}\n        onChange={(e) => edit(e.currentTarget.value)}\n      />\n      <Button\n        disabled={!v}\n        onClick={() => {\n          count(text.trim().split(/\\s+/).filter(Boolean).length);\n        }}\n      >\n        {\"Count words\"}\n      </Button>\n      <span>{n < 0 ? \"Idle\" : n + \" words\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { GuardrailGateTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Require consent before running a local word count",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { GuardrailGate } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GuardrailGate label=\"Allow tool access\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { GuardrailGate } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GuardrailGate label=\"Allow tool access\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, Input, GuardrailGate } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [text, edit] = React.useState(\"Local text\");\n  const [n, count] = React.useState(-1);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <GuardrailGate label=\"Allow tool access\" value={v} onValueChange={set} />\n      <Input\n        accessibilityLabel=\"Sample\"\n        placeholder=\"Sample\"\n        value={text}\n        onChangeText={edit}\n      />\n      <Button\n        disabled={!v}\n        onPress={() => {\n          count(text.trim().split(/\\s+/).filter(Boolean).length);\n        }}\n      >\n        {\"Count words\"}\n      </Button>\n      <Text>{n < 0 ? \"Idle\" : n + \" words\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { GuardrailGateTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

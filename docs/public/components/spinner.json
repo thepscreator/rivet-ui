@@ -10,8 +10,11 @@
         "required": true
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Spinner } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Spinner label=\"Saving changes\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Spinner } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Spinner label=\"Saving changes\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, Spinner } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [finished, finish] = React.useState(false);\n  React.useEffect(() => {\n    if (v) {\n      const id = setTimeout(() => {\n        finish(true);\n        set(false);\n      }, 2000);\n      return () => clearTimeout(id);\n    }\n  }, [v]);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Button\n        disabled={v}\n        onClick={() => {\n          set(true);\n        }}\n      >\n        {\"Start preview\"}\n      </Button>\n      {v ? (\n        <Spinner label=\"Timing 2 seconds\" />\n      ) : (\n        <span>{finished ? \"Interval complete\" : \"Ready\"}</span>\n      )}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { SpinnerTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Run a short focus interval",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -20,6 +23,8 @@
         "required": true
       }
     },
-    "example": "import React from \"react\";\nimport { Spinner } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Spinner label=\"Saving changes\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { Spinner } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Spinner label=\"Saving changes\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, Spinner } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  const [finished, finish] = React.useState(false);\n  React.useEffect(() => {\n    if (v) {\n      const id = setTimeout(() => {\n        finish(true);\n        set(false);\n      }, 2000);\n      return () => clearTimeout(id);\n    }\n  }, [v]);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Button\n        disabled={v}\n        onPress={() => {\n          set(true);\n        }}\n      >\n        {\"Start preview\"}\n      </Button>\n      {v ? (\n        <Spinner label=\"Timing 2 seconds\" />\n      ) : (\n        <Text>{finished ? \"Interval complete\" : \"Ready\"}</Text>\n      )}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { SpinnerTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -70,6 +70,8 @@ test("Discover every component, read resources and compare all bindings", async 
       const result = await call(c, "get_component", { name: e.name, platform });
       assert.deepEqual(result.props, b.props);
       assert.equal(result.example, b.example);
+      assert.equal(result.task,e.task);
+      assert.equal(result.recipe,b.recipe);
       assert.equal(result.entry, b.import);
       assert.equal(
         result.stylesheet,
@@ -77,6 +79,10 @@ test("Discover every component, read resources and compare all bindings", async 
       );
     }
   }
+  assert.equal((await call(c,"search_components",{query:"cart subtotal"})).components[0].name,"CartButton");
+  const task=await call(c,"get_examples",{names:["Checklist"],platform:"native",mode:"recipe"});
+  assert.match(task.examples[0].tsx,/Release locally/);
+  assert.match(task.imports,/Progress/);
   const examples = await call(c, "get_examples", {
     names: ["Button", "slider", "button"],
     platform: "native",

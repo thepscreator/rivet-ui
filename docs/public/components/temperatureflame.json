@@ -9,6 +9,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -26,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { TemperatureFlame } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TemperatureFlame label=\"Temperature\" defaultValue={64} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { TemperatureFlame } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TemperatureFlame label=\"Temperature\" defaultValue={64} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { TemperatureFlame } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(64);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <TemperatureFlame\n        label=\"Temperature\"\n        value={v}\n        onValueChange={set}\n        valueText={(v / 50).toFixed(2)}\n      />\n      <span>{JSON.stringify({ temperature: v / 50 })}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { TemperatureFlameTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Map sampling temperature to a 0–2 range",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -35,6 +42,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -52,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { TemperatureFlame } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TemperatureFlame label=\"Temperature\" defaultValue={64} />;\n}\n"
+    "example": "import React from \"react\";\nimport { TemperatureFlame } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TemperatureFlame label=\"Temperature\" defaultValue={64} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { TemperatureFlame } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(64);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <TemperatureFlame\n        label=\"Temperature\"\n        value={v}\n        onValueChange={set}\n        valueText={(v / 50).toFixed(2)}\n      />\n      <Text>{JSON.stringify({ temperature: v / 50 })}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { TemperatureFlameTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

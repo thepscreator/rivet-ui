@@ -26,8 +26,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { HumanHandoff } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HumanHandoff label=\"Human review\" defaultValue />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { HumanHandoff } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <HumanHandoff label=\"Human review\" defaultValue />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, HumanHandoff } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  const [destination, route] = React.useState(\"Unassigned\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <HumanHandoff label=\"Human review\" value={v} onValueChange={set} />\n      <Button\n        disabled={false}\n        onClick={() => {\n          route(v ? \"Review queue\" : \"Automatic queue\");\n        }}\n      >\n        {\"Route draft\"}\n      </Button>\n      <span>{destination}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { HumanHandoffTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Route a local draft to a human review queue",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -52,6 +55,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { HumanHandoff } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HumanHandoff label=\"Human review\" defaultValue />;\n}\n"
+    "example": "import React from \"react\";\nimport { HumanHandoff } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <HumanHandoff label=\"Human review\" defaultValue />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, HumanHandoff } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  const [destination, route] = React.useState(\"Unassigned\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <HumanHandoff label=\"Human review\" value={v} onValueChange={set} />\n      <Button\n        disabled={false}\n        onPress={() => {\n          route(v ? \"Review queue\" : \"Automatic queue\");\n        }}\n      >\n        {\"Route draft\"}\n      </Button>\n      <Text>{destination}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { HumanHandoffTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

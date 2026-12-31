@@ -435,6 +435,7 @@ export function SeekBar(p: SeekBarProps) {
       </Txt>
       <Track
         label={p.label}
+        valueText={clockText(value) + " / " + clockText(p.duration)}
         disabled={p.disabled || p.duration <= 0}
         value={(value / Math.max(1, p.duration)) * 100}
         change={(n) => set(Math.round((n * p.duration) / 100))}
@@ -468,6 +469,14 @@ export function Countdown(p: CountdownProps) {
   // state Countdown
   const limit = Math.max(0, p.seconds) * 1000;
   const c = useClock(limit);
+  const fired = useRef(false);
+  useEffect(() => {
+    if (!limit || c.elapsed < limit) fired.current = false;
+    else if (!fired.current) {
+      fired.current = true;
+      p.onComplete?.();
+    }
+  }, [limit,c.elapsed,p.onComplete]);
   return (
     <Box kind="panel">
       <Txt kind="title">
@@ -495,7 +504,7 @@ export function Stopwatch(p: StopwatchProps) {
       </Txt>
       <Box kind="row">
         <Tap onPress={c.toggle}>{c.running ? "Pause" : "Start"}</Tap>
-        <Tap disabled={!c.running} onPress={() => save([...laps, c.elapsed])}>
+        <Tap disabled={!c.running} onPress={() => {save([...laps, c.elapsed]); p.onLap?.(c.elapsed)}}>
           Lap
         </Tap>
         <Tap
@@ -777,7 +786,19 @@ export function PrismSwitch(p: PrismSwitchProps) {
 }
 export function AgentBloom(p: AgentBloomProps) {
   // state AgentBloom
-  return <Bloom {...p} value={value} set={set} />;
+  const progress = p.progress;
+  return (
+    <Bloom
+      {...p}
+      progress={
+        progress !== undefined && Number.isFinite(progress)
+          ? Math.max(0, Math.min(100, Math.round(progress)))
+          : undefined
+      }
+      value={value}
+      set={set}
+    />
+  );
 }
 export function DuskSwitch(p: DuskSwitchProps) {
   // state DuskSwitch

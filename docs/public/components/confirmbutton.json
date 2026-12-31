@@ -18,8 +18,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { ConfirmButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ConfirmButton label=\"Archive\" onConfirm={() => console.log(\"Archived\")} />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ConfirmButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ConfirmButton label=\"Archive\" onConfirm={() => console.log(\"Archived\")} />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, ConfirmButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      {v ? (\n        <Button\n          disabled={false}\n          onClick={() => {\n            set(false);\n          }}\n        >\n          {\"Restore draft\"}\n        </Button>\n      ) : (\n        <ConfirmButton label=\"Archive draft\" onConfirm={() => set(true)} />\n      )}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { ConfirmButtonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Archive a draft with confirmation",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -36,6 +39,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { ConfirmButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ConfirmButton label=\"Archive\" onConfirm={() => console.log(\"Archived\")} />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { ConfirmButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ConfirmButton label=\"Archive\" onConfirm={() => console.log(\"Archived\")} />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, ConfirmButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      {v ? (\n        <Button\n          disabled={false}\n          onPress={() => {\n            set(false);\n          }}\n        >\n          {\"Restore draft\"}\n        </Button>\n      ) : (\n        <ConfirmButton label=\"Archive draft\" onConfirm={() => set(true)} />\n      )}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { ConfirmButtonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

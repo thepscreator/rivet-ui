@@ -18,8 +18,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Stat } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Stat label=\"Monthly visits\" amount=\"24,890\" change={12.8} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Stat } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <Stat label=\"Monthly visits\" amount=\"24,890\" change={12.8} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { NumberInput, Stat } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(120);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Stat label=\"Visits\" amount={String(v)} change={v - 100} />\n      <NumberInput\n        label=\"Visits this week\"\n        min={0}\n        max={200}\n        value={v}\n        onValueChange={set}\n      />\n      <span>{\"Last week · 100\"}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { StatTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Compare traffic against last week",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -36,6 +39,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { Stat } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Stat label=\"Monthly visits\" amount=\"24,890\" change={12.8} />;\n}\n"
+    "example": "import React from \"react\";\nimport { Stat } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <Stat label=\"Monthly visits\" amount=\"24,890\" change={12.8} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { NumberInput, Stat } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(120);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Stat label=\"Visits\" amount={String(v)} change={v - 100} />\n      <NumberInput\n        label=\"Visits this week\"\n        min={0}\n        max={200}\n        value={v}\n        onValueChange={set}\n      />\n      <Text>{\"Last week · 100\"}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { StatTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

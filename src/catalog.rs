@@ -15,10 +15,10 @@ macro_rules! catalog {
     }
 }
 catalog! {
- DuskSwitch,"Optics","Drag or tap a lenticular landscape to toggle dark mode. Bind value to the app theme and onValueChange to its setter. True means night.","label:string","boolean","label='Dark mode' onValueChange={dark=>console.log(dark?'Night':'Day')}";
- HorizonDial,"Optics","Drag the sun through a glass horizon to set intensity from 0 to 100. Map to your model’s supported range before sending.","label:string","number","label='Creativity' defaultValue={68}";
- PrismSwitch,"Optics","Slide a glass lens between exactly three short mode names. Bind the zero-based index to the active tool.","label:string; items:readonly [string,string,string]","number","label='Work mode' items={['Ask','Plan','Build']} defaultValue={1}";
- AgentBloom,"Optics","Show actual agent status as a shifting flower. Press to inspect a public progress summary. Bind status to real task events and use value for expanded state.","label:string; status:'idle'|'working'|'waiting'|'complete'|'error'; detail:string","boolean","label='Sketching' status='working' detail='Exploring three layouts for the cover.'";
+ DuskSwitch,"Optics","Drag or tap a lenticular landscape to toggle dark mode. Bind value to the app theme and onValueChange to its setter. True means night. Use onProgressChange for a live page preview from 0 (day) to 1 (night).","label:string;onProgressChange?:(progress:number)=>void","boolean","label='Dark mode' onValueChange={dark=>console.log(dark?'Night':'Day')}";
+ HorizonDial,"Optics","Drag the sun through a glass horizon to set intensity from 0 to 100. Use valueText to show a mapped setting such as degrees or line count.","label:string;valueText?:string","number","label='Creativity' defaultValue={68}";
+ PrismSwitch,"Optics","Slide a glass lens between exactly three short mode names. Bind the zero-based index to the active tool. Use arrow keys to change modes on web.","label:string; items:readonly [string,string,string]","number","label='Work mode' items={['Ask','Plan','Build']} defaultValue={1}";
+ AgentBloom,"Optics","Show actual agent status as a shifting flower. Press to inspect a public progress summary. Bind status to real task events, progress to measured completion from 0 to 100 and value to expanded state.","label:string; progress?:number; status:'idle'|'working'|'waiting'|'complete'|'error'; detail:string","boolean","label='Sketching' status='working' detail='Exploring three layouts for the cover.'";
  TextArea,"Forms","Write longer messages with a live character count.","label:string; limit?:number","string","label='Notes' limit={240}";
  PasswordInput,"Forms","Reveal or hide a password without changing its value.","label:string","string","label='Password'";
  SearchInput,"Forms","Search as you type and clear the query in one action.","label:string","string","label='Search projects'";
@@ -81,8 +81,8 @@ catalog! {
  PagedList,"Data","Browse a list by zero-based page index.","items:readonly string[]; pageSize:number","number","items={['Design','Build','Deploy']} pageSize={2}";
  RangePicker,"Forms","Adjust lower and upper percentage bounds.","label:string","number[]","label=\"Price band\" defaultValue={[20,75]}";
  SeekBar,"Forms","Scrub a media position in seconds.","duration:number; label:string","number","duration={180} label=\"Audio position\" defaultValue={42}";
- Countdown,"Feedback","Start, pause or restart a countdown.","seconds:number","","seconds={30}";
- Stopwatch,"Data","Time an activity and record laps.","label:string","","label=\"Session\"";
+ Countdown,"Feedback","Start, pause or restart a countdown.","seconds:number;onComplete?:()=>void","","seconds={30}";
+ Stopwatch,"Data","Time an activity and record laps.","label:string;onLap?:(milliseconds:number)=>void","","label=\"Session\"";
  ConfirmButton,"Feedback","Require explicit confirmation before an action.","label:string; onConfirm:()=>void; disabled?:boolean","","label=\"Archive\" onConfirm={()=>console.log(\"Archived\")}";
  UndoToast,"Feedback","Undo or dismiss an action notice.","message:string; onUndo:()=>void","","message=\"Item moved\" onUndo={()=>console.log(\"Restored\")}";
  ReorderList,"Data","Move items up or down with accessible controls.","label:string","string[]","label=\"Priority\" defaultValue={[\"Inbox\",\"Review\",\"Done\"]}";

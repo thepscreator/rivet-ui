@@ -22,8 +22,11 @@
         "required": true
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { EmptyState } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <EmptyState\n      title=\"No projects yet\"\n      message=\"Create a project to get started.\"\n      action=\"Create project\"\n      onPress={() => console.log(\"Create\")}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { EmptyState } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <EmptyState\n      title=\"No projects yet\"\n      message=\"Create a project to get started.\"\n      action=\"Create project\"\n      onPress={() => console.log(\"Create\")}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Card, EmptyState } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      {v ? (\n        <Card>Untitled board</Card>\n      ) : (\n        <EmptyState\n          title=\"No boards\"\n          message=\"Start with a blank canvas\"\n          action=\"Create board\"\n          onPress={() => set(true)}\n        />\n      )}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { EmptyStateTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Create the first board in an empty workspace",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": true
       }
     },
-    "example": "import React from \"react\";\nimport { EmptyState } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <EmptyState\n      title=\"No projects yet\"\n      message=\"Create a project to get started.\"\n      action=\"Create project\"\n      onPress={() => console.log(\"Create\")}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { EmptyState } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <EmptyState\n      title=\"No projects yet\"\n      message=\"Create a project to get started.\"\n      action=\"Create project\"\n      onPress={() => console.log(\"Create\")}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Card, EmptyState } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(false);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      {v ? (\n        <Card>Untitled board</Card>\n      ) : (\n        <EmptyState\n          title=\"No boards\"\n          message=\"Start with a blank canvas\"\n          action=\"Create board\"\n          onPress={() => set(true)}\n        />\n      )}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { EmptyStateTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

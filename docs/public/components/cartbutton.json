@@ -22,8 +22,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { CartButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <CartButton\n      label=\"Add to cart\"\n      onPress={() => console.log(\"Add to cart\")}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { CartButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <CartButton\n      label=\"Add to cart\"\n      onPress={() => console.log(\"Add to cart\")}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { CartButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <CartButton\n        label=\"Add print\"\n        onPress={() => {\n          set(v + 1);\n        }}\n      />\n      <span>{v + (v === 1 ? \" print\" : \" prints\") + \" · $\" + v * 18}</span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { CartButtonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Add prints and calculate the cart subtotal",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { CartButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <CartButton\n      label=\"Add to cart\"\n      onPress={() => console.log(\"Add to cart\")}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { CartButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <CartButton\n      label=\"Add to cart\"\n      onPress={() => console.log(\"Add to cart\")}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { CartButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <CartButton\n        label=\"Add print\"\n        onPress={() => {\n          set(v + 1);\n        }}\n      />\n      <Text>{v + (v === 1 ? \" print\" : \" prints\") + \" · $\" + v * 18}</Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { CartButtonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

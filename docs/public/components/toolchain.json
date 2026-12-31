@@ -18,8 +18,11 @@
         "required": true
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { ToolChain } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ToolChain\n      label=\"Tools\"\n      items={[\"Fetch\", \"Parse\", \"Index\"]}\n      completed={2}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { ToolChain } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <ToolChain\n      label=\"Tools\"\n      items={[\"Fetch\", \"Parse\", \"Index\"]}\n      completed={2}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, ToolChain } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  const text = \"ink sky ink\";\n  const words = text.split(\" \");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <ToolChain\n        label=\"Local text\"\n        items={[\"Read\", \"Split\", \"Index\"]}\n        completed={v}\n      />\n      <Button\n        disabled={false}\n        onClick={() => {\n          set((v + 1) % 4);\n        }}\n      >\n        {[\"Read text\", \"Split words\", \"Build index\", \"Reset\"][v]}\n      </Button>\n      <span>\n        {\n          [\n            \"Ready\",\n            text,\n            words.join(\" / \"),\n            Array.from(new Set(words)).sort().join(\", \"),\n          ][v]\n        }\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { ToolChainTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Trace a local parse and index pipeline",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -36,6 +39,8 @@
         "required": true
       }
     },
-    "example": "import React from \"react\";\nimport { ToolChain } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ToolChain\n      label=\"Tools\"\n      items={[\"Fetch\", \"Parse\", \"Index\"]}\n      completed={2}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { ToolChain } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <ToolChain\n      label=\"Tools\"\n      items={[\"Fetch\", \"Parse\", \"Index\"]}\n      completed={2}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, ToolChain } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  const text = \"ink sky ink\";\n  const words = text.split(\" \");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <ToolChain\n        label=\"Local text\"\n        items={[\"Read\", \"Split\", \"Index\"]}\n        completed={v}\n      />\n      <Button\n        disabled={false}\n        onPress={() => {\n          set((v + 1) % 4);\n        }}\n      >\n        {[\"Read text\", \"Split words\", \"Build index\", \"Reset\"][v]}\n      </Button>\n      <Text>\n        {\n          [\n            \"Ready\",\n            text,\n            words.join(\" / \"),\n            Array.from(new Set(words)).sort().join(\", \"),\n          ][v]\n        }\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { ToolChainTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

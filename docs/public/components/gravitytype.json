@@ -16,10 +16,17 @@
       "disabled": {
         "type": "boolean | undefined",
         "required": false
+      },
+      "onReplay": {
+        "type": "(() => void) | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { GravityType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GravityType label=\"Title\" text=\"DROP\" />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { GravityType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <GravityType label=\"Title\" text=\"DROP\" />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Input, GravityType } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"DROP\");\n  const [last, save] = React.useState(\"\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        aria-label=\"Lettering\"\n        placeholder=\"Lettering\"\n        value={v}\n        onChange={(e) => set(e.currentTarget.value)}\n        maxLength={16}\n      />\n      <GravityType\n        label=\"Replay\"\n        text={v}\n        onReplay={() => save(v)}\n        disabled={!v.trim()}\n      />\n      <span>\n        {last ? \"Last take · \" + last : \"Tap the artwork to record a take\"}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { GravityTypeTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Drop a title into an opening sequence",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -34,8 +41,14 @@
       "disabled": {
         "type": "boolean | undefined",
         "required": false
+      },
+      "onReplay": {
+        "type": "(() => void) | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { GravityType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GravityType label=\"Title\" text=\"DROP\" />;\n}\n"
+    "example": "import React from \"react\";\nimport { GravityType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <GravityType label=\"Title\" text=\"DROP\" />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Input, GravityType } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"DROP\");\n  const [last, save] = React.useState(\"\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Input\n        accessibilityLabel=\"Lettering\"\n        placeholder=\"Lettering\"\n        value={v}\n        onChangeText={set}\n        maxLength={16}\n      />\n      <GravityType\n        label=\"Replay\"\n        text={v}\n        onReplay={() => save(v)}\n        disabled={!v.trim()}\n      />\n      <Text>\n        {last ? \"Last take · \" + last : \"Tap the artwork to record a take\"}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { GravityTypeTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

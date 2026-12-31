@@ -12,10 +12,17 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { VoiceNebula } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <VoiceNebula label=\"Microphone level\" value={73} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { VoiceNebula } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <VoiceNebula label=\"Microphone level\" value={73} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, VoiceNebula } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(40);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <VoiceNebula\n        label=\"Sample peak\"\n        value={(100 * v) / 100}\n        valueText={v + \" / 100 %\"}\n      />\n      <Button\n        disabled={v >= 100}\n        onClick={() => {\n          set(Math.min(100, v + 10));\n        }}\n      >\n        {\"Raise gain\"}\n      </Button>\n      <Button\n        disabled={v === 0}\n        onClick={() => {\n          set(Math.max(0, v - 10));\n        }}\n      >\n        {\"Reduce gain\"}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { VoiceNebulaTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Rehearse input levels with sample audio peaks",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -26,8 +33,14 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { VoiceNebula } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <VoiceNebula label=\"Microphone level\" value={73} />;\n}\n"
+    "example": "import React from \"react\";\nimport { VoiceNebula } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <VoiceNebula label=\"Microphone level\" value={73} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, VoiceNebula } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(40);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <VoiceNebula\n        label=\"Sample peak\"\n        value={(100 * v) / 100}\n        valueText={v + \" / 100 %\"}\n      />\n      <Button\n        disabled={v >= 100}\n        onPress={() => {\n          set(Math.min(100, v + 10));\n        }}\n      >\n        {\"Raise gain\"}\n      </Button>\n      <Button\n        disabled={v === 0}\n        onPress={() => {\n          set(Math.max(0, v - 10));\n        }}\n      >\n        {\"Reduce gain\"}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { VoiceNebulaTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

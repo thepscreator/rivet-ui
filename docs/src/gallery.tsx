@@ -13,8 +13,9 @@ import {
   Search,
 } from "lucide-react";
 import { examples } from "./examples";
-import catalog from "../../ui/catalog.json";
+import catalog from "./generated/catalog.json";
 import "./gallery.css";
+import { ThemeSwitch, type ThemeProps } from "./theme-switch";
 
 type Item = (typeof catalog.components)[number];
 const lead = [
@@ -85,7 +86,7 @@ export function Prompt({
       " and " +
       catalog.homepage +
       url(item.name) +
-      ". Check the installed types and adapt this example to the project. " +
+      ". Check the installed types. For a stateful interaction, adapt the recipe field from rivet_get_component. Example task — " + item.task + ". " +
       (native
         ? "Skip CSS."
         : "Import " + catalog.stylesheet + " once at the app entry.") +
@@ -247,6 +248,7 @@ function Ribbon() {
   return <canvas aria-hidden="true" ref={canvas} />;
 }
 function Tile({
+  dark, theme,
   item,
   saved,
   toggle,
@@ -254,7 +256,7 @@ function Tile({
   item: Item;
   saved: boolean;
   toggle: () => void;
-}) {
+} & ThemeProps) {
   const { name } = item;
   const Demo = examples[name as keyof typeof examples];
   const [revision, reset] = useState(0),
@@ -298,13 +300,13 @@ function Tile({
         </button>
         {ready && (
           <div className="live" key={revision}>
-            <Demo
+            {name === "DuskSwitch" ? <ThemeSwitch dark={dark} theme={theme}/> : <Demo
               onAction={(v) =>
                 set(
                   typeof v === "number" ? "Option " + (v + 1) : v + " selected",
                 )
               }
-            />
+            />}
           </div>
         )}
         {notice && <small role="status">{notice}</small>}
@@ -330,7 +332,7 @@ function Tile({
     </section>
   );
 }
-export function Gallery({ find }: { find: () => void }) {
+export function Gallery({ find, dark, theme }: { find: () => void } & ThemeProps) {
   const [group, filter] = useState<string>(
       () => typeof history === "undefined" ? "All" : history.state?.rivetGroup ?? "All",
     ),
@@ -442,7 +444,7 @@ export function Gallery({ find }: { find: () => void }) {
       <div className="tiles">
         {visible.map((item) => (
           <Tile
-            key={item.name}
+            key={item.name} dark={dark} theme={theme}
             item={item}
             saved={saved.includes(item.name)}
             toggle={() => {

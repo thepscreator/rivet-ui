@@ -22,8 +22,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { TrashButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TrashButton label=\"Remove\" onPress={() => console.log(\"Remove\")} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { TrashButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TrashButton label=\"Remove\" onPress={() => console.log(\"Remove\")} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Card, UndoToast, TrashButton } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      {v ? (\n        <>\n          <Card>Sunset print</Card>\n          <TrashButton label=\"Remove\" onPress={() => set(false)} />\n        </>\n      ) : (\n        <UndoToast message=\"Print removed\" onUndo={() => set(true)} />\n      )}\n    </div>\n  );\n}\n",
+    "recipeImport": "import { TrashButtonTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Remove and restore a print",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -44,6 +47,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { TrashButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TrashButton label=\"Remove\" onPress={() => console.log(\"Remove\")} />;\n}\n"
+    "example": "import React from \"react\";\nimport { TrashButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TrashButton label=\"Remove\" onPress={() => console.log(\"Remove\")} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Card, UndoToast, TrashButton } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(true);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      {v ? (\n        <>\n          <Card>Sunset print</Card>\n          <TrashButton label=\"Remove\" onPress={() => set(false)} />\n        </>\n      ) : (\n        <UndoToast message=\"Print removed\" onUndo={() => set(true)} />\n      )}\n    </View>\n  );\n}\n",
+    "recipeImport": "import { TrashButtonTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

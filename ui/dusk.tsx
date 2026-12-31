@@ -167,7 +167,17 @@ function paint(c: Context, prints: HTMLCanvasElement[], p: number) {
   disc(c, 54 - 43 * p, -10 * p, 26);
   c.restore();
 }
-export function Dusk({ value, set, label, disabled }: DuskProps) {
+export function Dusk({
+  value,
+  set,
+  label,
+  disabled,
+  onProgressChange,
+}: DuskProps) {
+  const progress = useRef(onProgressChange);
+  useEffect(() => {
+    progress.current = onProgressChange;
+  }, [onProgressChange]);
   const canvas = useRef<HTMLCanvasElement>(null);
   const motion = useRef<(to: number, instant?: boolean) => void>(() => {});
   const drag = useRef<{
@@ -193,7 +203,9 @@ export function Dusk({ value, set, label, disabled }: DuskProps) {
             ? 1
             : clamp((time - start) / (310 + 440 * Math.abs(to - from)));
         pos.current = from + (to - from) * t * t * (3 - 2 * t);
+        if (t === 1) pos.current = to;
         paint(c!, prints, pos.current);
+        progress.current?.(pos.current);
         if (t < 1) frame = requestAnimationFrame(tick);
       }
       tick(start);

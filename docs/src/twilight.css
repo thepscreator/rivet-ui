@@ -1,0 +1,34 @@
+/* Let the page follow the same clock as the landscape. Foreground ink
+   changes polarity instead of fading into the background at half travel. */
+html:root[data-twilight] {
+  --mix: calc(100% * var(--night));
+  --glow: calc(1 - abs(2 * var(--night) - 1));
+  --bg: color-mix(in srgb, white, #090909 var(--mix));
+  --side: color-mix(in srgb, #fbfbfc, #101010 var(--mix));
+  --line: color-mix(in srgb, #e6e6e9, #292929 var(--mix));
+  --panel: color-mix(in srgb, #fafafa, #121212 var(--mix));
+  --soft: color-mix(in srgb, #f4f4f6, #1e1e1e var(--mix));
+  --sample: color-mix(in srgb, #f6f6f6, #101010 var(--mix));
+  --dot: color-mix(in srgb, #dedee3, #333 var(--mix));
+  --rv-surface: var(--bg);
+  --rv-line: var(--line);
+  --sub: var(--fg);
+  --mid: var(--fg);
+  --active: var(--soft);
+  --orange: var(--fg);
+  background-image: linear-gradient(
+    100deg,
+    rgb(39 28 100 / calc(0.16 * var(--glow))),
+    rgb(244 113 80 / calc(0.13 * var(--glow))) var(--mix),
+    rgb(255 199 117 / calc(0.22 * var(--glow)))
+  );
+  background-attachment: fixed;
+}
+html:root[data-twilight="day"] {
+  --fg: #090914;
+  color-scheme: light;
+}
+html:root[data-twilight="night"] {
+  --fg: #fff;
+  color-scheme: dark;
+}

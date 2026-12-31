@@ -98,7 +98,7 @@ export function Instrument(p: Input) {
         <span className="rv-leg">
           {button("Decrease " + label, "−", v - 1, v === 0)}
           <output>
-            {label} · {v}
+            {label} · {caption}
           </output>
           {button("Increase " + label, "+", v + 1, v === max)}
         </span>
@@ -112,6 +112,7 @@ export function Instrument(p: Input) {
         <input
           aria-label={label}
           type="range"
+          aria-valuetext={p.valueText}
           value={v}
           min={0}
           max={100}

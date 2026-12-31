@@ -14,8 +14,11 @@
         "required": true
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { Quote } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Quote text=\"Start with the smallest useful thing.\" author=\"Design notes\" />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { Quote } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <Quote text=\"Start with the smallest useful thing.\" author=\"Design notes\" />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, Quote } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Quote\n        text={\n          [\"Start with a verb.\", \"Cut the first line.\", \"Read it aloud.\"][v]\n        }\n        author=\"Editing desk\"\n      />\n      <Button\n        disabled={false}\n        onClick={() => {\n          set((v + 1) % 3);\n        }}\n      >\n        {\"Next note\"}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { QuoteTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Rotate editorial marginalia",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -28,6 +31,8 @@
         "required": true
       }
     },
-    "example": "import React from \"react\";\nimport { Quote } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Quote text=\"Start with the smallest useful thing.\" author=\"Design notes\" />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { Quote } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <Quote text=\"Start with the smallest useful thing.\" author=\"Design notes\" />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, Quote } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(0);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <Quote\n        text={\n          [\"Start with a verb.\", \"Cut the first line.\", \"Read it aloud.\"][v]\n        }\n        author=\"Editing desk\"\n      />\n      <Button\n        disabled={false}\n        onPress={() => {\n          set((v + 1) % 3);\n        }}\n      >\n        {\"Next note\"}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { QuoteTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

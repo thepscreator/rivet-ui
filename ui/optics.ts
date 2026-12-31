@@ -1,4 +1,5 @@
 export type SkyProps = {
+  valueText?: string;
   label: string;
   disabled?: boolean;
   value: number;
@@ -13,6 +14,7 @@ export const phases = {
   error: ["#ff877a", 5, 0.62],
 } as const;
 export type BloomProps = {
+  progress?: number;
   label: string;
   status: keyof typeof phases;
   detail: string;
@@ -20,4 +22,6 @@ export type BloomProps = {
   value: boolean;
   set: (expanded: boolean) => void;
 };
-export type DuskProps = Omit<BloomProps, "status" | "detail">;
+export type DuskProps = Omit<BloomProps, "status" | "detail" | "progress"> & {
+  onProgressChange?: (progress: number) => void;
+};

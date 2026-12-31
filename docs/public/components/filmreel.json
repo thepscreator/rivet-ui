@@ -9,6 +9,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -26,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { FilmReel } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FilmReel label=\"Frame\" defaultValue={3} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { FilmReel } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <FilmReel label=\"Frame\" defaultValue={3} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { FilmReel } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(3);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <FilmReel\n        label=\"Frame\"\n        value={v}\n        onValueChange={set}\n        valueText={v + \" / 10\"}\n      />\n      <span\n        style={{\n          paddingLeft: v * 20,\n          paddingTop: Math.round(60 * (1 - Math.sin((v * Math.PI) / 10))),\n          height: 100,\n          fontSize: 22,\n        }}\n      >\n        {\"●\"}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { FilmReelTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Step through a ball animation frame by frame",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -35,6 +42,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -52,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { FilmReel } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FilmReel label=\"Frame\" defaultValue={3} />;\n}\n"
+    "example": "import React from \"react\";\nimport { FilmReel } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <FilmReel label=\"Frame\" defaultValue={3} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { FilmReel } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(3);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <FilmReel\n        label=\"Frame\"\n        value={v}\n        onValueChange={set}\n        valueText={v + \" / 10\"}\n      />\n      <Text\n        style={{\n          paddingLeft: v * 20,\n          paddingTop: Math.round(60 * (1 - Math.sin((v * Math.PI) / 10))),\n          height: 100,\n          fontSize: 22,\n        }}\n      >\n        {\"●\"}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { FilmReelTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

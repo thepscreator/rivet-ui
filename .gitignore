@@ -10,3 +10,6 @@ test-results
 .vercel/
 .env*
 .npmrc
+
+docs/src/generated/
+native-demo/generated/

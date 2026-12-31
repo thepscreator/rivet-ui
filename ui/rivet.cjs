@@ -8,7 +8,7 @@ function fail(message) {
 }
 if (!query || query === "--help") {
   console.log(
-    "rivet-ui list [group] | rivet-ui <component> [web|next|vite|native] [json|tsx]",
+    "rivet-ui list [group] | rivet-ui <component> [web|next|vite|native] [json|tsx|recipe]",
   );
 } else if (query === "list") {
   const group = process.argv[3]?.toLowerCase();
@@ -31,7 +31,7 @@ if (!query || query === "--help") {
 } else {
   if (
     !["next", "vite", "web", "native"].includes(target) ||
-    !["json", "tsx"].includes(format)
+    !["json", "tsx", "recipe"].includes(format)
   )
     fail("Invalid platform or format. Run rivet-ui --help.");
   const entry = components.find(
@@ -42,7 +42,7 @@ if (!query || query === "--help") {
   const { name, group, description } = entry;
   const binding = target === "native" ? entry.native : entry.web;
   console.log(
-    format === "tsx"
+    format === "recipe" ? binding.recipe : format === "tsx"
       ? binding.example
       : JSON.stringify(
           {
@@ -50,6 +50,7 @@ if (!query || query === "--help") {
             name,
             group,
             description,
+            task: entry.task,
             stylesheet: target === "native" ? null : stylesheet,
             ...binding,
           },

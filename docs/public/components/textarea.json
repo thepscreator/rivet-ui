@@ -30,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { TextArea } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TextArea label=\"Notes\" limit={240} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { TextArea } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <TextArea label=\"Notes\" limit={240} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { TextArea } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <TextArea label=\"Notes\" limit={240} value={v} onValueChange={set} />\n      <span>\n        {Math.ceil(v.trim().split(/\\s+/).filter(Boolean).length / 2.5) +\n          \" seconds\"}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { TextAreaTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Estimate narration time at 150 words per minute",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -60,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { TextArea } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TextArea label=\"Notes\" limit={240} />;\n}\n"
+    "example": "import React from \"react\";\nimport { TextArea } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <TextArea label=\"Notes\" limit={240} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { TextArea } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(\"\");\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <TextArea label=\"Notes\" limit={240} value={v} onValueChange={set} />\n      <Text>\n        {Math.ceil(v.trim().split(/\\s+/).filter(Boolean).length / 2.5) +\n          \" seconds\"}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { TextAreaTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

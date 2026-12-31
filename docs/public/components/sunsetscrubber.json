@@ -9,6 +9,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -26,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { SunsetScrubber } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SunsetScrubber label=\"Daylight\" defaultValue={74} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { SunsetScrubber } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <SunsetScrubber label=\"Daylight\" defaultValue={74} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { SunsetScrubber } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(74);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <SunsetScrubber\n        label=\"Daylight\"\n        value={v}\n        onValueChange={set}\n        valueText={Math.round(6 + v * 0.12) + \":00\"}\n      />\n      <span\n        style={{\n          fontSize: 26,\n          backgroundColor: \"rgb(\" + (32 + 2 * v) + \",\" + (26 + v) + \",85)\",\n          color: \"#151629\",\n          padding: 20,\n        }}\n      >\n        {\"▁▅▇▇▃▅▂▅▆\"}\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { SunsetScrubberTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Grade the daylight in a skyline",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -35,6 +42,10 @@
         "type": "string",
         "required": true
       },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
+      },
       "value": {
         "type": "number | undefined",
         "required": false
@@ -52,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { SunsetScrubber } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SunsetScrubber label=\"Daylight\" defaultValue={74} />;\n}\n"
+    "example": "import React from \"react\";\nimport { SunsetScrubber } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <SunsetScrubber label=\"Daylight\" defaultValue={74} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { SunsetScrubber } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(74);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <SunsetScrubber\n        label=\"Daylight\"\n        value={v}\n        onValueChange={set}\n        valueText={Math.round(6 + v * 0.12) + \":00\"}\n      />\n      <Text\n        style={{\n          fontSize: 26,\n          backgroundColor: \"rgb(\" + (32 + 2 * v) + \",\" + (26 + v) + \",85)\",\n          color: \"#151629\",\n          padding: 20,\n        }}\n      >\n        {\"▁▅▇▇▃▅▂▅▆\"}\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { SunsetScrubberTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

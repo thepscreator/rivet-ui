@@ -72,6 +72,7 @@ export type SurfaceProps = {
   disabled?: boolean;
 };
 export type TrackProps = {
+  valueText?: string;
   label: string;
   value: number;
   change: (n: number) => void;

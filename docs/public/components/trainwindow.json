@@ -30,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { TrainWindow } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <TrainWindow\n      label=\"Route\"\n      items={[\"Coast\", \"Valley\", \"City\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { TrainWindow } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <TrainWindow\n      label=\"Route\"\n      items={[\"Coast\", \"Valley\", \"City\"]}\n      defaultValue={1}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { TrainWindow } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(1);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <TrainWindow\n        label=\"Route\"\n        items={[\"Coast\", \"Valley\", \"City\"]}\n        value={v}\n        onValueChange={set}\n      />\n      <span>\n        {\n          [\"Coast · 2h 20m · $48\", \"Valley · 1h 45m · $35\", \"City · 54m · $24\"][\n            v\n          ]\n        }\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { TrainWindowTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Compare rail routes and journey times",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -60,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { TrainWindow } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <TrainWindow\n      label=\"Route\"\n      items={[\"Coast\", \"Valley\", \"City\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { TrainWindow } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <TrainWindow\n      label=\"Route\"\n      items={[\"Coast\", \"Valley\", \"City\"]}\n      defaultValue={1}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { TrainWindow } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(1);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <TrainWindow\n        label=\"Route\"\n        items={[\"Coast\", \"Valley\", \"City\"]}\n        value={v}\n        onValueChange={set}\n      />\n      <Text>\n        {\n          [\"Coast · 2h 20m · $48\", \"Valley · 1h 45m · $35\", \"City · 54m · $24\"][\n            v\n          ]\n        }\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { TrainWindowTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

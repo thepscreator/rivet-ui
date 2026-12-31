@@ -52,3 +52,5 @@ for (const [name, budget] of [
     budget,
   );
 }
+await measure("CartButtonTask",'export {CartButtonTask} from "@thepscreator/rivet-ui/recipes"',1600);
+await measure("Native CartButtonTask",'export {CartButtonTask} from "@thepscreator/rivet-ui/native/recipes"',2200);

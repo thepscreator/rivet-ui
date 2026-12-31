@@ -30,8 +30,11 @@
         "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { AgentSwarm } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <AgentSwarm\n      label=\"Active agent\"\n      items={[\"Plan\", \"Code\", \"Test\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { AgentSwarm } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return (\n    <AgentSwarm\n      label=\"Active agent\"\n      items={[\"Plan\", \"Code\", \"Test\"]}\n      defaultValue={1}\n    />\n  );\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { AgentSwarm } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(1);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <AgentSwarm\n        label=\"Active agent\"\n        items={[\"Plan\", \"Code\", \"Test\"]}\n        value={v}\n        onValueChange={set}\n      />\n      <span>\n        {\n          [\n            \"Plan · Define acceptance criteria\",\n            \"Code · Implement the change\",\n            \"Test · Verify edge cases\",\n          ][v]\n        }\n      </span>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { AgentSwarmTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Switch roles in a coding workflow",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -60,6 +63,8 @@
         "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { AgentSwarm } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <AgentSwarm\n      label=\"Active agent\"\n      items={[\"Plan\", \"Code\", \"Test\"]}\n      defaultValue={1}\n    />\n  );\n}\n"
+    "example": "import React from \"react\";\nimport { AgentSwarm } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return (\n    <AgentSwarm\n      label=\"Active agent\"\n      items={[\"Plan\", \"Code\", \"Test\"]}\n      defaultValue={1}\n    />\n  );\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { AgentSwarm } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(1);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <AgentSwarm\n        label=\"Active agent\"\n        items={[\"Plan\", \"Code\", \"Test\"]}\n        value={v}\n        onValueChange={set}\n      />\n      <Text>\n        {\n          [\n            \"Plan · Define acceptance criteria\",\n            \"Code · Implement the change\",\n            \"Test · Verify edge cases\",\n          ][v]\n        }\n      </Text>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { AgentSwarmTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

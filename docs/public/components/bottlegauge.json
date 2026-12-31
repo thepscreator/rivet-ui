@@ -12,10 +12,17 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "\"use client\";\nimport React from \"react\";\nimport { BottleGauge } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <BottleGauge label=\"Reservoir\" value={72} />;\n}\n"
+    "example": "\"use client\";\nimport React from \"react\";\nimport { BottleGauge } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  return <BottleGauge label=\"Reservoir\" value={72} />;\n}\n",
+    "recipe": "\"use client\";\nimport React from \"react\";\nimport { Button, BottleGauge } from \"@thepscreator/rivet-ui\";\nexport default function Example() {\n  const [v, set] = React.useState(500);\n  return (\n    <div\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <BottleGauge\n        label=\"Water\"\n        value={(100 * v) / 1000}\n        valueText={v + \" / 1000 ml\"}\n      />\n      <Button\n        disabled={v >= 1000}\n        onClick={() => {\n          set(Math.min(1000, v + 125));\n        }}\n      >\n        {\"Refill\"}\n      </Button>\n      <Button\n        disabled={v === 0}\n        onClick={() => {\n          set(Math.max(0, v - 125));\n        }}\n      >\n        {\"Drink\"}\n      </Button>\n    </div>\n  );\n}\n",
+    "recipeImport": "import { BottleGaugeTask } from \"@thepscreator/rivet-ui/recipes\";"
   },
+  "task": "Track water in a one litre flask",
   "native": {
     "import": "@thepscreator/rivet-ui/native",
     "props": {
@@ -26,8 +33,14 @@
       "value": {
         "type": "number",
         "required": true
+      },
+      "valueText": {
+        "type": "string | undefined",
+        "required": false
       }
     },
-    "example": "import React from \"react\";\nimport { BottleGauge } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <BottleGauge label=\"Reservoir\" value={72} />;\n}\n"
+    "example": "import React from \"react\";\nimport { BottleGauge } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  return <BottleGauge label=\"Reservoir\" value={72} />;\n}\n",
+    "recipe": "import { Text, View } from \"react-native\";\nimport React from \"react\";\nimport { Button, BottleGauge } from \"@thepscreator/rivet-ui/native\";\nexport default function Example() {\n  const [v, set] = React.useState(500);\n  return (\n    <View\n      style={{\n        display: \"flex\",\n        flexDirection: \"column\",\n        gap: 14,\n        width: \"100%\",\n        maxWidth: 390,\n      }}\n    >\n      <BottleGauge\n        label=\"Water\"\n        value={(100 * v) / 1000}\n        valueText={v + \" / 1000 ml\"}\n      />\n      <Button\n        disabled={v >= 1000}\n        onPress={() => {\n          set(Math.min(1000, v + 125));\n        }}\n      >\n        {\"Refill\"}\n      </Button>\n      <Button\n        disabled={v === 0}\n        onPress={() => {\n          set(Math.max(0, v - 125));\n        }}\n      >\n        {\"Drink\"}\n      </Button>\n    </View>\n  );\n}\n",
+    "recipeImport": "import { BottleGaugeTask } from \"@thepscreator/rivet-ui/native/recipes\";"
   }
 }

@@ -2,14 +2,14 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.thepscreator/rivet-ui",
   "title": "Rivet UI",
-  "description": "Find 200 UI components, props and TSX examples for Next.js, Vite and React Native.",
+  "description": "Find 200 UI components by task and get interactive recipes for Next.js, Vite and React Native.",
   "repository": {
     "url": "https://github.com/thepscreator/rivet-ui",
     "source": "github",
     "subfolder": "mcp"
   },
   "websiteUrl": "https://thepscreator-rivet-ui.vercel.app/#mcp-server",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "remotes": [
     {
       "type": "streamable-http",
