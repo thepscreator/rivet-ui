@@ -27,7 +27,7 @@ test("Streamable HTTP accepts independent clients and serves the full public cat
   }
   const [a, b] = await Promise.all([connect(), connect()]);
   const tools = await a.listTools();
-  assert.equal(tools.tools.length, 14);
+  assert.equal(tools.tools.length, 15);
   assert.ok(tools.tools.every((t) => t.annotations.readOnlyHint));
   const call = async (client, name, args) => {
     const r = await client.callTool({ name: "rivet_" + name, arguments: args });

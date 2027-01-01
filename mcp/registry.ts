@@ -149,10 +149,10 @@ export function createRegistry(catalog: Catalog, version: string) {
       { name: "rivet-ui-mcp", version },
       {
         instructions:
-          "Start with rivet_design_direction and rivet_compose_interface. Pass the same brief, platform and chosen collection to subsequent tools. Review the resulting elements with rivet_design_review and rivet_accessibility_review. Search Rivet components, then request props and a runnable example for the project's platform. Preview installation before applying. Do not add CSS to React Native.",
+          "Start with rivet_design_direction and rivet_compose_interface. Pass the same brief, platform and chosen collection to subsequent tools. Use rivet_export_project to get a runnable source tree. Review the resulting elements with rivet_design_review and rivet_accessibility_review. Search Rivet components, then request props and a runnable example for the project's platform. Preview installation before applying. Do not add CSS to React Native.",
       },
     );
-    registerDesign(server);
+    registerDesign(server,catalog);
     server.registerTool(
       "rivet_search_components",
       {

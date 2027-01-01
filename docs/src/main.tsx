@@ -208,7 +208,7 @@ function MCPGuide() {
   const url = registry.homepage + "/mcp";
   const args = [
     "-y",
-    "@thepscreator/rivet-ui-mcp@1.3.0",
+    "@thepscreator/rivet-ui-mcp@1.4.0",
     ...(direct ? ["--project", "/absolute/path/to/app"] : []),
   ];
   const command = "npx " + args.join(" ");
@@ -262,7 +262,7 @@ function MCPGuide() {
           </p>
           <div className="resources">
             <a href="https://www.npmjs.com/package/@thepscreator/rivet-ui-mcp">
-              npm · v1.3.0 <ArrowUpRight />
+              npm · v1.4.0 <ArrowUpRight />
             </a>
             <a href="https://github.com/thepscreator/rivet-ui/tree/main/mcp">
               Source <ArrowUpRight />
@@ -413,6 +413,7 @@ function MCPGuide() {
           ],
           ["rivet_recommend_components","Rank components for a task and explain each choice.",{brief:"AI music production dashboard",platform:"native",limit:5}],
           ["rivet_compose_interface","Group related controls and plan bindings, states and responsive layout.",{brief:"Image generation studio",collection:"Prism",platform:"next"}],
+          ["rivet_export_project","Export a runnable project through hosted MCP or the 1.4.0 CLI. Write the returned files to a new folder and run the supplied commands. Use next, vite or native.",{brief:"Cinematic AI video generation studio",platform:"next"}],
           ["rivet_motion_plan","Budget each section in priority order.",{collection:"Nocturne",names:["DuskSwitch","MeteorShower","Button"],reducedMotion:false}],
           ["rivet_get_sequence","Choose generation, checkout, search, upload, delete, theme, conversation, dashboard, onboarding or publishing. Steps follow actual events.",{sequence:"generation",platform:"vite"}],
           ["rivet_check_compatibility","Check for competing focal points and repeated actions.",{elements:[{name:"Aperture",section:"hero"},{name:"DuskSwitch",section:"hero"}]}],
@@ -473,7 +474,7 @@ function MCPGuide() {
             To check the executable, run the version command below. Without a
             flag, the server waits for an MCP client.
           </p>
-          <Block text="npx -y @thepscreator/rivet-ui-mcp@1.3.0 --version" />
+          <Block text="npx -y @thepscreator/rivet-ui-mcp@1.4.0 --version" />
         </>
       )}
     </>
@@ -1195,7 +1196,7 @@ export function App({page}: {page:string}) {
   }
   return (
     <>
-      {page === "Home" ? <Landing /> : <>
+      {page === "Home" ? <Landing dark={dark} theme={theme} /> : <>
       <header>
         <button
           aria-label="Menu"

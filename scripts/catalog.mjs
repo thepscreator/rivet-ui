@@ -1,3 +1,4 @@
+import "./preview-source.mjs";
 // Sample expressions are type-checked and bundled with the example applications.
 import {design} from "./design.mjs";
 import {compileTasks} from "./recipes.mjs";
@@ -285,7 +286,7 @@ const instructions =
 for (const dir of ["ui", "docs/public"]) {
   write(dir + "/catalog.json", json);
   const mcp = "- [Official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.thepscreator%2Frivet-ui/versions/latest) — search for io.github.thepscreator/rivet-ui and use the streamable-http entry in server.remotes.\n" +
-    "- [MCP server setup]("+pkg.homepage+"/#mcp-server) — connect over Streamable HTTP at "+pkg.homepage+"/mcp without installation or authentication. Hosted requests are read-only and return install commands for the agent to run with consent. For local mode launch npx -y @thepscreator/rivet-ui-mcp@1.3.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.\n";
+    "- [MCP server setup]("+pkg.homepage+"/#mcp-server) — connect over Streamable HTTP at "+pkg.homepage+"/mcp without installation or authentication. Hosted requests are read-only and return install commands for the agent to run with consent. For local mode launch npx -y @thepscreator/rivet-ui-mcp@1.4.0 over stdio. Call rivet_export_project with brief, platform (next, vite, native), optional collection and reducedMotion. Save the files map in a fresh directory. The entry field identifies the standalone TSX screen. Review commands before running. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.\n";
   write(dir + "/llms.txt", dir === "docs/public" ? instructions.replace("- [GitHub]", mcp + "- [GitHub]")
     .replaceAll(pkg.homepage + "/", "https://rivetui.pratham.si/")
     .replace("/#mcp-server", "/docs/mcp-server/")

@@ -45,8 +45,8 @@ export function metadata(page: string) {
     };
   if (page === "Home")
     return {
-      title: "Rivet UI – React components for web and mobile",
-      description: `Explore ${count} interactive React components for Next.js, Vite and React Native. Try live previews, copy TypeScript examples and connect coding agents through MCP.`,
+      title: "Rivet UI – Design planner and React components for AI agents",
+      description: `Turn a brief into a design plan for Next.js, Vite or React Native. Explore ${count} components, 400 recipes and 10 collections with your coding agent via MCP.`,
     };
   if (page === "Components")
     return {

@@ -1,0 +1,251 @@
+.rivet-home .brief-controls .preview-jump {
+  margin-top: 24px;
+  text-align: center;
+  font-weight: 550;
+  color: var(--accent);
+  padding: 8px;
+  & + .pill {
+    margin-top: 8px;
+  }
+}
+#live-preview {
+  margin-top: 48px;
+  scroll-margin-top: 16px;
+  border-block: 1px solid var(--rule);
+  padding-bottom: 18px;
+  .scene-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 15px 0;
+    flex-wrap: wrap;
+  }
+  .scene-bar strong {
+    font-size: 18px;
+    font-weight: 540;
+    letter-spacing: -0.04em;
+    margin-right: auto;
+  }
+  .scene-bar select,
+  .scene-bar button {
+    background: transparent;
+    color: inherit;
+    border: none;
+    height: 40px;
+    cursor: pointer;
+    font: inherit;
+  }
+  .scene-bar option {
+    background: var(--bg);
+  }
+  .scene-bar button {
+    width: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+  .scene-bar button:hover,
+  .scene-bar button[aria-pressed="true"] {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .scene-bar select {
+    margin-right: 10px;
+  }
+  .scene-window {
+    container-type: inline-size;
+    margin: auto;
+    border: 1px solid var(--rv-line);
+    border-radius: 18px;
+    --rv-text: var(--print);
+    --rv-accent: var(--foil);
+    --rv-line: color-mix(in srgb, var(--print) 22%, transparent);
+    --rv-soft: color-mix(in srgb, var(--print) 10%, var(--paper));
+    --rv-surface: color-mix(in srgb, var(--print) 5%, var(--paper));
+    background: var(--paper);
+    color: var(--print);
+    padding: clamp(16px, 3vw, 44px);
+  }
+  .scene-window[data-mobile="true"] {
+    max-width: 410px;
+    padding: 20px;
+  }
+  .scene-meta,
+  .scene-status {
+    font:
+      12px/1.5 GeistMono,
+      monospace;
+    color: var(--foil);
+  }
+  .scene-title {
+    font-size: clamp(23px, 3.4cqw, 48px);
+    font-weight: 520;
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+    margin: 12px 0 26px;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .scene-frame {
+    display: block;
+    width: 100%;
+    border-radius: var(--rv-radius);
+    margin-bottom: 18px;
+  }
+  .scene-parts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 16px;
+    align-items: center;
+  }
+  .scene-parts[data-studio="true"] {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  }
+  [data-part] {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    overflow-wrap: anywhere;
+  }
+  [data-part] > * {
+    max-width: 100%;
+  }
+  [data-part] :is(.rv-panel, .rv-grid, .rv-print) {
+    width: 100%;
+    max-width: none;
+    border-radius: var(--rv-radius);
+  }
+  [data-part] .rv-tap[aria-pressed="true"] {
+    color: var(--paper);
+  }
+  [data-part] .rv-tap {
+    transition: background-color var(--timing);
+  }
+  [data-part] .rv-edit {
+    flex: 1;
+  }
+  [data-part] .rv-row {
+    width: 100%;
+  }
+  [data-part="Pagination"] .rv-row {
+    justify-content: center;
+  }
+  .scene-parts:has([data-part="DataTable"]),
+  .scene-parts:has([data-part="Checklist"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-part="DataTable"],
+  [data-part="Pagination"] {
+    grid-column: 1/-1;
+  }
+  .scene-status {
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+  }
+  .scene-back {
+    display: block;
+    width: fit-content;
+    margin: 16px auto 0;
+    font-weight: 500;
+  }
+  &[data-still="true"] .scene-window :is(*, *::before, *::after) {
+    transition: none !important;
+    animation: none !important;
+  }
+  &[data-still="true"] .rv-print canvas {
+    display: none;
+  }
+  @container (max-width:600px) {
+    .scene-parts:has([data-part]) {
+      grid-template-columns: 1fr;
+    }
+    .scene-parts[data-studio="true"]:has([data-part]) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    [data-part="AgentBloom"] {
+      grid-column: 1/-1;
+    }
+    .rv-print .rv-leg {
+      flex-wrap: wrap;
+      padding: 7px;
+      font-size: 12px;
+      gap: 3px;
+    }
+    .scene-frame {
+      aspect-ratio: 2;
+      object-fit: cover;
+    }
+  }
+  @container (max-width:300px) {
+    .scene-parts[data-studio="true"]:has([data-part]) {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 500px) {
+    .scene-bar {
+      gap: 2px;
+    }
+    .scene-bar strong {
+      font-size: 15px;
+    }
+    .scene-bar button {
+      width: 34px;
+    }
+    .scene-bar select {
+      font-size: 13px;
+      margin: 0;
+    }
+  }
+}
+#live-preview {
+  .rv-bloom-title {
+    flex-wrap: wrap;
+    gap: 3px 8px;
+  }
+  .rv-bloom-title small {
+    white-space: nowrap;
+  }
+  .rv-button.rv-primary,
+  .rv-hot {
+    color: var(--paper);
+  }
+  .rv-edit::placeholder {
+    color: color-mix(in srgb, var(--print) 68%, var(--paper));
+  }
+  .scene-parts:has([data-part="Input"]) {
+    max-width: 410px;
+    margin: auto;
+    grid-template-columns: 1fr;
+  }
+  [data-part="Input"] input {
+    width: 100%;
+  }
+  .scene-parts:has([data-part="VineProgress"]) .rv-panel {
+    height: 100%;
+    justify-content: center;
+  }
+  .scene-parts:has([data-part="VineProgress"]) [data-part] {
+    align-self: stretch;
+  }
+}
+#live-preview .scene-bar .source-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  padding: 0 17px;
+  margin-left: 8px;
+  border-radius: 24px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 520;
+  @media (max-width: 590px) {
+    width: 100%;
+    margin: 8px 0 0;
+  }
+}

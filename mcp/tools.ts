@@ -1,3 +1,5 @@
+import { exportProject } from "./export.js";
+import type { Catalog } from "./registry.js";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { plan, library, type Brief } from "./design.js";
@@ -99,7 +101,66 @@ const definitions = [
     {},
   ],
 ] as const;
-export function registerDesign(server: McpServer) {
+export function registerDesign(server: McpServer, catalog: Catalog) {
+  server.registerTool(
+    "rivet_export_project",
+    {
+      title: "Export the interactive UI preview",
+      description:
+        "Return runnable project files, TSX entry, component list and run commands for Next.js, Vite or React Native (Expo). Use the same brief and collection as the design planner. No files are written.",
+      inputSchema: z.strictObject({
+        ...base,
+        brief: z.string().trim().min(1).max(1200),
+        ...count,
+        names: context.names,
+      }),
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+    },
+    (args) => {
+      try {
+        const result = plan("compose_interface", {
+          ...args,
+          limit: args.limit ?? 5,
+        });
+        if (!("layout" in result)) throw Error("No layout available");
+        const collection = result.direction.collection;
+        const data = exportProject(
+          {
+            brief: args.brief,
+            collection,
+            palette: result.direction.palette,
+            radius: library.collections.find((t) => t.name === collection)!
+              .radius,
+            reduced: args.reducedMotion,
+            layout: result.layout,
+            motion: result.motion,
+          },
+          args.platform,
+          catalog,
+        );
+        return {
+          structuredContent: data,
+          content: [{ type: "text" as const, text: JSON.stringify(data) }],
+        };
+      } catch (error) {
+        return {
+          isError: true,
+          content: [
+            {
+              type: "text" as const,
+              text:
+                error instanceof Error ? error.message : "Check export inputs.",
+            },
+          ],
+        };
+      }
+    },
+  );
   for (const [tool, description, extra] of definitions) {
     server.registerTool(
       "rivet_" + tool,

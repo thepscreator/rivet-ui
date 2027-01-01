@@ -2,18 +2,28 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.thepscreator/rivet-ui",
   "title": "Rivet UI",
-  "description": "Plan, compose and review interfaces with 200 Rivet components and ten design collections.",
+  "description": "Plan and export Next.js, Vite and React Native projects with 200 interactive Rivet UI components.",
   "repository": {
     "url": "https://github.com/thepscreator/rivet-ui",
     "source": "github",
     "subfolder": "mcp"
   },
-  "websiteUrl": "https://thepscreator-rivet-ui.vercel.app/#mcp-server",
-  "version": "1.3.0",
+  "websiteUrl": "https://rivetui.pratham.si/docs/mcp-server/",
+  "version": "1.4.0",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://thepscreator-rivet-ui.vercel.app/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@thepscreator/rivet-ui-mcp",
+      "version": "1.4.0",
+      "transport": {
+        "type": "stdio"
+      }
     }
   ]
 }

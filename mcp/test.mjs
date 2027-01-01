@@ -31,7 +31,7 @@ async function call(client, name, args = {}) {
 }
 test("Discover every component, read resources and compare all bindings", async (t) => {
   const c = await start(t);
-  assert.equal((await c.listTools()).tools.length, 14);
+  assert.equal((await c.listTools()).tools.length, 15);
   const all = [];
   let offset = 0;
   do {

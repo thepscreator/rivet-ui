@@ -268,7 +268,7 @@ test("MCP guide builds read-only and project-scoped client configurations", asyn
   await page.getByRole("button", { name: "Local server" }).click();
   await page.getByRole("button", { name: "Codex", exact: true }).click();
   await expect(config).toHaveText(
-    "codex mcp add rivet-ui -- npx -y @thepscreator/rivet-ui-mcp@1.3.0",
+    "codex mcp add rivet-ui -- npx -y @thepscreator/rivet-ui-mcp@1.4.0",
   );
   await page.getByRole("button", { name: "Claude Code", exact: true }).click();
   await expect(config).toContainText("claude mcp add --transport stdio");
@@ -280,7 +280,7 @@ test("MCP guide builds read-only and project-scoped client configurations", asyn
   const json = JSON.parse(await config.innerText());
   expect(json.mcpServers["rivet-ui"].args).toEqual([
     "-y",
-    "@thepscreator/rivet-ui-mcp@1.3.0",
+    "@thepscreator/rivet-ui-mcp@1.4.0",
     "--project",
     "/absolute/path/to/app",
   ]);
@@ -297,8 +297,16 @@ test("landing page switches installers and opens the catalog", async ({ page }) 
   await page.goto("/");
   await page.getByRole("button", { name: "pnpm", exact: true }).click();
   await expect(page.locator(".install-line code")).toHaveText("pnpm add @thepscreator/rivet-ui");
-  await page.getByLabel("Color illustration").click();
-  await expect(page.locator(".stack-demo")).toHaveAttribute("data-enabled", "false");
+  const clock = page.getByRole("switch", {name:"Dark mode", exact:true});
+  await clock.click();
+  await expect(clock).not.toBeChecked();
+  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
+  await page.getByRole("button", {name:"Grid",exact:true}).click();
+  await expect(page.locator(".rack")).toHaveAttribute("data-layout","1");
+  await page.getByRole("button", {name:/Remove selection/}).click();
+  await page.getByRole("button", {name:"Restore DuskSwitch"}).click();
+  await page.getByRole("button", {name:"Native code"}).click();
+  await expect(page.locator(".try pre").first()).toContainText("/native/recipes");
   await page.getByText("Explore components").click();
   await expect(page.locator(".tile")).toHaveCount(200);
   await page.locator(".brand").click();
@@ -360,3 +368,25 @@ test("Optics supports scrubbing, keyboard control, theme binding and reduced mot
  await expect(page.getByText("Exploring three layouts for the cover.")).toBeVisible()
  expect(await page.locator(".rv-bloom").evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0)
 })
+
+test("Save artwork exports the active landscape in both themes", async ({ page }) => {
+  await page.goto("/");
+  const save = page.getByRole("button", { name: "Save artwork" });
+  const theme = page.getByRole("switch", { name: "Dark mode", exact: true });
+  const images: Buffer[] = [];
+  for (const dark of [true, false]) {
+    if (await theme.isChecked() !== dark) await theme.click();
+    const pending = page.waitForEvent("download", { timeout: 10000 });
+    await save.click();
+    const download = await pending;
+    expect(download.suggestedFilename()).toBe("rivet-horizon.png");
+    const chunks: Buffer[] = [];
+    for await (const chunk of await download.createReadStream()) chunks.push(chunk);
+    const png = Buffer.concat(chunks);
+    expect(png.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+    expect(png.readUInt32BE(16)).toBeGreaterThan(300);
+    expect(png.readUInt32BE(20)).toBeGreaterThan(300);
+    images.push(png);
+  }
+  expect(images[0].equals(images[1])).toBe(false);
+});

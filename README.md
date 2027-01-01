@@ -6,7 +6,7 @@ A dependency-free Rust component catalog, static HTML renderer, and build-time c
 
 ## Design intelligence in 1.0
 
-Try the [interactive planner](https://rivetui.pratham.si/docs/ai-agents/#design-intelligence) or explore [all 14 MCP tools](mcp/README.md). The Rust kernel in `src/design.rs` compiles to WebAssembly at build time. The planner and MCP server use that kernel with the same [200 profiles and ten collections](ui/design.json). Component imports do not load the planner. To build from source, install the target once with `rustup target add wasm32-unknown-unknown`. Run `npm run generate` at the root before building the MCP package.
+Try the [interactive planner](https://rivetui.pratham.si/docs/ai-agents/#design-intelligence) or explore [all 15 MCP tools](mcp/README.md). The Rust kernel in `src/design.rs` compiles to WebAssembly at build time. The planner and MCP server use that kernel with the same [200 profiles and ten collections](ui/design.json). Component imports do not load the planner. To build from source, install the target once with `rustup target add wasm32-unknown-unknown`. Run `npm run generate` at the root before building the MCP package.
 
 ## Connect an AI coding agent
 
@@ -14,7 +14,9 @@ Find [Rivet UI in the official MCP Registry](https://registry.modelcontextprotoc
 
 Connect to `https://thepscreator-rivet-ui.vercel.app/mcp` over Streamable HTTP. No local server or API key is needed. Hosted tools are read-only. Agents can run the suggested package command locally with permission.
 
-Use the [MCP setup guide](https://rivetui.pratham.si/docs/mcp-server/) or [server README](mcp/README.md). Launch the local stdio server with `npx -y @thepscreator/rivet-ui-mcp@1.3.0`. It searches all 200 components, returns platform-specific props and TSX, and previews installation. Direct npm installation requires a trusted project path at startup and an explicit apply request.
+In MCP 1.4.0, call `rivet_export_project` with a brief and a platform (`next`, `vite` or `native`) to get the runnable files behind the [live preview](https://rivetui.pratham.si/#live-preview). The response includes the TSX entry point, a file map and startup commands.
+
+Use the [MCP setup guide](https://rivetui.pratham.si/docs/mcp-server/) or [server README](mcp/README.md). Launch the local stdio server with `npx -y @thepscreator/rivet-ui-mcp@1.4.0`. It searches all 200 components, returns platform-specific props and TSX, and previews installation. Direct npm installation requires a trusted project path at startup and an explicit apply request.
 
 ## Install from npm
 
@@ -129,4 +131,4 @@ Run `npm run build:docs` with the workspace and mcp dependencies installed. The 
 
 ## Task recipes
 
-Every component includes a runnable use case in 1.0.0. Explore [the cart subtotal](https://rivetui.pratham.si/components/cartbutton/) or [sampling temperature](https://rivetui.pratham.si/components/temperatureflame/). Open the task under the preview to try it and copy the code. Import `CartButtonTask` from `@thepscreator/rivet-ui/recipes` or `@thepscreator/rivet-ui/native/recipes`. MCP 1.3.0 supports searching by task and retrieving source with `mode: "recipe"`. Run `npm run generate` before working on the example apps.
+Every component includes a runnable use case in 1.0.0. Explore [the cart subtotal](https://rivetui.pratham.si/components/cartbutton/) or [sampling temperature](https://rivetui.pratham.si/components/temperatureflame/). Open the task under the preview to try it and copy the code. Import `CartButtonTask` from `@thepscreator/rivet-ui/recipes` or `@thepscreator/rivet-ui/native/recipes`. MCP 1.4.0 supports searching by task and retrieving source with `mode: "recipe"`. Run `npm run generate` before working on the example apps.

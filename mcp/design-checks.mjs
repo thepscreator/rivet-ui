@@ -8,6 +8,20 @@ export async function verifyDesign(client, run) {
     readFileSync(new URL("../ui/catalog.json", import.meta.url)),
   );
   const call = (name, params) => run(client, name, params);
+  for (const platform of ["next","vite","native"]) {
+    const input={brief:"Cinematic AI video generation studio",platform};
+    const project=await call("export_project",input);
+    const expected=await call("compose_interface",input);
+    assert.deepEqual(project.components,expected.layout.map(n=>n.name));
+    const screen=project.files[project.entry];
+    assert.match(screen,/New scene/);
+    assert.match(screen,/changeScene/);
+    assert.equal(screen.includes("styles.css"),platform!=="native");
+    assert.equal(project.entry,platform==="next"?"app/page.tsx":"App.tsx");
+    assert.equal(JSON.parse(project.files["package.json"]).dependencies[catalog.package],catalog.version);
+  }
+  const escaped=await call("export_project",{brief:'login form "</script> ${notCode}',platform:"vite"});
+  assert.ok(!escaped.files["App.tsx"].includes("</script>"));
   const remote = JSON.parse(
     (await client.readResource({ uri: "rivet://ui/design" })).contents[0].text,
   );
