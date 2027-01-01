@@ -13,3 +13,4 @@ test-results
 
 docs/src/generated/
 native-demo/generated/
+mcp/generated.ts

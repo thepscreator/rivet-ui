@@ -268,7 +268,7 @@ test("MCP guide builds read-only and project-scoped client configurations", asyn
   await page.getByRole("button", { name: "Local server" }).click();
   await page.getByRole("button", { name: "Codex", exact: true }).click();
   await expect(config).toHaveText(
-    "codex mcp add rivet-ui -- npx -y @thepscreator/rivet-ui-mcp@1.2.0",
+    "codex mcp add rivet-ui -- npx -y @thepscreator/rivet-ui-mcp@1.3.0",
   );
   await page.getByRole("button", { name: "Claude Code", exact: true }).click();
   await expect(config).toContainText("claude mcp add --transport stdio");
@@ -280,7 +280,7 @@ test("MCP guide builds read-only and project-scoped client configurations", asyn
   const json = JSON.parse(await config.innerText());
   expect(json.mcpServers["rivet-ui"].args).toEqual([
     "-y",
-    "@thepscreator/rivet-ui-mcp@1.2.0",
+    "@thepscreator/rivet-ui-mcp@1.3.0",
     "--project",
     "/absolute/path/to/app",
   ]);

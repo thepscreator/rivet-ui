@@ -187,6 +187,20 @@ function Block({ text }: { text: string }) {
     </div>
   );
 }
+const Lab=React.lazy(()=>import("./design-lab"));
+const DesignProfile=React.lazy(()=>import("./design-lab").then(m=>({default:m.Profile})));
+function DesignGuide(){
+ const [show,set]=useState(false);
+ return <>
+ <h2 id="design-intelligence">Design intelligence</h2>
+ <p>Start with a product brief. Choose a collection, then carry the same brief, density, platform and motion preferences through planning and review. Rivet uses local Rust rules compiled to WebAssembly. It sends no prompts to an external model.</p>
+ <details className="d-guide" onToggle={e=>set(e.currentTarget.open)}><summary>Try the design planner</summary>
+ {show&&<React.Suspense fallback={<p>Loading planner…</p>}><Lab/></React.Suspense>}</details>
+ <p>Explore Obsidian, Aether, Atelier, Kinetic, Monolith, Bloom, Signal, Nocturne, Paper and Prism. Each of the 200 controls has a fit score in every collection. <a href="/design.json">Download all design profiles</a>.</p>
+ <p>Motion runs from still (0) through feedback, functional, expressive and cinematic to immersive (5). Give each section one focal point. Repeated controls stay at level 2 or below. Reduced motion sets durations to zero. Apply the returned guidance in your app and test it on the target device.</p>
+ <p>Reviews use the properties you supply. Scores are heuristics. They cannot verify screenshots, runtime focus or compliance. Include labels, colors, control sizes, motion and section names for useful findings.</p>
+ </>;
+}
 function MCPGuide() {
   const [client, select] = useState("Codex");
   const [direct, allow] = useState(false);
@@ -194,7 +208,7 @@ function MCPGuide() {
   const url = registry.homepage + "/mcp";
   const args = [
     "-y",
-    "@thepscreator/rivet-ui-mcp@1.2.0",
+    "@thepscreator/rivet-ui-mcp@1.3.0",
     ...(direct ? ["--project", "/absolute/path/to/app"] : []),
   ];
   const command = "npx " + args.join(" ");
@@ -248,7 +262,7 @@ function MCPGuide() {
           </p>
           <div className="resources">
             <a href="https://www.npmjs.com/package/@thepscreator/rivet-ui-mcp">
-              npm · v1.2.0 <ArrowUpRight />
+              npm · v1.3.0 <ArrowUpRight />
             </a>
             <a href="https://github.com/thepscreator/rivet-ui/tree/main/mcp">
               Source <ArrowUpRight />
@@ -390,9 +404,22 @@ function MCPGuide() {
       )}
       <h2>Try it with your agent</h2>
       <Block text="Use Rivet MCP to find a card that tilts on hover. Preview installation for Vite, then show me its props and TSX. Ask before installing." />
+      <DesignGuide/>
       <h2>Tools</h2>
       <div className="mcp-tools">
         {[
+          [
+            "rivet_design_direction","Set a visual direction and read the composition principles.",{brief:"Cinematic AI video studio"}
+          ],
+          ["rivet_recommend_components","Rank components for a task and explain each choice.",{brief:"AI music production dashboard",platform:"native",limit:5}],
+          ["rivet_compose_interface","Group related controls and plan bindings, states and responsive layout.",{brief:"Image generation studio",collection:"Prism",platform:"next"}],
+          ["rivet_motion_plan","Budget each section in priority order.",{collection:"Nocturne",names:["DuskSwitch","MeteorShower","Button"],reducedMotion:false}],
+          ["rivet_get_sequence","Choose generation, checkout, search, upload, delete, theme, conversation, dashboard, onboarding or publishing. Steps follow actual events.",{sequence:"generation",platform:"vite"}],
+          ["rivet_check_compatibility","Check for competing focal points and repeated actions.",{elements:[{name:"Aperture",section:"hero"},{name:"DuskSwitch",section:"hero"}]}],
+          ["rivet_design_review","Submit an ordered tree with optional parent and section names. Check emphasis, simulated completion and repeated layouts.",{elements:[{name:"Card"},{name:"FeatureCard",parent:"Card"},{name:"AgentBloom",simulatedProgress:true}]}],
+          ["rivet_accessibility_review","Check supplied labels, contrast, focus indicators, target sizes and motion fallbacks.",{platform:"next",elements:[{name:"Button",label:"Save",foreground:"#cccccc",background:"#ffffff",targetSize:30,keyboard:true}]}],
+          ["rivet_design_tokens","Generate colors, typography, spacing, easing and CSS variables or native style values.",{collection:"Paper",platform:"native"}],
+          ["rivet_alternatives","Compare three other directions for the same task.",{brief:"Art portfolio",collection:"Atelier"}],
           [
             "rivet_search_components",
             "Search by name, category or description. Follow nextOffset until it is omitted.",
@@ -436,7 +463,7 @@ function MCPGuide() {
       </p>
       <h2>Resources and prompts</h2>
       <p>
-        Read <code>rivet://ui/catalog</code> or a single record such as{" "}
+        Read <code>rivet://ui/design</code>, <code>rivet://ui/catalog</code> or a single record such as{" "}
         <code>rivet://ui/components/Button</code>. The{" "}
         <code>rivet_use_component</code> prompt takes a name and platform.
       </p>
@@ -446,7 +473,7 @@ function MCPGuide() {
             To check the executable, run the version command below. Without a
             flag, the server waits for an MCP client.
           </p>
-          <Block text="npx -y @thepscreator/rivet-ui-mcp@1.2.0 --version" />
+          <Block text="npx -y @thepscreator/rivet-ui-mcp@1.3.0 --version" />
         </>
       )}
     </>
@@ -469,6 +496,7 @@ function Guide({ page }: { page: string }) {
             imports, props and examples for your project.
           </p>
           <QuickConnect />
+          <DesignGuide/>
           <div className="resources">
             <a href="/catalog.json" download>
               Download catalog.json <Download />
@@ -965,6 +993,7 @@ function Usage({ name, source }: { name: string; source?: string }) {
   const [native, set] = useState(false);
   const entry = byName.get(name)!;
   const [showTask,openTask]=useState(false);
+  const [profile,openProfile]=useState(false);
   const platform = native ? entry.native : entry.web;
   const props = Object.entries(platform.props) as [
     string,
@@ -977,6 +1006,10 @@ function Usage({ name, source }: { name: string; source?: string }) {
         {showTask && <React.Suspense fallback={<p>Loading example…</p>}>
           <Task name={name as keyof typeof examples} block={text=><Block text={text}/>}/>
         </React.Suspense>}
+      </details>
+      <details className="d-profile-link" onToggle={e=>openProfile(e.currentTarget.open)}>
+        <summary>Design guidance for {name}</summary>
+        {profile&&<React.Suspense fallback={<p>Loading guidance…</p>}><DesignProfile name={name}/></React.Suspense>}
       </details>
       <h2>Usage</h2>
       <p className="usage-intro">

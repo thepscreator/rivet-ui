@@ -202,7 +202,7 @@ Use one expressive control for the most important interaction on a screen. Pair 
 - Connect `onPress` to your actual action. OrigamiUpload requests your file picker. BlackHoleDelete needs your confirmation or undo logic. Neither performs file operations by itself.
 - For illustrated typography, use short display copy up to 16 characters. Press to replay the animation. Keep longer text in a selectable heading nearby.
 
-### Task recipes in 0.5.0
+### Task recipes in 1.0.0
 
 Each of the 200 components has an optional, self-contained task. On a component page, open the task below the preview. Try the interaction, reset it, or take the web or native code. The examples keep state local. Connect your own data, authentication, file picker and backend when adapting them. Sample meters illustrate input ranges and do not query a model or microphone.
 
@@ -218,3 +218,15 @@ export default function Prints() {
 Use the same named import from `@thepscreator/rivet-ui/native/recipes` on React Native. The regular component entries stay independent. Use `rivet-ui TemperatureFlame native recipe` to retrieve editable TSX, or read `task`, `native.recipeImport` and `native.recipe` from the component record.
 
 Pass `valueText` to illustrated sliders, counters and gauges to present domain units. Countdown calls `onComplete` once when it finishes. Stopwatch passes elapsed milliseconds to `onLap`. Illustrated titles accept `onReplay` for the replay gesture. Handle completion separately from a button press for asynchronous work.
+
+## Choosing components in 1.0
+
+The [design planner](https://rivetui.pratham.si/docs/ai-agents/#design-intelligence) and the Rivet MCP tools share one set of principles. Inspect a component's design disclosure in the docs or read the optional data export without loading the planner into your app.
+
+```js
+const design = require("@thepscreator/rivet-ui/design.json");
+const dusk = design.profiles.DuskSwitch;
+console.log(dusk.pairsWith, dusk.interaction, dusk.collections.Nocturne);
+```
+
+Each of the 200 profiles rates fit across Obsidian, Aether, Atelier, Kinetic, Monolith, Bloom, Signal, Nocturne, Paper and Prism. Higher fit (1–10) indicates a better stylistic match. Check task suitability and accessibility first. Motion ranges from 0 (still) to 5 (immersive). Apply reduced-motion fallbacks in the host app. Data and recommendations have no side effects on rendering.

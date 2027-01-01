@@ -1,0 +1,103 @@
+.d-guide summary,
+.d-profile-link summary,
+.d-lab summary {
+  cursor: pointer;
+  color: var(--orange);
+  padding: 10px 0;
+  font-weight: 550;
+}
+.d-guide,
+.d-profile-link {
+  margin: 12px 0 22px;
+}
+.d-lab,
+.d-profile {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.d-lab label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.d-lab input:not([type="checkbox"]),
+.d-lab select {
+  font: inherit;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  background: var(--side);
+  color: var(--fg);
+  border-radius: 8px;
+  min-width: 0;
+  width: 100%;
+}
+.d-options {
+  display: flex;
+  gap: 14px;
+  align-items: end;
+  margin: 14px 0;
+  flex-wrap: wrap;
+}
+.d-options label:last-child {
+  display: flex;
+  align-items: center;
+  padding-bottom: 12px;
+}
+.d-lab article {
+  padding: clamp(14px, 3vw, 32px);
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.d-lab article strong {
+  font-size: clamp(23px, 4vw, 42px);
+  letter-spacing: -0.05em;
+}
+.d-line {
+  margin: 16px 0 8px;
+}
+.d-swatches {
+  display: flex;
+  float: right;
+  gap: 3px;
+}
+.d-swatches span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+.d-part {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 10px;
+  padding: 10px 0;
+  border-top: 1px solid currentColor;
+}
+.d-part small {
+  grid-column: 1/-1;
+  font-size: 12px;
+}
+.d-lab pre {
+  overflow: auto;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.d-scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+}
+.d-scores span {
+  background: var(--soft);
+  border-radius: 6px;
+  padding: 9px;
+}
+.d-scores b {
+  float: right;
+}

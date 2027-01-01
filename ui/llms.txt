@@ -1,11 +1,13 @@
-# Rivet UI 0.5.0
+# Rivet UI 1.0.0
 
 - [GitHub](https://github.com/thepscreator/rivet-ui)
 - [Documentation](https://thepscreator-rivet-ui.vercel.app/)
+- [Design profiles and collections](https://thepscreator-rivet-ui.vercel.app/design.json) — read profiles by component name. Ten collection fit scores range from 1 to 10. Motion ranges from 0 (still) to 5 (immersive).
+- Start with rivet_design_direction and rivet_recommend_components. Plan with rivet_compose_interface, rivet_motion_plan and rivet_get_sequence. Retrieve rivet_design_tokens and rivet_alternatives. Check sections with rivet_check_compatibility, rivet_design_review and rivet_accessibility_review. Inspect platform bindings before coding. Verify keyboard and screen reader behavior manually.
 - [Full component catalog](https://thepscreator-rivet-ui.vercel.app/catalog.json)
 - [Single component lookup](https://thepscreator-rivet-ui.vercel.app/components/button.json) — replace button with the lowercased component name.
 - Install from npm with npm install @thepscreator/rivet-ui.
-- Download https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.5.0.tgz and run npm install ./rivet-ui-0.5.0.tgz from the project directory.
+- Download https://thepscreator-rivet-ui.vercel.app/rivet-ui-1.0.0.tgz and run npm install ./rivet-ui-1.0.0.tgz from the project directory.
 - Use the local rivet-ui CLI to look up one item, for example rivet-ui Rating native tsx or rivet-ui Button next. Run rivet-ui list to enumerate components.
 - Match the task field to the desired interaction. Use web.recipe or native.recipe for standalone stateful TSX, or run rivet-ui CartButton next recipe. Sample data and local actions must be connected to the app before production.
 - Read catalog.json for import paths, component props and runnable TSX examples. Filter components by name or group.

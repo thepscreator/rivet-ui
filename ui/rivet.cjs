@@ -51,6 +51,7 @@ if (!query || query === "--help") {
             group,
             description,
             task: entry.task,
+            design: require("./design.json").profiles[name],
             stylesheet: target === "native" ? null : stylesheet,
             ...binding,
           },

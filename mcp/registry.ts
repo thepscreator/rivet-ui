@@ -2,6 +2,8 @@ import {
   McpServer,
   ResourceTemplate,
 } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { registerDesign } from "./tools.js";
+import { library } from "./design.js";
 import { z } from "zod";
 type Binding = {
   import: string;
@@ -106,6 +108,7 @@ export function createRegistry(catalog: Catalog, version: string) {
       description: e.description,
       task: e.task,
       recipe: b.recipe,
+      design: library.profiles[e.name],
       recipeImport: b.recipeImport,
       docs: catalog.homepage + "/components/" + e.name.toLowerCase() + "/",
       props: b.props,
@@ -146,9 +149,10 @@ export function createRegistry(catalog: Catalog, version: string) {
       { name: "rivet-ui-mcp", version },
       {
         instructions:
-          "Search Rivet components, then request props and a runnable example for the project's platform. Preview installation before applying. Do not add CSS to React Native.",
+          "Start with rivet_design_direction and rivet_compose_interface. Pass the same brief, platform and chosen collection to subsequent tools. Review the resulting elements with rivet_design_review and rivet_accessibility_review. Search Rivet components, then request props and a runnable example for the project's platform. Preview installation before applying. Do not add CSS to React Native.",
       },
     );
+    registerDesign(server);
     server.registerTool(
       "rivet_search_components",
       {
@@ -223,6 +227,7 @@ export function createRegistry(catalog: Catalog, version: string) {
           docs: z.string(),
           example: z.string(),
           recipe: z.string(),
+          design: z.record(z.string(), z.unknown()),
           recipeImport: z.string(),
           props: z.record(
             z.string(),
@@ -358,6 +363,24 @@ export function createRegistry(catalog: Catalog, version: string) {
       },
     );
     server.registerResource(
+      "Rivet design intelligence",
+      "rivet://ui/design",
+      {
+        mimeType: "application/json",
+        description:
+          "Design profiles, collections, motion scale, sequences and composition principles",
+      },
+      (uri) => ({
+        contents: [
+          {
+            uri: uri.href,
+            mimeType: "application/json",
+            text: JSON.stringify(library),
+          },
+        ],
+      }),
+    );
+    server.registerResource(
       "Rivet catalog",
       "rivet://ui/catalog",
       {
@@ -411,6 +434,13 @@ export function createRegistry(catalog: Catalog, version: string) {
                   platform +
                   " project. Inspect current dependencies first. Ask before installing or changing versions. " +
                   record.guidance +
+                  " Design guidance: " +
+                  record.design.idealFor[0] +
+                  ". " +
+                  record.design.avoidFor[0] +
+                  ". Motion: " +
+                  record.design.level +
+                  ". Respect reduced motion. " +
                   " Adapt the following TSX, wire up real callbacks and run relevant checks.\n" +
                   record.recipe,
               },

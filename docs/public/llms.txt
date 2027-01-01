@@ -1,4 +1,4 @@
-# Rivet UI 0.5.0
+# Rivet UI 1.0.0
 
 Rivet UI provides 200 typed React components for Next.js, Vite and React Native.
 
@@ -7,13 +7,15 @@ Rivet UI provides 200 typed React components for Next.js, Vite and React Native.
 - [Live component library](https://rivetui.pratham.si/components/)
 
 - [Official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.thepscreator%2Frivet-ui/versions/latest) — search for io.github.thepscreator/rivet-ui and use the streamable-http entry in server.remotes.
-- [MCP server setup](https://rivetui.pratham.si/docs/mcp-server/) — connect over Streamable HTTP at https://rivetui.pratham.si/mcp without installation or authentication. Hosted requests are read-only and return install commands for the agent to run with consent. For local mode launch npx -y @thepscreator/rivet-ui-mcp@1.2.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.
+- [MCP server setup](https://rivetui.pratham.si/docs/mcp-server/) — connect over Streamable HTTP at https://rivetui.pratham.si/mcp without installation or authentication. Hosted requests are read-only and return install commands for the agent to run with consent. For local mode launch npx -y @thepscreator/rivet-ui-mcp@1.3.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.
 - [GitHub](https://github.com/thepscreator/rivet-ui)
 - [Documentation](https://rivetui.pratham.si/)
+- [Design profiles and collections](https://rivetui.pratham.si/design.json) — read profiles by component name. Ten collection fit scores range from 1 to 10. Motion ranges from 0 (still) to 5 (immersive).
+- Start with rivet_design_direction and rivet_recommend_components. Plan with rivet_compose_interface, rivet_motion_plan and rivet_get_sequence. Retrieve rivet_design_tokens and rivet_alternatives. Check sections with rivet_check_compatibility, rivet_design_review and rivet_accessibility_review. Inspect platform bindings before coding. Verify keyboard and screen reader behavior manually.
 - [Full component catalog](https://rivetui.pratham.si/catalog.json)
 - [Single component lookup](https://rivetui.pratham.si/components/button.json) — replace button with the lowercased component name.
 - Install from npm with npm install @thepscreator/rivet-ui.
-- Download https://rivetui.pratham.si/rivet-ui-0.5.0.tgz and run npm install ./rivet-ui-0.5.0.tgz from the project directory.
+- Download https://rivetui.pratham.si/rivet-ui-1.0.0.tgz and run npm install ./rivet-ui-1.0.0.tgz from the project directory.
 - Use the local rivet-ui CLI to look up one item, for example rivet-ui Rating native tsx or rivet-ui Button next. Run rivet-ui list to enumerate components.
 - Match the task field to the desired interaction. Use web.recipe or native.recipe for standalone stateful TSX, or run rivet-ui CartButton next recipe. Sample data and local actions must be connected to the app before production.
 - Read catalog.json for import paths, component props and runnable TSX examples. Filter components by name or group.

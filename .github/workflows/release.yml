@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: 24
+      - run: rustup target add wasm32-unknown-unknown
       - run: npm ci
       - run: npm ci --prefix mcp --ignore-scripts
       - run: npx playwright install --with-deps chromium
@@ -45,6 +46,7 @@ jobs:
           node-version: 24
       - name: Verify the release tag
         run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./ui/package.json').version")"
+      - run: rustup target add wasm32-unknown-unknown
       - run: npm ci --ignore-scripts
       - run: npm run generate
       - run: git diff --exit-code -- ui

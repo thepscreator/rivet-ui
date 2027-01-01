@@ -3,7 +3,7 @@
   "homepage": "https://thepscreator-rivet-ui.vercel.app",
   "repository": "https://github.com/thepscreator/rivet-ui",
   "install": "npm install @thepscreator/rivet-ui",
-  "version": "0.5.0",
+  "version": "1.0.0",
   "stylesheet": "@thepscreator/rivet-ui/styles.css",
   "components": [
     {

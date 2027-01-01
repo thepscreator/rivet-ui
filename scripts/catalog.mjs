@@ -1,4 +1,5 @@
 // Sample expressions are type-checked and bundled with the example applications.
+import {design} from "./design.mjs";
 import {compileTasks} from "./recipes.mjs";
 import fs from "node:fs";
 import ts from "typescript";
@@ -241,6 +242,7 @@ for (const target of platforms) {
   );
   write((native ? "native-demo" : "docs/src") + "/examples.tsx", content);
 }
+design(records,pkg.version);
 const result = {
   package: pkg.name,
   homepage: pkg.homepage,
@@ -260,6 +262,8 @@ const instructions =
 
 - [GitHub](https://github.com/thepscreator/rivet-ui)
 - [Documentation](${pkg.homepage}/)
+- [Design profiles and collections](${pkg.homepage}/design.json) — read profiles by component name. Ten collection fit scores range from 1 to 10. Motion ranges from 0 (still) to 5 (immersive).
+- Start with rivet_design_direction and rivet_recommend_components. Plan with rivet_compose_interface, rivet_motion_plan and rivet_get_sequence. Retrieve rivet_design_tokens and rivet_alternatives. Check sections with rivet_check_compatibility, rivet_design_review and rivet_accessibility_review. Inspect platform bindings before coding. Verify keyboard and screen reader behavior manually.
 - [Full component catalog](${pkg.homepage}/catalog.json)
 - [Single component lookup](${pkg.homepage}/components/button.json) — replace button with the lowercased component name.
 - Install from npm with npm install ${pkg.name}.
@@ -281,7 +285,7 @@ const instructions =
 for (const dir of ["ui", "docs/public"]) {
   write(dir + "/catalog.json", json);
   const mcp = "- [Official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.thepscreator%2Frivet-ui/versions/latest) — search for io.github.thepscreator/rivet-ui and use the streamable-http entry in server.remotes.\n" +
-    "- [MCP server setup]("+pkg.homepage+"/#mcp-server) — connect over Streamable HTTP at "+pkg.homepage+"/mcp without installation or authentication. Hosted requests are read-only and return install commands for the agent to run with consent. For local mode launch npx -y @thepscreator/rivet-ui-mcp@1.2.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.\n";
+    "- [MCP server setup]("+pkg.homepage+"/#mcp-server) — connect over Streamable HTTP at "+pkg.homepage+"/mcp without installation or authentication. Hosted requests are read-only and return install commands for the agent to run with consent. For local mode launch npx -y @thepscreator/rivet-ui-mcp@1.3.0 over stdio. Search with rivet_search_components, inspect rivet_get_component or rivet_get_examples for next, vite or native. Preview rivet_install first. Applying requires --project at startup and explicit authorization.\n";
   write(dir + "/llms.txt", dir === "docs/public" ? instructions.replace("- [GitHub]", mcp + "- [GitHub]")
     .replaceAll(pkg.homepage + "/", "https://rivetui.pratham.si/")
     .replace("/#mcp-server", "/docs/mcp-server/")

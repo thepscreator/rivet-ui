@@ -4,13 +4,17 @@
 
 A dependency-free Rust component catalog, static HTML renderer, and build-time compiler for React. The web output uses standard DOM elements and native browser behavior. The separate React Native adapter uses the generated palette, size tokens and variant types.
 
+## Design intelligence in 1.0
+
+Try the [interactive planner](https://rivetui.pratham.si/docs/ai-agents/#design-intelligence) or explore [all 14 MCP tools](mcp/README.md). The Rust kernel in `src/design.rs` compiles to WebAssembly at build time. The planner and MCP server use that kernel with the same [200 profiles and ten collections](ui/design.json). Component imports do not load the planner. To build from source, install the target once with `rustup target add wasm32-unknown-unknown`. Run `npm run generate` at the root before building the MCP package.
+
 ## Connect an AI coding agent
 
 Find [Rivet UI in the official MCP Registry](https://registry.modelcontextprotocol.io/?q=io.github.thepscreator%2Frivet-ui) by searching for `io.github.thepscreator/rivet-ui`. Clients can read the [latest registry metadata](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.thepscreator%2Frivet-ui/versions/latest) and use the Streamable HTTP URL in `server.remotes`.
 
 Connect to `https://thepscreator-rivet-ui.vercel.app/mcp` over Streamable HTTP. No local server or API key is needed. Hosted tools are read-only. Agents can run the suggested package command locally with permission.
 
-Use the [MCP setup guide](https://rivetui.pratham.si/docs/mcp-server/) or [server README](mcp/README.md). Launch the local stdio server with `npx -y @thepscreator/rivet-ui-mcp@1.2.0`. It searches all 200 components, returns platform-specific props and TSX, and previews installation. Direct npm installation requires a trusted project path at startup and an explicit apply request.
+Use the [MCP setup guide](https://rivetui.pratham.si/docs/mcp-server/) or [server README](mcp/README.md). Launch the local stdio server with `npx -y @thepscreator/rivet-ui-mcp@1.3.0`. It searches all 200 components, returns platform-specific props and TSX, and previews installation. Direct npm installation requires a trusted project path at startup and an explicit apply request.
 
 ## Install from npm
 
@@ -20,11 +24,11 @@ npm install @thepscreator/rivet-ui
 
 [Package on npm](https://www.npmjs.com/package/@thepscreator/rivet-ui) · [Integration guide](ui/README.md) · [Live examples](https://rivetui.pratham.si/components/)
 
-## Download the 0.5.0 archive
+## Download the 1.0.0 archive
 
 ```sh
-curl -fLO https://thepscreator-rivet-ui.vercel.app/rivet-ui-0.5.0.tgz
-npm install ./rivet-ui-0.5.0.tgz
+curl -fLO https://thepscreator-rivet-ui.vercel.app/rivet-ui-1.0.0.tgz
+npm install ./rivet-ui-1.0.0.tgz
 ```
 
 Use the [web and native examples](https://rivetui.pratham.si/docs/installation/) or run `npx --no-install rivet-ui Rating native tsx` to print a complete example.
@@ -44,6 +48,7 @@ Open the Vite URL for the landing page or visit /components/ for the component e
 ## Use in another app
 
 ```sh
+rustup target add wasm32-unknown-unknown
 npm run generate
 npm pack ./ui
 ```
@@ -124,4 +129,4 @@ Run `npm run build:docs` with the workspace and mcp dependencies installed. The 
 
 ## Task recipes
 
-Every component includes a runnable use case in 0.5.0. Explore [the cart subtotal](https://rivetui.pratham.si/components/cartbutton/) or [sampling temperature](https://rivetui.pratham.si/components/temperatureflame/). Open the task under the preview to try it and copy the code. Import `CartButtonTask` from `@thepscreator/rivet-ui/recipes` or `@thepscreator/rivet-ui/native/recipes`. MCP 1.2.0 supports searching by task and retrieving source with `mode: "recipe"`. Run `npm run generate` before working on the example apps.
+Every component includes a runnable use case in 1.0.0. Explore [the cart subtotal](https://rivetui.pratham.si/components/cartbutton/) or [sampling temperature](https://rivetui.pratham.si/components/temperatureflame/). Open the task under the preview to try it and copy the code. Import `CartButtonTask` from `@thepscreator/rivet-ui/recipes` or `@thepscreator/rivet-ui/native/recipes`. MCP 1.3.0 supports searching by task and retrieving source with `mode: "recipe"`. Run `npm run generate` before working on the example apps.

@@ -39,6 +39,10 @@ for (const name of ["react", "react-dom", "@types", "react-native"]) {
 }
 const cli = path.join(dir, "node_modules/.bin/rivet-ui");
 const catalog = require("@thepscreator/rivet-ui/catalog.json");
+const design=require("@thepscreator/rivet-ui/design.json");
+assert.equal(design.version,catalog.version);
+assert.deepEqual(Object.keys(design.profiles).sort(),catalog.components.map(c=>c.name).sort());
+assert.deepEqual(JSON.parse(run(cli,["DuskSwitch","native"])).design,design.profiles.DuskSwitch);
 assert.equal(catalog.install, "npm install " + catalog.package);
 assert.equal(catalog.repository, "https://github.com/thepscreator/rivet-ui");
 assert.equal(JSON.parse(run(cli, ["list"])).length, catalog.components.length);

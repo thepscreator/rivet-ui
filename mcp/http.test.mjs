@@ -1,3 +1,4 @@
+import {verifyDesign} from "./design-checks.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -26,13 +27,14 @@ test("Streamable HTTP accepts independent clients and serves the full public cat
   }
   const [a, b] = await Promise.all([connect(), connect()]);
   const tools = await a.listTools();
-  assert.equal(tools.tools.length, 4);
+  assert.equal(tools.tools.length, 14);
   assert.ok(tools.tools.every((t) => t.annotations.readOnlyHint));
   const call = async (client, name, args) => {
     const r = await client.callTool({ name: "rivet_" + name, arguments: args });
     assert.ok(!r.isError, r.content[0].text);
     return r.structuredContent;
   };
+  await verifyDesign(a,call);
   const [list, record, examples, plan] = await Promise.all([
     call(a, "search_components", { limit: catalog.components.length }),
     call(b, "get_component", { name: "Slider", platform: "native" }),
@@ -67,7 +69,7 @@ test("Streamable HTTP accepts independent clients and serves the full public cat
   );
   assert.equal(
     (await b.listResources()).resources.length,
-    catalog.components.length + 1,
+    catalog.components.length + 2,
   );
   const data = await b.readResource({ uri: "rivet://ui/catalog" });
   assert.deepEqual(JSON.parse(data.contents[0].text), catalog);

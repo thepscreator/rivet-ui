@@ -238,3 +238,7 @@ mod tests {
             .contains("role=\"switch\" aria-label=\"A&quot;B\" checked"))
     }
 }
+
+#[cfg(test)]
+#[path = "design.rs"]
+mod design;
