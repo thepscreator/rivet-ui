@@ -39,23 +39,7 @@ export default function ExportPanel({
   }
   async function download() {
     try {
-      const { strToU8, zipSync } = await import("fflate");
-      const bytes = zipSync(
-        Object.fromEntries(
-          Object.entries(project.files).map(([name, value]) => [
-            name,
-            strToU8(value),
-          ]),
-        ),
-      );
-      const url = URL.createObjectURL(
-        new Blob([new Uint8Array(bytes)], { type: "application/zip" }),
-      );
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "rivet-" + platform + ".zip";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      await saveZip(project.files, platform);
       report({ text: "ZIP prepared", source: code });
     } catch {
       report({
@@ -119,4 +103,24 @@ export default function ExportPanel({
       <div role="status">{message}</div>
     </div>
   );
+}
+
+export async function saveZip(
+  files: Record<string, string>,
+  platform: Platform,
+) {
+  const { strToU8, zipSync } = await import("fflate");
+  const bytes = zipSync(
+    Object.fromEntries(
+      Object.entries(files).map(([name, value]) => [name, strToU8(value)]),
+    ),
+  );
+  const url = URL.createObjectURL(
+    new Blob([new Uint8Array(bytes)], { type: "application/zip" }),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "rivet-" + platform + ".zip";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
 }

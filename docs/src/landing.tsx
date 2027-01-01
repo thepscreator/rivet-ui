@@ -44,9 +44,10 @@ const faq = [
   [
     "What is Rivet UI?",
     <>
-      Rivet UI is a library of {catalog.components.length} React components for
-      Next.js, Vite and React Native. Each <a href="/components/">component</a>{" "}
-      includes a live preview, typed props and examples for web and mobile.
+      Rivet UI gives developers and AI coding agents a design engine and{" "}
+      {catalog.components.length} React components for Next.js, Vite and React
+      Native. Each <a href="/components/">component</a> includes a live preview,
+      typed props and examples for web and mobile.
     </>,
   ],
   [
@@ -266,7 +267,9 @@ function Collection() {
   }
   return (
     <div ref={root} id="playground" className="chapter">
-      <div className="index">02 / Playground</div>
+      <div className="index">
+        02 / Playground · 200 interactive components · 400 working recipes
+      </div>
       <h2>
         Pick a component. <em>Play.</em>
       </h2>
@@ -406,20 +409,23 @@ function Collection() {
 
 const endpoint = catalog.homepage + "/mcp";
 async function callTool(id: number, name: string, args: object) {
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json, text/event-stream",
+  const response = await fetch(
+    location.hostname === "rivetui.pratham.si" ? "/mcp" : endpoint,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+      },
+      signal: AbortSignal.timeout(12000),
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id,
+        method: "tools/call",
+        params: { name: "rivet_" + name, arguments: args },
+      }),
     },
-    signal: AbortSignal.timeout(12000),
-    body: JSON.stringify({
-      jsonrpc: "2.0",
-      id,
-      method: "tools/call",
-      params: { name: "rivet_" + name, arguments: args },
-    }),
-  });
+  );
   if (!response.ok) throw Error();
   const { result } = await response.json();
   if (!result?.structuredContent || result.isError) throw Error();
@@ -530,7 +536,7 @@ function Agent() {
     </div>
   );
 }
-function Stage(props: ThemeProps) {
+function Stage(props: ThemeProps & { compose: (brief: string) => void }) {
   const anchor = useRef<HTMLDivElement>(null);
   const [horizon, setH] = useState(48),
     [heat, setT] = useState(64),
@@ -600,6 +606,9 @@ function Stage(props: ThemeProps) {
               v{catalog.version}
             </a>
             <Downloads />
+            <a className="mcp-link" href="#review">
+              MCP 1.4.0 ↗
+            </a>
           </div>
           <h1
             onPointerMove={(e) => {
@@ -617,15 +626,42 @@ function Stage(props: ThemeProps) {
             sense of <em>taste.</em>
           </h1>
           <p>
-            Rivet helps coding agents choose from 200 components, pair them and
-            decide when to use motion.
+            Describe a screen. Rivet’s Rust-powered design engine picks the
+            components, sets the motion and builds a working preview.
           </p>
-          <div className="actions">
-            <a className="pill" href="#direction">
-              Try the planner <ArrowRight size={17} />
-            </a>
-            <a href="/components/" className="glass">
-              Explore components <ArrowUpRight size={17} />
+          <form
+            className="first-brief"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const input = e.currentTarget.elements.namedItem(
+                "idea",
+              ) as HTMLInputElement;
+              props.compose(
+                input.value.trim() || "Cinematic AI video generation studio",
+              );
+              const dest = document.getElementById("direction")!;
+              dest.focus({ preventScroll: true });
+              dest.scrollIntoView({
+                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+                  ? "instant"
+                  : "smooth",
+              });
+            }}
+          >
+            <input
+              aria-label="Describe your interface"
+              name="idea"
+              maxLength={320}
+              placeholder="Cinematic video studio"
+            />
+            <button type="submit">
+              Compose <ArrowRight size={17} />
+            </button>
+          </form>
+          <div className="first-links">
+            <a href="#direction">Try the planner ↓</a>
+            <a href="/components/">
+              Explore components <ArrowUpRight size={14} />
             </a>
           </div>
         </div>
@@ -714,14 +750,24 @@ function Brand() {
     </a>
   );
 }
-function Planner() {
+function Planner({
+  brief,
+  write,
+}: {
+  brief: string;
+  write: (v: string) => void;
+}) {
   const root = useRef<HTMLDivElement>(null);
   const [ready, load] = useState(false);
   useEffect(() => {
-    if (location.hash === "#live-preview") {
+    if (["#live-preview", "#review"].includes(location.hash)) {
       load(true);
       return;
     }
+    const reveal = () => {
+      if (location.hash === "#review") load(true);
+    };
+    window.addEventListener("hashchange", reveal);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -732,18 +778,21 @@ function Planner() {
       { rootMargin: "320px" },
     );
     observer.observe(root.current!);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("hashchange", reveal);
+    };
   }, []);
   const pending = <div style={{ minHeight: 480 }}>Loading design planner…</div>;
   return (
-    <div className="chapter" id="direction" ref={root}>
-      <div className="index">01 / Design planner</div>
+    <div className="chapter" id="direction" tabIndex={-1} ref={root}>
+      <div className="index">01 / Design planner · 10 curated collections</div>
       <h2>
         One brief. <em>Ten directions.</em>
       </h2>
       {ready ? (
         <Suspense fallback={pending}>
-          <Direction />
+          <Direction brief={brief} write={write} callTool={callTool} />
         </Suspense>
       ) : (
         pending
@@ -753,6 +802,7 @@ function Planner() {
 }
 
 export function Landing(props: ThemeProps) {
+  const [brief, write] = useState("Cinematic AI video generation studio");
   const [open, toggle] = useState(false);
   return (
     <div
@@ -772,7 +822,7 @@ export function Landing(props: ThemeProps) {
           <a href="/components/">Components</a>
           <a href="#playground">Recipes</a>
           <a href="/docs/introduction/">Docs</a>
-          <a href="#agents">MCP</a>
+          <a href="#review">MCP</a>
           <a href="#connect">Install</a>
           <button
             onClick={() =>
@@ -795,24 +845,24 @@ export function Landing(props: ThemeProps) {
           {open ? <X /> : <Menu />}
         </button>
       </div>
-      <Stage {...props} />
+      <Stage {...props} compose={write} />
       <div className="bound">
-        <Planner />
+        <Planner brief={brief} write={write} />
         <Collection />
         <div className="chapter" id="agents">
-          <div className="index">03 / Hosted MCP</div>
+          <div className="index">03 / MCP 1.4.0 · 15 tools</div>
           <h2>
-            Watch an agent <em>work.</em>
+            From task to <em>recipe.</em>
           </h2>
           <p>
-            This agent uses three of Rivet’s 15 hosted MCP tools to find a component,
-            read its recipe and check an installation plan. It makes no changes
-            to your project.
+            This agent uses three of Rivet’s 15 hosted MCP tools to find a
+            component, read its recipe and check an installation plan. It makes
+            no changes to your project.
           </p>
           <Agent />
         </div>
         <div className="chapter" id="connect">
-          <div className="index">04 / Installation</div>
+          <div className="index">04 / One-click MCP installation</div>
           <h2>
             Make it <em>yours.</em>
           </h2>

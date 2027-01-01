@@ -3,6 +3,7 @@ import { ArrowUpRight, Copy, Check, RotateCcw } from "lucide-react";
 import { library, plan, type Brief } from "../../mcp/design";
 import { link } from "./routes";
 import "./direction.css";
+import { Review, type Tool } from "./review";
 import { LivePreview } from "./live-preview";
 
 const briefs = {
@@ -38,8 +39,20 @@ function Orbit({ seed }: { seed: number }) {
   );
 }
 
-export default function Direction() {
-  const [brief, write] = useState(briefs.Cinema);
+export default function Direction({
+  brief,
+  write,
+  callTool,
+}: {
+  brief: string;
+  write: (v: string) => void;
+  callTool: Tool;
+}) {
+  useEffect(() => {
+    if (location.hash === "#review")
+      document.getElementById("review")?.scrollIntoView();
+  }, []);
+  const [source, showSource] = useState(false);
   const [collection, choose] = useState("");
   const [platform, target] = useState<keyof typeof targets>("next");
   const [reduced, reduce] = useState(
@@ -84,6 +97,27 @@ export default function Direction() {
   const longest = Math.max(...motion.map((m) => m.durationMs), 1);
   return (
     <>
+      <nav aria-label="Project stages" className="journey">
+        <a href="#product-brief">Describe</a>
+        <a href="#palette">Design</a>
+        {valid && (
+          <>
+            <a href="#live-preview">Interact</a>
+            <button
+              onClick={() => {
+                showSource(true);
+                document
+                  .getElementById("live-preview")
+                  ?.focus({ preventScroll: true });
+                document.getElementById("live-preview")?.scrollIntoView();
+              }}
+            >
+              Export
+            </button>
+          </>
+        )}
+        <a href="#connect">Ship</a>
+      </nav>
       <div className="direction-desk">
         <div className="brief-controls">
           <label htmlFor="product-brief">What are you building?</label>
@@ -174,7 +208,10 @@ export default function Direction() {
               autoFocus
             />
           ) : (
-            <small>Your brief stays in this browser.</small>
+            <small>
+              Planning runs locally. Only a hosted review sends your brief to
+              Rivet.
+            </small>
           )}
         </div>
         {valid ? (
@@ -239,8 +276,34 @@ export default function Direction() {
           <p>Enter a brief or choose an example to see your plan.</p>
         )}
       </div>
+      <div
+        className="palette-strip"
+        id="palette"
+        role="group"
+        aria-label="Design directions"
+      >
+        {library.collections.map((t, i) => (
+          <button
+            key={t.name}
+            aria-pressed={t.name === d.collection}
+            onClick={() => choose(t.name)}
+            style={{ background: t.surface, color: t.ink }}
+          >
+            <span style={{ color: t.accent }}>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <i
+              aria-hidden="true"
+              style={{ background: t.accent, borderRadius: t.radius }}
+            />
+            {t.name}
+          </button>
+        ))}
+      </div>
       {valid && (
         <LivePreview
+          source={source}
+          showSource={showSource}
           platform={platform}
           onPlatform={target}
           brief={brief.trim()}
@@ -255,6 +318,20 @@ export default function Direction() {
           motion={motion}
         />
       )}
+      <div id="review">
+        {valid ? (
+          <Review
+            key={JSON.stringify([brief, collection, platform, reduced])}
+            call={callTool}
+            brief={brief.trim()}
+            platform={platform}
+            collection={d.collection}
+            reduced={reduced}
+          />
+        ) : (
+          <a href="#product-brief">Enter a brief to start a review ↑</a>
+        )}
+      </div>
     </>
   );
 }

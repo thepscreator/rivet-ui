@@ -31,6 +31,8 @@ import "./live-preview.css";
 
 const ExportPanel = React.lazy(() => import("./export-panel"));
 type PreviewProps = {
+  source: boolean;
+  showSource: (v: boolean) => void;
   platform: "next" | "vite" | "native";
   onPlatform: (p: "next" | "vite" | "native") => void;
   brief: string;
@@ -63,7 +65,7 @@ export function LivePreview(props: PreviewProps) {
         .getElementById("live-preview")
         ?.scrollIntoView({ block: "start", behavior: "instant" });
   }, []);
-  const [source, showSource] = useState(false);
+  const { source, showSource } = props;
   const [revision, reset] = useState(0);
   const [narrow, resize] = useState<boolean | null>(null);
   const mobile = narrow ?? props.native;
@@ -118,7 +120,7 @@ export function LivePreview(props: PreviewProps) {
         <button
           className="source-toggle"
           aria-expanded={source}
-          onClick={() => showSource((v) => !v)}
+          onClick={() => showSource(!source)}
         >
           <Code2 size={17} />
           {source ? "Hide code" : "Get code"}
@@ -152,6 +154,27 @@ export function LivePreview(props: PreviewProps) {
           ])}
           {...props}
         />
+      </div>
+      <div className="handoff">
+        <div>
+          <strong>Take the project with you.</strong>
+          <div>
+            Next.js, Vite or React Native · Source files and setup commands
+          </div>
+        </div>
+        <button
+          className="pill"
+          onClick={() => {
+            showSource(true);
+            document
+              .getElementById("live-preview")
+              ?.focus({ preventScroll: true });
+            document.getElementById("live-preview")?.scrollIntoView();
+          }}
+        >
+          Export project ↑
+        </button>
+        <a href="#review">Review with MCP ↓</a>
       </div>
       <a className="scene-back" href="#direction">
         ↑ Edit brief and collection
