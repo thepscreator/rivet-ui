@@ -1136,3 +1136,11 @@ html[data-theme="light"] .rivet-home {
     font-weight: 530;
   }
 }
+
+.rivet-home .journey > * {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+}
